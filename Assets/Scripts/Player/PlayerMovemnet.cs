@@ -27,13 +27,14 @@ public class PlayerMovemnet : MonoBehaviour
         if(_input != Vector3.zero) 
         {
             Quaternion rot = Quaternion.LookRotation(_input.ToIso(), Vector3.up); // ToIso is a function i made in Utils
-            //transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
-            transform.rotation = Quaternion.Lerp(transform.rotation, rot, turnSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
+            //rb.rotation = Quaternion.Lerp(transform.rotation, rot, turnSpeed * Time.deltaTime);
         }
     }
 
     private void FixedUpdate() 
     {
-        rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
+        //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
+        rb.velocity = _input.normalized.magnitude * speed * transform.forward;
     }
 }
