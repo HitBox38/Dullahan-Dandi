@@ -65,7 +65,7 @@ public class PlayerMovemnet : MonoBehaviour
         float dashDistance = dashMaxDistance;
         if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
         {
-            dashDistance = hit.distance;
+            dashDistance = hit.distance - 1;
         }
         // adding to position based on movement * dash multiplier
         if(_movementInput.z != 0) 
