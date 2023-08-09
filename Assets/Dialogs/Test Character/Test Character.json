@@ -1,0 +1,81 @@
+{
+  "start": "First Talk",
+  "title": "Character 2",
+  "nodes": [
+    {
+      "name": "Close Dialog",
+      "choices": [],
+      "content": [
+        "Bye..",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Conversation",
+      "choices": [
+        [
+          "You happen to have a head? like a big one?",
+          "Head Info"
+        ],
+        [
+          "Well must suck to be you",
+          "Close Dialog"
+        ]
+      ],
+      "content": [
+        "Well im fine, im a butcher selling animals body parts so as fine as that can get..",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "First Talk",
+      "choices": [
+        [
+          "Hello im looking for a head",
+          "Head Info"
+        ],
+        [
+          "Hey wazzup (Used head rizz)",
+          "Conversation"
+        ],
+        [
+          "Im not talking to you",
+          "Close Dialog"
+        ]
+      ],
+      "content": [
+        "Hello! What can i do for you today?",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Get Head",
+      "choices": [],
+      "content": [
+        "Well Here you go!",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Head Info",
+      "choices": [
+        [
+          "Ummm no thanks",
+          "Close Dialog"
+        ],
+        [
+          "YES PLEASE",
+          "Get Head"
+        ]
+      ],
+      "content": [
+        "Well I have got a bulls head if you want one?",
+        ""
+      ]
+    }
+  ]
+}
