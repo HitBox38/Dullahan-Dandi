@@ -7,22 +7,22 @@ public class DialogData
 {
     public string start;
     public string title;
-    public Node[] nodes;
+    public List<Node> nodes;
 }
 
 [System.Serializable]
 public class Node
 {
     public string name;
-    public Choice[] choices;
-    public string[] content;
+    public List<Choice> choices;
+    public List<string> content;
 }
 
 [System.Serializable]
 public class Choice
 {
     public string text;
-    public string target;
+    public string destination;
 }
 
 public class DialogNPC : MonoBehaviour
@@ -85,7 +85,7 @@ public class DialogNPC : MonoBehaviour
     {
         foreach(Node node in _currentDialog.nodes) 
         {
-            if(playerChoice.target == node.name) 
+            if(playerChoice.destination == node.name) 
             {
                 //choice
                 _currentNode = node;
@@ -115,5 +115,22 @@ public class DialogNPC : MonoBehaviour
             temp.Add(choice);
         }
         return temp;
+    }
+
+    public static string GetNodeContent(Node currentNode) 
+    {
+        string toReturn = null;
+        foreach(string str in currentNode.content) 
+        {
+            if(toReturn == null) 
+            {
+                toReturn = str;
+            }
+            else 
+            {
+                toReturn += '\n' + str;
+            }
+        }
+        return toReturn;
     }
 }

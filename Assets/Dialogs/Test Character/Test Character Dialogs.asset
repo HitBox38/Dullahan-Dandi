@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Test Character Dialogs
   m_EditorClassIdentifier: 
   dialogsJsons:
-  - {fileID: 4900000, guid: 54e57b7469ea718439df7e6365eaeb57, type: 3}
+  - {fileID: 4900000, guid: b334d0acabfca8c4c9788039a23a90d5, type: 3}

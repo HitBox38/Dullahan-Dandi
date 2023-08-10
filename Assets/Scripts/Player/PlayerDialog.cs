@@ -1,18 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
+using System;
 
 public class PlayerDialog : MonoBehaviour
 {
+    public static event Action<DialogNPC, bool> OnPlayerNPCInteract;
+    public static event Action<bool> OnPlayerNearNPC;
+
     [Header("Dialog Detector")]
     [SerializeField] private float dialogDetectorRadius = 2.5f;
-    [SerializeField] private LayerMask dialogLayer;
-
-    [Header("UI Elements")]
-    [SerializeField] private GameObject DialogUIParent;
-    [SerializeField] private GameObject DialogHud;
-
-    private Node _currentNode = null;
+    [SerializeField] private LayerMask dialogNpcLayer;
 
     private DialogNPC _currentNpc = null;
 
@@ -27,30 +26,23 @@ public class PlayerDialog : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Physics.SphereCast(transform.position, dialogDetectorRadius, Vector3.zero ,out RaycastHit hitInfo, 5, dialogLayer)) {
+        Collider[] npcScanner = Physics.OverlapSphere(transform.position, dialogDetectorRadius, dialogNpcLayer);
+        if(npcScanner.Length > 0) {
             
-            DialogHud.SetActive(true);
+            OnPlayerNearNPC?.Invoke(true);
 
-            if(inputManager.InteractInput && !DialogUIParent.activeInHierarchy) 
+            if(inputManager.InteractInput && _currentNpc == null) 
             {
                 // start the conversation
-                DialogHud.SetActive(false);
-                DialogUIParent.SetActive(true);
-                _currentNpc = hitInfo.transform.GetComponent<DialogNPC>();
-                _currentNode = _currentNpc.GetCurrentNode();
+                _currentNpc = npcScanner[0].transform.GetComponent<DialogNPC>();
+                OnPlayerNPCInteract?.Invoke(_currentNpc, true);
             }
         }
         else 
         {
-            DialogHud.SetActive(false);
-            DialogUIParent.SetActive(false);
             _currentNpc = null;
-            _currentNode = null;
-        }
-
-        if(_currentNode != null) 
-        {
-            // update ui
+            OnPlayerNearNPC?.Invoke(false);
+            OnPlayerNPCInteract?.Invoke(null, false);
         }
     }
 }
