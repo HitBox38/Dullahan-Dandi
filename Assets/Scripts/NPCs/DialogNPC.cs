@@ -1,50 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
-[System.Serializable]
-public class DialogData
-{
-    public string start;
-    public string title;
-    public List<Node> nodes;
-}
-
-[System.Serializable]
-public class Node
-{
-    public string name;
-    public List<Choice> choices;
-    public List<string> content;
-}
-
-[System.Serializable]
-public class Choice
-{
-    public string text;
-    public string destination;
-}
-
 public class DialogNPC : MonoBehaviour
 {
-    /// <summary>
-    /// for the DialogData class there is a Node array and foreach node you can get the choise
-    /// the choise is an array of array the first [] is for the choise and the second [] is for
-    /// either text [0] 
-    /// or the targeted dialog [1]
-    /// </summary>
-
     [SerializeField] private DialogHolderData dialogsDataHolder;
 
+    [SerializeField] private string npcName;
     public int DialogIndex {get; private set;} = 0;
+    public string GetNpcName => npcName;
+    public Node GetCurrentNode => _currentNode;
 
     private TextAsset _dialogJson;
-
     private DialogData _currentDialog;
-
     private Node _currentNode;
-
-    private int _currentNodeIndex;
+    private bool lastNode = false;
 
     private void Start() 
     {
@@ -62,7 +31,7 @@ public class DialogNPC : MonoBehaviour
     {
         _dialogJson = dialogsDataHolder.dialogsJsons[index];
         _currentDialog = GetDialogData(_dialogJson.text);
-        _currentNode = GetFirstNode(_currentDialog);
+        _currentNode = DialogSystem.GetFirstNode(_currentDialog);
     }
 
     private DialogData GetDialogData(string json)
@@ -71,14 +40,13 @@ public class DialogNPC : MonoBehaviour
         return dialogData;
     }
 
-    public Node GetCurrentNode() 
+    public void ApproachNpc() 
     {
-        if(_currentDialog == null && DialogIndex < dialogsDataHolder.dialogsJsons.Length) 
+        if(lastNode && DialogIndex < dialogsDataHolder.dialogsJsons.Length - 1) 
         {
             DialogIndex++;
             InitiateDialogData(DialogIndex);
         }
-        return _currentNode;
     }
 
     public void PlayerChoose(Choice playerChoice) 
@@ -89,48 +57,16 @@ public class DialogNPC : MonoBehaviour
             {
                 //choice
                 _currentNode = node;
+                if(node.choices.Count <= 0)
+                {
+                    // Last Node in the dialog move to new dialog
+                    lastNode = true;
+                }
+                else
+                {
+                    lastNode = false;
+                }
             }
         }
-    }
-
-    public static Node GetFirstNode(DialogData data) 
-    {
-        Node nodeToReturn = null;
-        foreach(Node n in data.nodes)
-        {
-            if(n.name == data.start) 
-            {
-                nodeToReturn = n;
-                break;
-            }
-        }
-        return nodeToReturn;
-    }
-
-    public static List<Choice> GetChoices(Node currentNode) 
-    {
-        List<Choice> temp = new();
-        foreach(Choice choice in currentNode.choices) 
-        {
-            temp.Add(choice);
-        }
-        return temp;
-    }
-
-    public static string GetNodeContent(Node currentNode) 
-    {
-        string toReturn = null;
-        foreach(string str in currentNode.content) 
-        {
-            if(toReturn == null) 
-            {
-                toReturn = str;
-            }
-            else 
-            {
-                toReturn += '\n' + str;
-            }
-        }
-        return toReturn;
     }
 }

@@ -962,7 +962,7 @@ GameObject:
   - component: {fileID: 1331536218}
   - component: {fileID: 1331536222}
   m_Layer: 8
-  m_Name: NPC
+  m_Name: TestNPC
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1061,6 +1061,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   dialogsDataHolder: {fileID: 11400000, guid: aede6c19d29d60f49b08d49ab738b7f3, type: 2}
+  npcName: Test NPC
 --- !u!1 &1479156590
 GameObject:
   m_ObjectHideFlags: 0
@@ -1274,7 +1275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
-  turnSpeed: 360
+  turnSpeed: 2600
   dashMaxDistance: 5
   dashMaxAmount: 2
   dashReloadTime: 1

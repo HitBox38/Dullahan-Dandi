@@ -10,7 +10,8 @@ public class DialogUIManager : MonoBehaviour
     [SerializeField] private GameObject dialogHud;
     [SerializeField] private Transform dialogChoisesParent;
     [SerializeField] private GameObject dialogChoisePrefab;
-    [SerializeField] private TextMeshProUGUI dialogNPCtext; 
+    [SerializeField] private TextMeshProUGUI dialogNpcText;
+    [SerializeField] private TextMeshProUGUI nameNpcText;
 
     private Node _currentNode = null;
 
@@ -49,13 +50,16 @@ public class DialogUIManager : MonoBehaviour
             return; 
         } 
         _currentNpc = npc;
-        _currentNode = _currentNpc.GetCurrentNode();
+        _currentNode = _currentNpc.GetCurrentNode;
+        _currentNpc.ApproachNpc();
         dialogUIParent.SetActive(true);
+        dialogHud.SetActive(false);
         RefreshUI();
     }
+
     private void ToggleDialogHUD(bool activated)
     {
-        if(!dialogHud.activeInHierarchy && activated)
+        if(!dialogHud.activeInHierarchy && activated && !dialogUIParent.activeInHierarchy)
         {
             dialogHud.SetActive(true);
         }
@@ -76,7 +80,7 @@ public class DialogUIManager : MonoBehaviour
                 Destroy(dialogChoisesParent.GetChild(i).gameObject);
             }
 
-            foreach(Choice choice in DialogNPC.GetChoices(_currentNode))
+            foreach(Choice choice in DialogSystem.GetChoices(_currentNode))
             {
                 GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
                 choiseButton.GetComponent<DialogChoise>().SetChoice(choice);
@@ -87,11 +91,12 @@ public class DialogUIManager : MonoBehaviour
     {
         if(_currentNpc != null)
         {
-            _currentNode = _currentNpc.GetCurrentNode();
+            _currentNode = _currentNpc.GetCurrentNode;
 
             // update ui
             // to be changed with a regulator that makes dialog appear on the go like in all text games nowdays
-            dialogNPCtext.text = DialogNPC.GetNodeContent(_currentNode);
+            dialogNpcText.text = DialogSystem.GetNodeContent(_currentNode);
+            nameNpcText.text = _currentNpc.GetNpcName;
 
             CreateChoicesButtons();
         } 
