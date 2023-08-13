@@ -3,45 +3,47 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using System;
+using AOT;
 
 public class PlayerDialog : MonoBehaviour
 {
     public static event Action<DialogNPC, bool> OnPlayerNPCInteract;
-    public static event Action<bool> OnPlayerNearNPC;
-
-    [Header("Dialog Detector")]
-    [SerializeField] private float dialogDetectorRadius = 2.5f;
-    [SerializeField] private LayerMask dialogNpcLayer;
 
     private DialogNPC _currentNpc = null;
 
-    private InputManager inputManager;
+    private PlayerInteraction playerInteraction;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-        inputManager = FindObjectOfType<InputManager>();
+        playerInteraction = GetComponent<PlayerInteraction>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnEnable()
     {
-        Collider[] npcScanner = Physics.OverlapSphere(transform.position, dialogDetectorRadius, dialogNpcLayer);
-        if(npcScanner.Length > 0) {
-            
-            OnPlayerNearNPC?.Invoke(true);
+        playerInteraction.OnPlayerInteractWithNPC += PlayerInteractWithNPC;
+    }
 
-            if(inputManager.InteractInput && _currentNpc == null) 
+    private void OnDisable()
+    {
+        playerInteraction.OnPlayerInteractWithNPC -= PlayerInteractWithNPC;
+    }
+
+    private void PlayerInteractWithNPC(DialogNPC npc)
+    {
+        if(npc)
+        {
+            if(_currentNpc)
             {
-                // start the conversation
-                _currentNpc = npcScanner[0].transform.GetComponent<DialogNPC>();
-                OnPlayerNPCInteract?.Invoke(_currentNpc, true);
+                _currentNpc = null;
+                OnPlayerNPCInteract?.Invoke(null, false);
             }
+            _currentNpc = npc;
+            OnPlayerNPCInteract?.Invoke(npc, true);
         }
-        else 
+        else
         {
             _currentNpc = null;
-            OnPlayerNearNPC?.Invoke(false);
             OnPlayerNPCInteract?.Invoke(null, false);
         }
     }

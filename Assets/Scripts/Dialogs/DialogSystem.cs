@@ -14,6 +14,8 @@ public class DialogData
 public class Node
 {
     public string name;
+    public int affectionToAdd;
+    public int affectionRequired;
     public List<Choice> choices;
     public List<string> content;
 }
@@ -63,6 +65,19 @@ public class DialogSystem : MonoBehaviour
             else 
             {
                 toReturn += '\n' + str;
+            }
+        }
+        return toReturn;
+    }
+
+    public static Node GetNextNode(Choice choice, DialogData currentDialog)
+    {
+        Node toReturn = null;
+        foreach(Node node in currentDialog.nodes)
+        {
+            if(node.name == choice.destination)
+            {
+                toReturn = node;
             }
         }
         return toReturn;

@@ -20,14 +20,14 @@ public class DialogUIManager : MonoBehaviour
     private void OnEnable() 
     {
         PlayerDialog.OnPlayerNPCInteract += ToggleDialogUI;
-        PlayerDialog.OnPlayerNearNPC += ToggleDialogHUD;
+        PlayerInteraction.OnPlayerNearInteraction += ToggleDialogHUD;
         DialogChoise.OnPlayerChooseAnswer += SendChoice;
     }
 
     private void  OnDisable()
     {
         PlayerDialog.OnPlayerNPCInteract -= ToggleDialogUI;
-        PlayerDialog.OnPlayerNearNPC -= ToggleDialogHUD;
+        PlayerInteraction.OnPlayerNearInteraction -= ToggleDialogHUD;
         DialogChoise.OnPlayerChooseAnswer -= SendChoice;
     }
     
@@ -75,16 +75,21 @@ public class DialogUIManager : MonoBehaviour
     private void CreateChoicesButtons()
     {
         // clearing old choises will be moved to somewhere else
-            for(int i = 0; i < dialogChoisesParent.childCount; i++) 
-            {
-                Destroy(dialogChoisesParent.GetChild(i).gameObject);
-            }
+        for(int i = 0; i < dialogChoisesParent.childCount; i++) 
+        {
+            Destroy(dialogChoisesParent.GetChild(i).gameObject);
+        }
 
-            foreach(Choice choice in DialogSystem.GetChoices(_currentNode))
+        foreach(Choice choice in DialogSystem.GetChoices(_currentNode))
+        {
+            GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
+            choiseButton.GetComponent<DialogChoise>().SetChoice(choice);
+            // Visualize the option not available
+            if(_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).affectionRequired)
             {
-                GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
-                choiseButton.GetComponent<DialogChoise>().SetChoice(choice);
+                choiseButton.GetComponent<DialogChoise>().MarkOutChoice();
             }
+        }
     }
 
     public void RefreshUI()

@@ -7,8 +7,10 @@ public class DialogNPC : MonoBehaviour
 
     [SerializeField] private string npcName;
     public int DialogIndex {get; private set;} = 0;
+    public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
     public string GetNpcName => npcName;
     public Node GetCurrentNode => _currentNode;
+    public DialogData GetCurrentDialog => _currentDialog;
 
     private TextAsset _dialogJson;
     private DialogData _currentDialog;
@@ -53,7 +55,7 @@ public class DialogNPC : MonoBehaviour
     {
         foreach(Node node in _currentDialog.nodes) 
         {
-            if(playerChoice.destination == node.name) 
+            if(playerChoice.destination == node.name && AffectionForPlayer >= node.affectionRequired) 
             {
                 //choice
                 _currentNode = node;
@@ -65,6 +67,16 @@ public class DialogNPC : MonoBehaviour
                 else
                 {
                     lastNode = false;
+                }
+                // Add affection based on the affectionToAdd value
+                AffectionForPlayer += node.affectionToAdd;
+                // And making sure it never goes below 0 so that it doesnt close all options that require 0 affection
+                if(AffectionForPlayer < 0) AffectionForPlayer = 0;
+
+                // if the next node has a buff attached then
+                if(node.affectionRequired > 1) // maybe need anouther variable but it works for now
+                {
+                    // activate buff
                 }
             }
         }

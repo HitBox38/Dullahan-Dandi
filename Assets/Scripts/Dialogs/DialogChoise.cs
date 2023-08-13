@@ -21,4 +21,9 @@ public class DialogChoise : MonoBehaviour
     {
         OnPlayerChooseAnswer?.Invoke(Choice);
     }
+
+    public void MarkOutChoice()
+    {
+        buttonText.fontStyle = FontStyles.Strikethrough;
+    }
 }

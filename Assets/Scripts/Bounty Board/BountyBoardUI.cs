@@ -1,0 +1,75 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using TMPro;
+using System;
+
+public class BountyBoardUI : MonoBehaviour
+{
+    public static event Action<Bounty> OnPlayerChooseBounty;
+
+    [SerializeField] private Transform[] bountiesParents;
+    [SerializeField] private Transform[] modifierParents;
+    [SerializeField] private GameObject modifierBlockPrefab;
+    [SerializeField] private GameObject boardParent;
+    [SerializeField] private GameObject contentParent;
+
+    [SerializeField] private BountyBoard bountyBoard;
+
+    private Dictionary<int, Bounty> bountyMap = new();
+
+    // Start is called before the first frame update
+    private IEnumerator Start()
+    {
+        yield return new WaitForSeconds(1.5f);
+        UpdateBoardUI();
+    }
+
+    private void UpdateBoardUI()
+    {
+        for(int i = 0; i < bountiesParents.Length; i++)
+        {
+            // because there should always be 3 bounties to see so they share the index
+            foreach(BountyModifier modifier in bountyBoard.bountiesToShow[i].bountyModifiers)
+            {
+                GameObject modBlock = Instantiate(modifierBlockPrefab, modifierParents[i]);
+                modBlock.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = modifier.modifierName;
+                modBlock.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = modifier.modifierDescription;
+            }
+
+            bountiesParents[i].GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
+            bountiesParents[i].GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
+
+            bountyMap.Add(i, bountyBoard.bountiesToShow[i]);
+        }
+    }
+
+    private void OnEnable()
+    {
+        PlayerInteraction.OnPlayerInteractWithBountyBoard += ToggleBoardGUI;
+    }
+
+    private void OnDisable()
+    {
+        PlayerInteraction.OnPlayerInteractWithBountyBoard -= ToggleBoardGUI;
+    }
+
+    private void ToggleBoardGUI(bool activated)
+    {
+        if(activated)
+        {
+            boardParent.SetActive(true);
+        }
+        else 
+        {
+            // deactivate
+            boardParent.SetActive(false);
+        }
+    }
+
+    public void ChooseBounty(int index)
+    {
+        OnPlayerChooseBounty?.Invoke(bountyMap[index]);
+        Debug.Log(bountyMap[index].name);
+    }
+}
