@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.WSA;
 
 public class DialogUIManager : MonoBehaviour
 {
@@ -13,9 +14,14 @@ public class DialogUIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI dialogNpcText;
     [SerializeField] private TextMeshProUGUI nameNpcText;
 
-    private Node _currentNode = null;
+    [Header("Polish")]
+    [SerializeField] private float typingSpeed = 0.04f;
+    [SerializeField] private int numberOfRows = 3;
 
+    private Node _currentNode = null;
     private DialogNPC _currentNpc = null;
+
+    private Coroutine typingCoroutine;
 
     private void OnEnable() 
     {
@@ -51,7 +57,7 @@ public class DialogUIManager : MonoBehaviour
         } 
         _currentNpc = npc;
         _currentNode = _currentNpc.GetCurrentNode;
-        _currentNpc.ApproachNpc();
+        // _currentNpc.ApproachNpc(); - shouldnt be here??
         dialogUIParent.SetActive(true);
         dialogHud.SetActive(false);
         RefreshUI();
@@ -100,10 +106,33 @@ public class DialogUIManager : MonoBehaviour
 
             // update ui
             // to be changed with a regulator that makes dialog appear on the go like in all text games nowdays
-            dialogNpcText.text = DialogSystem.GetNodeContent(_currentNode);
+
+            //dialogNpcText.text = DialogSystem.GetNodeContent(_currentNode);
+            if(typingCoroutine == null)
+            {
+                typingCoroutine = StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));
+            }
+            
             nameNpcText.text = _currentNpc.GetNpcName;
 
             CreateChoicesButtons();
         } 
+    }
+
+    private IEnumerator DisplayLine(string line)
+    {
+        dialogNpcText.text = "";
+        foreach(char letter in line.ToCharArray())
+        {
+            if(Input.anyKeyDown)
+            {
+                dialogNpcText.text = line;
+                break;
+            }
+            dialogNpcText.text += letter;
+            yield return new WaitForSeconds(typingSpeed);
+        }
+
+        typingCoroutine = null;
     }
 }
