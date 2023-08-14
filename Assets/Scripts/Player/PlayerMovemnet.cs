@@ -9,22 +9,26 @@ public class PlayerMovemnet : MonoBehaviour
     [SerializeField] private float turnSpeed = 360;
 
     [Header("Dashes")]
+    [SerializeField] private float recoverFromDashTime = 0.2f;
     [SerializeField] private float dashMaxDistance = 5f;
+    [SerializeField] private float dashForceMultiplier = 5f;
     [SerializeField] private int dashMaxAmount = 2;
     [SerializeField] private float dashReloadTime = 2;
     [SerializeField] private LayerMask dashBlockedLayers;
 
     private Rigidbody rb;
+    private Collider col;
     private InputManager inputManager;
-
     private Vector3 _movementInput = Vector3.zero;
-
     private int _dashAmount = 0;
+    private bool isGrounded = true;
+    private bool isDashing = false;
 
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        col = GetComponent<Collider>();
         inputManager = FindObjectOfType<InputManager>();
         _dashAmount = dashMaxAmount;
         StartCoroutine(DashTimed());
@@ -38,7 +42,7 @@ public class PlayerMovemnet : MonoBehaviour
         if(inputManager.DashInput && _dashAmount > 0) 
         {
             _dashAmount--;
-            Dash();
+            StartCoroutine(Dash());
         }
         //
         // looking
@@ -49,21 +53,31 @@ public class PlayerMovemnet : MonoBehaviour
             transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
             //rb.rotation = Quaternion.Lerp(transform.rotation, rot, turnSpeed * Time.deltaTime);
         }
+        // check if there is a ground beneath
+        if(!Physics.Raycast(transform.position, Vector3.down, 1.5f) && isGrounded)
+        {
+            isGrounded = false;
+        }
+        else if (Physics.Raycast(transform.position, Vector3.down, 1.5f) && !isGrounded)
+        {
+            isGrounded = true;
+        }
     }
 
     private void FixedUpdate() 
     {
         //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
-        rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;
+        if(isGrounded && !isDashing) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;
     }
 
-    private void Dash() 
+    private IEnumerator Dash() 
     {
-        Vector3 dash = transform.position;
-
+        isDashing = true;
+        Vector3 dash = Vector3.zero;
+        col.enabled = false;
         // making sure we dont go pass walls
         float dashDistance = dashMaxDistance;
-        if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance  + 1, dashBlockedLayers)) 
+        if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
         {
             dashDistance = hit.distance - 1;
         }
@@ -77,8 +91,12 @@ public class PlayerMovemnet : MonoBehaviour
             dash += _movementInput.x * dashDistance * Vector3.right.ToIso();
         }
         
-        rb.MovePosition(dash);
-        rb.velocity = Vector3.zero;
+        // TODO
+        // dashing towards the mouse when no input from WASD
+        rb.velocity = dash * dashForceMultiplier;
+        yield return new WaitForSeconds(recoverFromDashTime);
+        col.enabled = true;
+        isDashing = false;
     }
 
     private IEnumerator DashTimed() 
