@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Bounty", menuName = "ScriptableObjects/Bounty")]
-public class Bounty : ScriptableObject
+public class BountySO : ScriptableObject
 {
     public string bountyName;
     public string bountyDescription;
     [Range(0f, 100f)] public float bountyChancesToAppear;
     public int minModifierAmount;
     public int maxModifierAmount;   
-    public List<BountyModifier> bountyModifiers;
+    public List<BountyModifierSO> bountyModifiers;
 
-    public void SetModifiers(List<BountyModifier> modifiers)
+    public void SetModifiers(List<BountyModifierSO> modifiers)
     {
         bountyModifiers = modifiers;
     }

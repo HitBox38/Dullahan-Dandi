@@ -6,7 +6,7 @@ using System;
 
 public class BountyBoardUI : MonoBehaviour
 {
-    public static event Action<Bounty> OnPlayerChooseBounty;
+    public static event Action<BountySO> OnPlayerChooseBounty;
 
     [SerializeField] private Transform[] bountiesParents;
     [SerializeField] private Transform[] modifierParents;
@@ -16,7 +16,7 @@ public class BountyBoardUI : MonoBehaviour
 
     [SerializeField] private BountyBoard bountyBoard;
 
-    private Dictionary<int, Bounty> bountyMap = new();
+    private Dictionary<int, BountySO> bountyMap = new();
 
     // Start is called before the first frame update
     private IEnumerator Start()
@@ -30,7 +30,7 @@ public class BountyBoardUI : MonoBehaviour
         for(int i = 0; i < bountiesParents.Length; i++)
         {
             // because there should always be 3 bounties to see so they share the index
-            foreach(BountyModifier modifier in bountyBoard.bountiesToShow[i].bountyModifiers)
+            foreach(BountyModifierSO modifier in bountyBoard.bountiesToShow[i].bountyModifiers)
             {
                 GameObject modBlock = Instantiate(modifierBlockPrefab, modifierParents[i]);
                 modBlock.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = modifier.modifierName;

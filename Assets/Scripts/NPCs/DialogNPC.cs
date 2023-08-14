@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 public class DialogNPC : MonoBehaviour
 {
-    [SerializeField] private DialogHolderData dialogsDataHolder;
+    [SerializeField] private DialogHolderDataSO dialogsDataHolder;
 
     [SerializeField] private string npcName;
     public int DialogIndex {get; private set;} = 0;

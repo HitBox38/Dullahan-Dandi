@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NpcDialogDataHolder", menuName = "ScriptableObjects/DialogDataHolder")]
-public class DialogHolderData : ScriptableObject
+public class DialogHolderDataSO : ScriptableObject
 {
     public TextAsset[] dialogsJsons;
 }

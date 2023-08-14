@@ -5,14 +5,14 @@ using System;
 
 public class BountyBoard : MonoBehaviour
 {
-    public List<Bounty> bountiesToShow {get; private set;} = new();
+    public List<BountySO> bountiesToShow {get; private set;} = new();
 
     [Header("Bounties")]
-    [SerializeField] private List<Bounty> bounties;
+    [SerializeField] private List<BountySO> bounties;
     [SerializeField] private int bountiesAmount = 3;
 
     [Header("Modifiers")]
-    [SerializeField] private List<BountyModifier> bountyModifiers;
+    [SerializeField] private List<BountyModifierSO> bountyModifiers;
     //[SerializeField] private int maxModifiersPerBounty = 2;
 
     private void Awake() 
@@ -22,7 +22,7 @@ public class BountyBoard : MonoBehaviour
             float bountyChance = UnityEngine.Random.Range(0, 100);
 
             int bountyIndex = UnityEngine.Random.Range(0, bountiesAmount);
-            Bounty bounty = bounties[bountyIndex];
+            BountySO bounty = bounties[bountyIndex];
 
             while(bounty.bountyChancesToAppear < bountyChance)
             {
@@ -32,13 +32,13 @@ public class BountyBoard : MonoBehaviour
             }
 
             int modifierAmount = UnityEngine.Random.Range(bounty.minModifierAmount, bounty.maxModifierAmount);
-            List<BountyModifier> modifiers = new();
+            List<BountyModifierSO> modifiers = new();
             for(int j = 0; j < modifierAmount; j++)
             {
                 float modifierChance = UnityEngine.Random.Range(0, 100);
 
                 int modifierIndex = UnityEngine.Random.Range(0, bountyModifiers.Count);
-                BountyModifier randomModifier = bountyModifiers[modifierIndex];
+                BountyModifierSO randomModifier = bountyModifiers[modifierIndex];
 
                 while(randomModifier.modifierChancesToAppear < modifierChance)
                 {
