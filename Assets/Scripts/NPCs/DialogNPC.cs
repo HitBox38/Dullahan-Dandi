@@ -33,11 +33,11 @@ public class DialogNPC : MonoBehaviour
 
     private void Update()
     {
-        if(!DialogUIManager.IsTalking && !lastDialog && !npcTalkMark.activeInHierarchy)
+        if(!DialogUIManager.IsTalking && !lastDialog && !lastNode && !npcTalkMark.activeInHierarchy)
         {
             npcTalkMark.SetActive(true);
         }
-        else if (npcTalkMark.activeInHierarchy && (DialogUIManager.IsTalking || lastDialog))
+        else if (npcTalkMark.activeInHierarchy && (DialogUIManager.IsTalking || (lastDialog && lastNode)))
         {
             npcTalkMark.SetActive(false);
         }
