@@ -4,8 +4,9 @@ using UnityEngine;
 public class DialogNPC : MonoBehaviour
 {
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
-
     [SerializeField] private string npcName;
+    [SerializeField] private GameObject npcTalkMark;
+
     public int DialogIndex {get; private set;} = 0;
     public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
     public string GetNpcName => npcName;
@@ -16,16 +17,29 @@ public class DialogNPC : MonoBehaviour
     private DialogData _currentDialog;
     private Node _currentNode;
     private bool lastNode = false;
+    private bool lastDialog = false;
 
     private void Start() 
     {
         if(dialogsDataHolder.dialogsJsons.Length != 0) 
         {
-            InitiateDialogData(0);
+            InitiateDialogData(DialogIndex);
         }
         else 
         {
             Debug.LogError("Couldnt Load from jsons objects");
+        }
+    }
+
+    private void Update()
+    {
+        if(!DialogUIManager.IsTalking && !lastDialog && !npcTalkMark.activeInHierarchy)
+        {
+            npcTalkMark.SetActive(true);
+        }
+        else if (npcTalkMark.activeInHierarchy && (DialogUIManager.IsTalking || lastDialog))
+        {
+            npcTalkMark.SetActive(false);
         }
     }
 
@@ -47,7 +61,14 @@ public class DialogNPC : MonoBehaviour
         if(lastNode && DialogIndex < dialogsDataHolder.dialogsJsons.Length - 1) 
         {
             DialogIndex++;
+            // TODO 
+            // 1. make this only on Start so that each time we reset the scene it will be a different dialog
+            // 2. create a script that has DontDestroyOnLoad() and has each NPCs DialogIndex stored so we wont lose it as we progress through scenes
             InitiateDialogData(DialogIndex);
+        }
+        else if (DialogIndex >= dialogsDataHolder.dialogsJsons.Length - 1)
+        {
+            lastDialog = true;
         }
     }
 
@@ -76,6 +97,7 @@ public class DialogNPC : MonoBehaviour
                 // if the next node has a buff attached then
                 if(node.affectionRequired > 1) // maybe need anouther variable but it works for now
                 {
+                    // TODO
                     // activate buff
                 }
             }

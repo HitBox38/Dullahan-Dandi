@@ -18,10 +18,12 @@ public class DialogUIManager : MonoBehaviour
     [SerializeField] private float typingSpeed = 0.04f;
     [SerializeField] private int numberOfRows = 3;
 
+    public static bool IsTalking {get; private set;} = false;
+
     private Node _currentNode = null;
     private DialogNPC _currentNpc = null;
-
     private Coroutine typingCoroutine;
+    //private string currentlyViewed = "";
 
     private void OnEnable() 
     {
@@ -39,7 +41,7 @@ public class DialogUIManager : MonoBehaviour
     
     private void SendChoice(Choice choice)
     {
-        if(_currentNpc != null)
+        if(_currentNpc != null && typingCoroutine == null)
         {
             _currentNpc.PlayerChoose(choice);
             RefreshUI();
@@ -53,11 +55,13 @@ public class DialogUIManager : MonoBehaviour
             dialogUIParent.SetActive(false);
             _currentNpc = null;
             _currentNode = null;
+            IsTalking = false;
             return; 
         } 
         _currentNpc = npc;
         _currentNode = _currentNpc.GetCurrentNode;
         // _currentNpc.ApproachNpc(); - shouldnt be here??
+        IsTalking = true;
         dialogUIParent.SetActive(true);
         dialogHud.SetActive(false);
         RefreshUI();
@@ -107,12 +111,10 @@ public class DialogUIManager : MonoBehaviour
             // update ui
             // to be changed with a regulator that makes dialog appear on the go like in all text games nowdays
 
-            //dialogNpcText.text = DialogSystem.GetNodeContent(_currentNode);
-            if(typingCoroutine == null)
-            {
-                typingCoroutine = StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));
-            }
-            
+            typingCoroutine ??= StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));
+
+            //currentlyViewed = DialogSystem.GetNodeContent(_currentNode);
+
             nameNpcText.text = _currentNpc.GetNpcName;
 
             CreateChoicesButtons();
@@ -124,7 +126,7 @@ public class DialogUIManager : MonoBehaviour
         dialogNpcText.text = "";
         foreach(char letter in line.ToCharArray())
         {
-            if(Input.anyKeyDown)
+            if(Input.anyKey)
             {
                 dialogNpcText.text = line;
                 break;
