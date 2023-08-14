@@ -63,7 +63,7 @@ public class PlayerMovemnet : MonoBehaviour
 
         // making sure we dont go pass walls
         float dashDistance = dashMaxDistance;
-        if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+        if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance  + 1, dashBlockedLayers)) 
         {
             dashDistance = hit.distance - 1;
         }
