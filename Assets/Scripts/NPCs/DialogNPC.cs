@@ -62,6 +62,19 @@ public class DialogNPC : MonoBehaviour
 
     private void Update()
     {
+        if(_currentNode != null)
+        {
+            if(_currentNode.choices.Count <= 0)
+            {
+                // Last Node in the dialog move to new dialog
+                lastNode = true;
+            }
+            else
+            {
+                lastNode = false;
+            }
+        }
+        
         if(!DialogUIManager.IsTalking && !lastDialog && !lastNode && !npcTalkMark.activeInHierarchy)
         {
             npcTalkMark.SetActive(true);
@@ -109,15 +122,6 @@ public class DialogNPC : MonoBehaviour
             {
                 //choice
                 _currentNode = node;
-                if(node.choices.Count <= 0)
-                {
-                    // Last Node in the dialog move to new dialog
-                    lastNode = true;
-                }
-                else
-                {
-                    lastNode = false;
-                }
                 // Add affection based on the affectionToAdd value
                 AffectionForPlayer += node.affectionToAdd;
                 // And making sure it never goes below 0 so that it doesnt close all options that require 0 affection

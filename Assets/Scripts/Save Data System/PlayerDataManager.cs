@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System;
 
 [System.Serializable]
@@ -43,6 +44,8 @@ public class PlayerDataManager : MonoBehaviour
     private string path;
     private int loginCounter = 0;
 
+    private int previousSceneIndex = 0;
+
     private PlayerData SavedPlayerData = null;
 
     public static event Action<PlayerData> OnGameLoadedPlayerData;
@@ -67,17 +70,26 @@ public class PlayerDataManager : MonoBehaviour
             SaveData();
         }
     }
-    // TODO 
+
     // saving between scenes
+    private void Update()
+    {
+        if(SceneManager.GetActiveScene().buildIndex != previousSceneIndex)
+        {
+            previousSceneIndex = SceneManager.GetActiveScene().buildIndex;
+            AddDataToSave();
+        }
+    }
+
     private void OnApplicationQuit()
     {
-        SaveData();
+        AddDataToSave();
     }
 
     private void SaveData()
     {
-        PlayerData data = new(GetAllChoices(), loginCounter);
-        string dataToSave = JsonConvert.SerializeObject(data);
+        SavedPlayerData = new(GetAllChoices(), loginCounter);
+        string dataToSave = JsonConvert.SerializeObject(SavedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(path, dataToSave);
         Debug.Log("SAVED DATA");
@@ -90,6 +102,36 @@ public class PlayerDataManager : MonoBehaviour
         SavedPlayerData = JsonConvert.DeserializeObject<PlayerData>(dataToLoad);
         Debug.Log("LOADED DATA");
         OnGameLoadedPlayerData?.Invoke(SavedPlayerData);
+    }
+
+    private void AddDataToSave()
+    {
+        List<PlayerChoicesData> toAdd = GetAllChoices();
+        for(int i = 0; i < toAdd.Count; i++)
+        {
+            PlayerChoicesData newChoiceData = toAdd[i];
+            for (int j = 0; j < SavedPlayerData.allPlayerChoices.Count; j++)
+            {
+                PlayerChoicesData oldChoiceData = SavedPlayerData.allPlayerChoices[j];
+                if(newChoiceData.NpcName == oldChoiceData.NpcName)
+                {
+                    if(newChoiceData != oldChoiceData)
+                    {
+                        SavedPlayerData.allPlayerChoices[j] = newChoiceData;
+                    }
+                }
+            }
+            if(SavedPlayerData.allPlayerChoices.Contains(newChoiceData))
+            {
+                toAdd.Remove(newChoiceData);
+            }
+        }
+        SavedPlayerData.allPlayerChoices.AddRange(toAdd);
+        // add more as neccacery
+        string dataToSave = JsonConvert.SerializeObject(SavedPlayerData);
+        dataToSave = DecryptionConverterData(dataToSave);
+        File.WriteAllText(path, dataToSave);
+        Debug.Log("ADDED DATA TO SAVE");
     }
 
     private List<PlayerChoicesData> GetAllChoices()
@@ -106,6 +148,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private string DecryptionConverterData(string data)
     {
+        if(!encrypt) return data;
         string newData = "";
         for(int i = 0; i < data.Length; i++)
         {
