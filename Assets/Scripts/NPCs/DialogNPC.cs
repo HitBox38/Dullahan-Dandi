@@ -1,11 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
+using Newtonsoft.Json;
 using UnityEngine;
 public class DialogNPC : MonoBehaviour
 {
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
     [SerializeField] private GameObject npcTalkMark;
+    [SerializeField] private float loadDelay = .5f;
 
     public int DialogIndex {get; private set;} = 0;
     public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
@@ -19,8 +22,34 @@ public class DialogNPC : MonoBehaviour
     private bool lastNode = false;
     private bool lastDialog = false;
 
-    private void Start() 
+    private void Awake()
     {
+        PlayerDataManager.OnGameLoadedPlayerData += LoadDataToNPC;
+    }
+
+    private void OnDestroy()
+    {
+        PlayerDataManager.OnGameLoadedPlayerData -= LoadDataToNPC;
+    }
+
+    private void LoadDataToNPC(PlayerData data)
+    {
+        if(data != null)
+        {
+            foreach(PlayerChoicesData choicesData in data.allPlayerChoices)
+            {
+                if(choicesData.NpcName == npcName)
+                {
+                    DialogIndex = choicesData.currentDialogIndex;
+                    _currentNode = choicesData.currentNode;
+                }
+            }
+        }
+    }
+
+    private IEnumerator Start() 
+    {
+        yield return new WaitForSeconds(loadDelay);
         if(dialogsDataHolder.dialogsJsons.Length != 0) 
         {
             InitiateDialogData(DialogIndex);
@@ -47,12 +76,12 @@ public class DialogNPC : MonoBehaviour
     {
         _dialogJson = dialogsDataHolder.dialogsJsons[index];
         _currentDialog = GetDialogData(_dialogJson.text);
-        _currentNode = DialogSystem.GetFirstNode(_currentDialog);
+        _currentNode ??= DialogSystem.GetFirstNode(_currentDialog);
     }
 
     private DialogData GetDialogData(string json)
     {
-        DialogData dialogData = JsonUtility.FromJson<DialogData>(json);
+        DialogData dialogData = JsonConvert.DeserializeObject<DialogData>(json);//JsonUtility.FromJson<DialogData>(json); // moved to newtonsoft
         return dialogData;
     }
 
