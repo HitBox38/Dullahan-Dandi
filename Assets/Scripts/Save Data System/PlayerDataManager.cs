@@ -44,11 +44,26 @@ public class PlayerDataManager : MonoBehaviour
     private string path;
     private int loginCounter = 0;
 
-    private int previousSceneIndex = 0;
+    //private int previousSceneIndex = 0;
 
     private PlayerData SavedPlayerData = null;
 
     public static event Action<PlayerData> OnGameLoadedPlayerData;
+
+    private void OnEnable()
+    {
+        SceneController.OnSceneMove += BetweenScenesLoader;
+    }
+
+    private void OnDisable()
+    {
+        SceneController.OnSceneMove -= BetweenScenesLoader;
+    }
+
+    private void BetweenScenesLoader(int index)
+    {
+        AddDataToSave();
+    }
 
     private void Start()
     {
@@ -72,14 +87,14 @@ public class PlayerDataManager : MonoBehaviour
     }
 
     // saving between scenes
-    private void Update()
-    {
-        if(SceneManager.GetActiveScene().buildIndex != previousSceneIndex)
-        {
-            previousSceneIndex = SceneManager.GetActiveScene().buildIndex;
-            AddDataToSave();
-        }
-    }
+    // private void Update()
+    // {
+    //     if(SceneManager.GetActiveScene().buildIndex != previousSceneIndex)
+    //     {
+    //         previousSceneIndex = SceneManager.GetActiveScene().buildIndex;
+    //         AddDataToSave();
+    //     }
+    // }
 
     private void OnApplicationQuit()
     {
