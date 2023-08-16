@@ -13,6 +13,8 @@ public class SceneController : MonoBehaviour
 
     public static event Action<int> OnSceneMove;
 
+    public int GetCurrentSceneIndex => _currentSceneIndex;
+
     private void OnEnable()
     {
         SceneManager.activeSceneChanged += SceneMoved;
@@ -33,11 +35,21 @@ public class SceneController : MonoBehaviour
         activeScenesAmount = SceneManager.sceneCount;
     }
 
-    private void MoveScene(int moveIndexAdditive)
+    private void MoveSceneAdditive(int moveIndexAdditive)
     {
         if(moveIndexAdditive + _currentSceneIndex < activeScenesAmount)
         {
             _currentSceneIndex += moveIndexAdditive;
+            Debug.Log($"The scene index is {_currentSceneIndex}");
+            SceneManager.LoadScene(_currentSceneIndex);
+        }
+    }
+
+    private void MoveScene(int index)
+    {
+        if(index != _currentSceneIndex && index < activeScenesAmount)
+        {
+            _currentSceneIndex = index;
             Debug.Log($"The scene index is {_currentSceneIndex}");
             SceneManager.LoadScene(_currentSceneIndex);
         }

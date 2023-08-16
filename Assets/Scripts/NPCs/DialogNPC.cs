@@ -1,12 +1,15 @@
 using System.Collections;
-using System.Collections.Generic;
+using System;
 using JetBrains.Annotations;
 using Newtonsoft.Json;
 using UnityEngine;
 public class DialogNPC : MonoBehaviour
 {
+    public static event Action<PlayerStatBuffSO> OnNpcGiveBlessing;
+
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
+    [SerializeField] private PlayerStatBuffSO npcBlessing;
     [SerializeField] private GameObject npcTalkMark;
     [SerializeField] private float loadDelay = .5f;
 
@@ -132,6 +135,7 @@ public class DialogNPC : MonoBehaviour
                 {
                     // TODO
                     // activate buff
+                    OnNpcGiveBlessing?.Invoke(npcBlessing);
                 }
             }
         }

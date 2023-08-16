@@ -5,7 +5,6 @@ using UnityEngine;
 public class PlayerMovemnet : MonoBehaviour
 {
 
-    [SerializeField] private float speed = 5f;
     [SerializeField] private float turnSpeed = 360;
 
     [Header("Dashes")]
@@ -18,15 +17,18 @@ public class PlayerMovemnet : MonoBehaviour
 
     private Rigidbody rb;
     private Collider col;
+    private PlayerStatsManager statsManager;
     private InputManager inputManager;
     private Vector3 _movementInput = Vector3.zero;
     private int _dashAmount = 0;
     private bool isGrounded = true;
     private bool isDashing = false;
+    private float speed = 5f;
 
     // Start is called before the first frame update
-    void Start()
+    private void Start()
     {
+        statsManager = GetComponent<PlayerStatsManager>();
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
         inputManager = FindObjectOfType<InputManager>();
@@ -35,8 +37,10 @@ public class PlayerMovemnet : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        if(speed != statsManager.AllPlayerStats[1].statValue) speed = statsManager.AllPlayerStats[1].statValue;
+
         _movementInput = inputManager.MovementInput;
 
         if(inputManager.DashInput && _dashAmount > 0) 

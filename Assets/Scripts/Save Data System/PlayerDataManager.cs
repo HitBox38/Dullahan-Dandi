@@ -11,11 +11,14 @@ public class PlayerData
 {
     // can have more depending on coinage and battle stuff
     public List<PlayerChoicesData> allPlayerChoices;
+    public List<PlayerStat> allPlayerStats;
+
     public int loginCount;
 
-    public PlayerData(List<PlayerChoicesData> allChoices, int count)
+    public PlayerData(List<PlayerChoicesData> allChoices, List<PlayerStat> stats, int count)
     {
         allPlayerChoices = allChoices;
+        allPlayerStats = stats;
         loginCount = count;
     }
 }
@@ -44,11 +47,11 @@ public class PlayerDataManager : MonoBehaviour
     private string path;
     private int loginCounter = 0;
 
-    //private int previousSceneIndex = 0;
-
-    private PlayerData SavedPlayerData = null;
+    private PlayerData savedPlayerData = null;
 
     public static event Action<PlayerData> OnGameLoadedPlayerData;
+
+    public PlayerData GetSavedPlayerData => savedPlayerData;
 
     private void OnEnable()
     {
@@ -62,7 +65,13 @@ public class PlayerDataManager : MonoBehaviour
 
     private void BetweenScenesLoader(int index)
     {
-        AddDataToSave();
+        if(File.Exists(path)) AddDataToSave();
+    }
+
+    private void DeleteSaveFile()
+    {
+        if(File.Exists(path)) File.Delete(path);
+        else Debug.LogWarning("No save file was found!");
     }
 
     private void Start()
@@ -76,7 +85,7 @@ public class PlayerDataManager : MonoBehaviour
         if(File.Exists(path))
         {
             LoadData();
-            loginCounter = SavedPlayerData.loginCount + 1;
+            loginCounter = savedPlayerData.loginCount + 1;
             Debug.Log($"You have started the game {loginCounter} times" );
         }
         else 
@@ -103,8 +112,8 @@ public class PlayerDataManager : MonoBehaviour
 
     private void SaveData()
     {
-        SavedPlayerData = new(GetAllChoices(), loginCounter);
-        string dataToSave = JsonConvert.SerializeObject(SavedPlayerData);
+        savedPlayerData = new(GetAllChoices(), GetPlayerStats(), loginCounter);
+        string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(path, dataToSave);
         Debug.Log("SAVED DATA");
@@ -114,9 +123,9 @@ public class PlayerDataManager : MonoBehaviour
     {
         string dataToLoad = File.ReadAllText(path);
         dataToLoad = DecryptionConverterData(dataToLoad);
-        SavedPlayerData = JsonConvert.DeserializeObject<PlayerData>(dataToLoad);
+        savedPlayerData = JsonConvert.DeserializeObject<PlayerData>(dataToLoad);
         Debug.Log("LOADED DATA");
-        OnGameLoadedPlayerData?.Invoke(SavedPlayerData);
+        OnGameLoadedPlayerData?.Invoke(savedPlayerData);
     }
 
     private void AddDataToSave()
@@ -125,25 +134,26 @@ public class PlayerDataManager : MonoBehaviour
         for(int i = 0; i < toAdd.Count; i++)
         {
             PlayerChoicesData newChoiceData = toAdd[i];
-            for (int j = 0; j < SavedPlayerData.allPlayerChoices.Count; j++)
+            for (int j = 0; j < savedPlayerData.allPlayerChoices.Count; j++)
             {
-                PlayerChoicesData oldChoiceData = SavedPlayerData.allPlayerChoices[j];
+                PlayerChoicesData oldChoiceData = savedPlayerData.allPlayerChoices[j];
                 if(newChoiceData.NpcName == oldChoiceData.NpcName)
                 {
                     if(newChoiceData != oldChoiceData)
                     {
-                        SavedPlayerData.allPlayerChoices[j] = newChoiceData;
+                        savedPlayerData.allPlayerChoices[j] = newChoiceData;
                     }
                 }
             }
-            if(SavedPlayerData.allPlayerChoices.Contains(newChoiceData))
+            if(savedPlayerData.allPlayerChoices.Contains(newChoiceData))
             {
                 toAdd.Remove(newChoiceData);
             }
         }
-        SavedPlayerData.allPlayerChoices.AddRange(toAdd);
+        savedPlayerData.allPlayerChoices.AddRange(toAdd);
         // add more as neccacery
-        string dataToSave = JsonConvert.SerializeObject(SavedPlayerData);
+        savedPlayerData.allPlayerStats = GetPlayerStats();
+        string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(path, dataToSave);
         Debug.Log("ADDED DATA TO SAVE");
@@ -159,6 +169,12 @@ public class PlayerDataManager : MonoBehaviour
             allChoices.Add(choiceData);
         }
         return allChoices;
+    }
+
+    private List<PlayerStat> GetPlayerStats()
+    {
+        PlayerStatsManager statsManager = FindObjectOfType<PlayerStatsManager>();
+        return statsManager.AllPlayerStats;
     }
 
     private string DecryptionConverterData(string data)
