@@ -20,21 +20,22 @@ public class PlayerStat
     public List<StatBuff> activeBuffs;
 }
 
+[System.Serializable]
+public class StatBuff
+{
+    public PlayerStatsType buffStatType;
+    public float buffAmount;
+    public int buffSceneSurvivingAmount;
+    public int BuffReceiveSceneIndex;
+}
+
 public class PlayerStatsManager : MonoBehaviour
 {
     
-    public static event Action<PlayerStat> OnPlayerRecieveBuff;
-    public List<PlayerStat> AllPlayerStats {get; private set;} = new();
+    public event Action<PlayerStat> OnPlayerStatChange;
+    public List<PlayerStat> AllPlayerStats {get; private set;}
 
     [Header("Stats")]
-    // [SerializeField] private float powerStatBaseValue = 15;
-    // [SerializeField] private float powerStatMaxValue = 500;
-    // [SerializeField] private float nimblenessStatBaseValue = 15;
-    // [SerializeField] private float nimblenessStatMaxValue = 50;
-    // [SerializeField] private float witsStatBaseValue = 15;
-    // [SerializeField] private float witsStatMaxValue = 100;
-    // [SerializeField] private float toughnessStatBaseValue = 15;
-    // [SerializeField] private float toughnessStatMaxValue = 1000;
     [SerializeField] private PlayerStat powerStatData;
     [SerializeField] private PlayerStat nimblenessStatData;
     [SerializeField] private PlayerStat witsStatData;
@@ -43,64 +44,73 @@ public class PlayerStatsManager : MonoBehaviour
     private int sceneCounter = 0;
     private SceneController sc;
 
-    // [Header("Buffs")]
-    // [SerializeField] private PlayerStatBuffSO[] playerStatBuffs;
-
     private void Awake()
     {
-        sc = FindObjectOfType<SceneController>();
         // events
         PlayerDataManager.OnGameLoadedPlayerData += LoadStats;
         DialogNPC.OnNpcGiveBlessing += PlayerRecieveBuff;
-        // save data between scenes
-        PlayerDataManager dataManager = FindObjectOfType<PlayerDataManager>();
-        if(dataManager.GetSavedPlayerData != null)
-            AllPlayerStats = FindObjectOfType<PlayerDataManager>().GetSavedPlayerData.allPlayerStats;
     }
 
     private void OnDestroy()
     {
-         PlayerDataManager.OnGameLoadedPlayerData -= LoadStats;
-         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
+        PlayerDataManager.OnGameLoadedPlayerData -= LoadStats;
+        DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
     }
     
     private void LoadStats(PlayerData data)
     {
         AllPlayerStats = data.allPlayerStats;
+        foreach(PlayerStat stat in AllPlayerStats)
+        {
+            // initialize the stat for other scripts on the player
+            OnPlayerStatChange?.Invoke(stat);
+            // making sure we see the stat in the inspector
+            switch(stat.statType)
+            {
+                case PlayerStatsType.Power:
+                    powerStatData = stat;
+                    break;
+                case PlayerStatsType.Nimbleness:
+                    nimblenessStatData = stat;
+                    break;
+                case PlayerStatsType.Wits:
+                    witsStatData = stat;
+                    break;
+                case PlayerStatsType.Toughnesss:
+                    toughnessStatData = stat;
+                    break;
+            }
+        }
         sceneCounter++;
     }
 
-    private void Start()
+    private IEnumerator Start()
     {
-        InitializeStatsData();
+        sc = FindObjectOfType<SceneController>();
+        // save data between scenes
+        // PlayerDataManager dataManager = FindObjectOfType<PlayerDataManager>();
+        // if(dataManager.GetSavedPlayerData != null)
+        // {
+        //     AllPlayerStats = FindObjectOfType<PlayerDataManager>().GetSavedPlayerData.allPlayerStats;
+        // }
+        // else InitializeStatsData();
+        yield return new WaitForSeconds(.25f); // making sure everything loaded before we initialize the data
+        if(AllPlayerStats == null) InitializeStatsData();
     }
 
     private void InitializeStatsData()
     {
-        // PlayerStat powerStat = new();
-        // PlayerStat nimblenessStat = new();
-        // PlayerStat witsStat = new();
-        // PlayerStat toughnessStat = new();
-
-        // powerStat.statValue = powerStatBaseValue;
-        // powerStat.statMaxValue = powerStatMaxValue;
-        // nimblenessStat.statValue = nimblenessStatBaseValue;
-        // nimblenessStat.statMaxValue = nimblenessStatMaxValue;
-        // witsStat.statValue = witsStatBaseValue;
-        // witsStat.statMaxValue = witsStatMaxValue;
-        // toughnessStat.statValue = toughnessStatBaseValue;
-        // toughnessStat.statMaxValue = toughnessStatMaxValue;
-
-        // AllPlayerStats.Add(powerStat);
-        // AllPlayerStats.Add(nimblenessStat);
-        // AllPlayerStats.Add(witsStat);
-        // AllPlayerStats.Add(toughnessStat);
-        if(AllPlayerStats.Count <= 0)
+        AllPlayerStats ??= new()
+            {
+                powerStatData,
+                nimblenessStatData,
+                witsStatData,
+                toughnessStatData
+            };
+        foreach(PlayerStat stat in AllPlayerStats)
         {
-            AllPlayerStats.Add(powerStatData);
-            AllPlayerStats.Add(nimblenessStatData);
-            AllPlayerStats.Add(witsStatData);
-            AllPlayerStats.Add(toughnessStatData);
+            // initialize the stat for other scripts on the player
+            OnPlayerStatChange?.Invoke(stat);
         }
     }
     // private void PlayerRecieveBuff(PlayerStatsType buffType)
@@ -139,6 +149,7 @@ public class PlayerStatsManager : MonoBehaviour
                 {
                     stat.statValue += statBuff.buffAmount;
                     stat.activeBuffs.Add(statBuff);
+                    OnPlayerStatChange?.Invoke(stat);
                 }
             }
         }

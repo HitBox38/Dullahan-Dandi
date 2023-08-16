@@ -25,10 +25,25 @@ public class PlayerMovemnet : MonoBehaviour
     private bool isDashing = false;
     private float speed = 5f;
 
+    private void Awake()
+    {
+        statsManager = GetComponent<PlayerStatsManager>();
+        statsManager.OnPlayerStatChange += ChanceSpeed;
+    }
+
+    private void OnDestroy()
+    {
+        statsManager.OnPlayerStatChange -= ChanceSpeed;
+    }
+
+    private void ChanceSpeed(PlayerStat stat)
+    {
+        if(stat.statType == PlayerStatsType.Nimbleness) speed = stat.statValue;
+    }
+
     // Start is called before the first frame update
     private void Start()
     {
-        statsManager = GetComponent<PlayerStatsManager>();
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
         inputManager = FindObjectOfType<InputManager>();
@@ -39,7 +54,7 @@ public class PlayerMovemnet : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if(speed != statsManager.AllPlayerStats[1].statValue) speed = statsManager.AllPlayerStats[1].statValue;
+        // if(speed != statsManager.AllPlayerStats[1].statValue) speed = statsManager.AllPlayerStats[1].statValue;
 
         _movementInput = inputManager.MovementInput;
 

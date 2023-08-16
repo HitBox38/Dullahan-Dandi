@@ -15,7 +15,6 @@ public class DialogUIManager : MonoBehaviour
 
     [Header("Polish")]
     [SerializeField] private float typingSpeed = 0.04f;
-    [SerializeField] private int numberOfRows = 3;
 
     public static bool IsTalking {get; private set;} = false;
 

@@ -2,15 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[System.Serializable]
-public class StatBuff
-{
-    public PlayerStatsType buffStatType;
-    public float buffAmount;
-    public int buffSceneSurvivingAmount;
-    public int BuffReceiveSceneIndex {get; set;} = 0;
-}
-
 public enum BuffRarity
 {
     Normal,

@@ -110,6 +110,10 @@
         {
           "text": "\"Thank you\"",
           "destination": "Lorcan Training menu"
+        },
+        {
+          "text": "\"I allready have a blessing thank you\"",
+          "destination": "Lorcan Training menu"
         }
       ],
       "content": [

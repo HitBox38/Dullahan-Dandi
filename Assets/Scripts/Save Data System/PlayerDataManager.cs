@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using System;
 
 [System.Serializable]
@@ -51,7 +50,7 @@ public class PlayerDataManager : MonoBehaviour
 
     public static event Action<PlayerData> OnGameLoadedPlayerData;
 
-    public PlayerData GetSavedPlayerData => savedPlayerData;
+    public static PlayerDataManager Instance;
 
     private void OnEnable()
     {
@@ -65,7 +64,13 @@ public class PlayerDataManager : MonoBehaviour
 
     private void BetweenScenesLoader(int index)
     {
-        if(File.Exists(path)) AddDataToSave();
+        //if(File.Exists(path) && index >= 1) AddDataToSave();
+        if(File.Exists(path) && index >= 1) LoadData();
+    }
+
+    private void BeforeSceneMoveSaveData()
+    {
+        AddDataToSave();
     }
 
     private void DeleteSaveFile()
@@ -76,7 +81,15 @@ public class PlayerDataManager : MonoBehaviour
 
     private void Start()
     {
-        DontDestroyOnLoad(gameObject);
+        if(!Instance)
+        {
+            DontDestroyOnLoad(gameObject);
+            Instance = this;
+        }
+        else 
+        {
+            Destroy(gameObject);
+        }
 
         path = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;
 
@@ -90,7 +103,7 @@ public class PlayerDataManager : MonoBehaviour
         }
         else 
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            if(!Directory.Exists(Path.GetDirectoryName(path))) Directory.CreateDirectory(Path.GetDirectoryName(path));
             SaveData();
         }
     }
