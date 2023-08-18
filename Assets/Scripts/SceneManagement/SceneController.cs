@@ -7,51 +7,58 @@ using UnityEngine.SceneManagement;
 
 public class SceneController : MonoBehaviour
 {
-    
+    [SerializeField] private int hamletSceneIndex = 0;
+    [SerializeField] private int gameRunsSceneIndex = 1;
+
     private int _currentSceneIndex = 0;
-    private int activeScenesAmount = 0;
+    private BountySO _currentBounty = null;
 
     public static event Action<int> OnSceneMove;
 
     public int GetCurrentSceneIndex => _currentSceneIndex;
+    public int GetHamletSceneIndex => hamletSceneIndex;
+    public int GetGameRunsSceneIndex => gameRunsSceneIndex;
+    public BountySO GetCurrentBounty => _currentBounty;
 
     private void OnEnable()
     {
         SceneManager.activeSceneChanged += SceneMoved;
+        BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
     }
 
     private void OnDisable()
     {
         SceneManager.activeSceneChanged -= SceneMoved;
+        BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
+    }
+
+    private void MoveToBattleScene(BountySO bounty)
+    {
+        if(gameRunsSceneIndex != _currentSceneIndex)
+        {
+            _currentBounty = bounty;
+            _currentSceneIndex = gameRunsSceneIndex;
+            StartCoroutine(LoadSceneDelayed(.2f));
+        }
+    }
+
+    private IEnumerator LoadSceneDelayed(float time)
+    {
+        yield return new WaitForSeconds(time);
+        SceneManager.LoadScene(_currentSceneIndex);
+    }
+
+    private void MoveToHamletScene()
+    {
+        if(hamletSceneIndex != _currentSceneIndex)
+        {
+            _currentSceneIndex = hamletSceneIndex;
+            SceneManager.LoadScene(_currentSceneIndex);
+        }
     }
 
     private void SceneMoved(Scene from, Scene to)
     {
         OnSceneMove?.Invoke(_currentSceneIndex);
-    }
-
-    void Awake()
-    {
-        activeScenesAmount = SceneManager.sceneCount;
-    }
-
-    private void MoveSceneAdditive(int moveIndexAdditive)
-    {
-        if(moveIndexAdditive + _currentSceneIndex < activeScenesAmount)
-        {
-            _currentSceneIndex += moveIndexAdditive;
-            Debug.Log($"The scene index is {_currentSceneIndex}");
-            SceneManager.LoadScene(_currentSceneIndex);
-        }
-    }
-
-    private void MoveScene(int index)
-    {
-        if(index != _currentSceneIndex && index < activeScenesAmount)
-        {
-            _currentSceneIndex = index;
-            Debug.Log($"The scene index is {_currentSceneIndex}");
-            SceneManager.LoadScene(_currentSceneIndex);
-        }
     }
 }

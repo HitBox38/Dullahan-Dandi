@@ -32,7 +32,11 @@ public class PlayerSaveDataEditor : Editor
             string saveDataFolder = folderProperty.stringValue;
             string saveDataFile = fileProperty.stringValue;
             string path = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;// the path to the save file
-            if(File.Exists(path)) File.Delete(path); // delete the save file
+            if(File.Exists(path)) 
+            {
+                File.Delete(path); // delete the save file
+                Debug.Log($"Deleted file in -> {path}");
+            }
             else Debug.LogWarning("No save file was found!");
         }
     }

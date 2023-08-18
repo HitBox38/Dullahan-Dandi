@@ -11,7 +11,6 @@ public class PlayerData
     // can have more depending on coinage and battle stuff
     public List<PlayerChoicesData> allPlayerChoices;
     public List<PlayerStat> allPlayerStats;
-
     public int loginCount;
 
     public PlayerData(List<PlayerChoicesData> allChoices, List<PlayerStat> stats, int count)
@@ -27,12 +26,14 @@ public class PlayerChoicesData
     public string NpcName;
     public Node currentNode;
     public int currentDialogIndex;
+    public int blessingsRecieved;
 
-    public PlayerChoicesData(string name, Node node, int index)
+    public PlayerChoicesData(string name, Node node, int index, int numberOfBlessings)
     {
         NpcName = name;
         currentNode = node;
         currentDialogIndex = index;
+        blessingsRecieved = numberOfBlessings;
     }
 }
 
@@ -42,35 +43,73 @@ public class PlayerDataManager : MonoBehaviour
     [SerializeField] private string password = "ENTER RANDOM";
     [SerializeField] private string saveDataFolder = "Saved_Data";
     [SerializeField] private string saveDataFile = "save_l01.sav";
+    [SerializeField] private float recieverLoadDelay = .2f;
+    
+    public float GetRecieverLoadDelay => recieverLoadDelay;
+
+    public SceneController GetSceneController => sc;
 
     private string path;
     private int loginCounter = 0;
-
+    private bool firstLogin = true;
+    private SceneController sc;
     private PlayerData savedPlayerData = null;
 
     public static event Action<PlayerData> OnGameLoadedPlayerData;
+    public static event Action<PlayerData> OnGameLoadedNewScene;
 
     public static PlayerDataManager Instance;
+
+    private void Awake()
+    {
+        if(!Instance)
+        {
+            DontDestroyOnLoad(gameObject);
+            Instance = this;
+        }
+        else if (Instance != this)
+        {
+            Destroy(gameObject);
+        }
+        sc = GetComponent<SceneController>();
+    }
 
     private void OnEnable()
     {
         SceneController.OnSceneMove += BetweenScenesLoader;
+        PlayerStatsManager.OnPlayerStatNeedSave += PlayerStatSaveData;
+        DialogNPC.OnPlayerChooseAnswer += AddNpcDataToSave;
     }
 
     private void OnDisable()
     {
         SceneController.OnSceneMove -= BetweenScenesLoader;
+        PlayerStatsManager.OnPlayerStatNeedSave -= PlayerStatSaveData;
+        DialogNPC.OnPlayerChooseAnswer -= AddNpcDataToSave;
     }
 
     private void BetweenScenesLoader(int index)
     {
-        //if(File.Exists(path) && index >= 1) AddDataToSave();
-        if(File.Exists(path) && index >= 1) LoadData();
+        if(index == 0 && firstLogin) 
+        {
+            firstLogin = false;
+            return;
+        }
+        StartCoroutine(LoadedNewSceneDataLoaderDelayed());
     }
 
-    private void BeforeSceneMoveSaveData()
+    private IEnumerator LoadedNewSceneDataLoaderDelayed()
     {
-        AddDataToSave();
+        yield return new WaitForSeconds(.1f);
+        Debug.Log("Loading Data between scenes");
+        OnGameLoadedNewScene?.Invoke(savedPlayerData);
+    }
+
+    private void PlayerStatSaveData(List<PlayerStat> stats)
+    {
+        Debug.Log("Player Stats Saved!");
+        savedPlayerData.allPlayerStats = stats;
+        SaveData();
     }
 
     private void DeleteSaveFile()
@@ -81,16 +120,11 @@ public class PlayerDataManager : MonoBehaviour
 
     private void Start()
     {
-        if(!Instance)
-        {
-            DontDestroyOnLoad(gameObject);
-            Instance = this;
-        }
-        else 
-        {
-            Destroy(gameObject);
-        }
+        InitializeData();
+    }
 
+    private void InitializeData()
+    {
         path = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;
 
         Debug.Log("Save Data Location -> " + path);
@@ -104,28 +138,19 @@ public class PlayerDataManager : MonoBehaviour
         else 
         {
             if(!Directory.Exists(Path.GetDirectoryName(path))) Directory.CreateDirectory(Path.GetDirectoryName(path));
-            SaveData();
+            InitializeSaveDataFile();
         }
     }
 
-    // saving between scenes
-    // private void Update()
-    // {
-    //     if(SceneManager.GetActiveScene().buildIndex != previousSceneIndex)
-    //     {
-    //         previousSceneIndex = SceneManager.GetActiveScene().buildIndex;
-    //         AddDataToSave();
-    //     }
-    // }
-
     private void OnApplicationQuit()
     {
-        AddDataToSave();
+        // save all required information
+        // AddNpcDataToSave();
     }
 
-    private void SaveData()
+    private void InitializeSaveDataFile()
     {
-        savedPlayerData = new(GetAllChoices(), GetPlayerStats(), loginCounter);
+        savedPlayerData = new(GetAllChoices(), null, loginCounter);
         string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(path, dataToSave);
@@ -141,7 +166,15 @@ public class PlayerDataManager : MonoBehaviour
         OnGameLoadedPlayerData?.Invoke(savedPlayerData);
     }
 
-    private void AddDataToSave()
+    private void SaveData()
+    {
+        string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
+        dataToSave = DecryptionConverterData(dataToSave);
+        File.WriteAllText(path, dataToSave);
+        Debug.Log("ADDED DATA TO SAVE");    
+    }
+
+    private void AddNpcDataToSave()
     {
         List<PlayerChoicesData> toAdd = GetAllChoices();
         for(int i = 0; i < toAdd.Count; i++)
@@ -164,30 +197,20 @@ public class PlayerDataManager : MonoBehaviour
             }
         }
         savedPlayerData.allPlayerChoices.AddRange(toAdd);
-        // add more as neccacery
-        savedPlayerData.allPlayerStats = GetPlayerStats();
-        string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
-        dataToSave = DecryptionConverterData(dataToSave);
-        File.WriteAllText(path, dataToSave);
-        Debug.Log("ADDED DATA TO SAVE");
+        Debug.Log("Dialogs saved!");
+        SaveData();
     }
 
-    private List<PlayerChoicesData> GetAllChoices()
+    private List<PlayerChoicesData> GetAllChoices() // to be changed with npc manager getter
     {
         List<PlayerChoicesData> allChoices = new();
 
         foreach(DialogNPC npc in FindObjectsOfType<DialogNPC>())
         {
-            PlayerChoicesData choiceData = new(npc.GetNpcName, npc.GetCurrentNode, npc.DialogIndex);
+            PlayerChoicesData choiceData = new(npc.GetNpcName, npc.GetCurrentNode, npc.DialogIndex, npc.CurrentBlessingIndex);
             allChoices.Add(choiceData);
         }
         return allChoices;
-    }
-
-    private List<PlayerStat> GetPlayerStats()
-    {
-        PlayerStatsManager statsManager = FindObjectOfType<PlayerStatsManager>();
-        return statsManager.AllPlayerStats;
     }
 
     private string DecryptionConverterData(string data)

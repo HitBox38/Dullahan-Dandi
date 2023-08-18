@@ -6,15 +6,17 @@ using UnityEngine;
 public class DialogNPC : MonoBehaviour
 {
     public static event Action<PlayerStatBuffSO> OnNpcGiveBlessing;
+    public static event Action OnPlayerChooseAnswer;
 
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
-    [SerializeField] private PlayerStatBuffSO npcBlessing;
+    [SerializeField] private PlayerStatBuffSO[] npcBlessings;
     [SerializeField] private GameObject npcTalkMark;
-    [SerializeField] private float loadDelay = .5f;
+    //[SerializeField] private float loadDelay = .5f;
 
     public int DialogIndex {get; private set;} = 0;
     public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
+    public int CurrentBlessingIndex {get; private set;} = 0;
     public string GetNpcName => npcName;
     public Node GetCurrentNode => _currentNode;
     public DialogData GetCurrentDialog => _currentDialog;
@@ -28,16 +30,19 @@ public class DialogNPC : MonoBehaviour
     private void Awake()
     {
         PlayerDataManager.OnGameLoadedPlayerData += LoadDataToNPC;
+        PlayerDataManager.OnGameLoadedNewScene += LoadDataToNPC;
     }
 
     private void OnDestroy()
     {
         PlayerDataManager.OnGameLoadedPlayerData -= LoadDataToNPC;
+        PlayerDataManager.OnGameLoadedNewScene -= LoadDataToNPC;
     }
 
     private void LoadDataToNPC(PlayerData data)
     {
-        if(data != null)
+        if(_currentNode != null) return;
+        if(data.allPlayerChoices != null)
         {
             foreach(PlayerChoicesData choicesData in data.allPlayerChoices)
             {
@@ -45,6 +50,7 @@ public class DialogNPC : MonoBehaviour
                 {
                     DialogIndex = choicesData.currentDialogIndex;
                     _currentNode = choicesData.currentNode;
+                    CurrentBlessingIndex = choicesData.blessingsRecieved;
                 }
             }
         }
@@ -52,7 +58,7 @@ public class DialogNPC : MonoBehaviour
 
     private IEnumerator Start() 
     {
-        yield return new WaitForSeconds(loadDelay);
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         if(dialogsDataHolder.dialogsJsons.Length != 0) 
         {
             InitiateDialogData(DialogIndex);
@@ -130,12 +136,19 @@ public class DialogNPC : MonoBehaviour
                 // And making sure it never goes below 0 so that it doesnt close all options that require 0 affection
                 if(AffectionForPlayer < 0) AffectionForPlayer = 0;
 
+                OnPlayerChooseAnswer?.Invoke();
+
                 // if the next node has a buff attached then
                 if(node.affectionRequired > 1) // maybe need anouther variable but it works for now
                 {
                     // TODO
                     // activate buff
-                    OnNpcGiveBlessing?.Invoke(npcBlessing);
+                    if(npcBlessings.Length <= 0) return;
+                    OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
+                    if(CurrentBlessingIndex + 1 < npcBlessings.Length)
+                    {
+                        CurrentBlessingIndex++;
+                    }
                 }
             }
         }

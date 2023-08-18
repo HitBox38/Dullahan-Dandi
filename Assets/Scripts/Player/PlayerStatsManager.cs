@@ -33,6 +33,9 @@ public class PlayerStatsManager : MonoBehaviour
 {
     
     public event Action<PlayerStat> OnPlayerStatChange;
+
+    public static event Action<List<PlayerStat>> OnPlayerStatNeedSave;
+
     public List<PlayerStat> AllPlayerStats {get; private set;}
 
     [Header("Stats")]
@@ -48,20 +51,24 @@ public class PlayerStatsManager : MonoBehaviour
     {
         // events
         PlayerDataManager.OnGameLoadedPlayerData += LoadStats;
+        PlayerDataManager.OnGameLoadedNewScene += LoadStats;
         DialogNPC.OnNpcGiveBlessing += PlayerRecieveBuff;
     }
 
     private void OnDestroy()
     {
         PlayerDataManager.OnGameLoadedPlayerData -= LoadStats;
+        PlayerDataManager.OnGameLoadedNewScene -= LoadStats;
         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
     }
     
     private void LoadStats(PlayerData data)
     {
         AllPlayerStats = data.allPlayerStats;
+        if(AllPlayerStats == null) return;
         foreach(PlayerStat stat in AllPlayerStats)
         {
+            // if(stat.activeBuffs.Count <= 0) continue;
             // initialize the stat for other scripts on the player
             OnPlayerStatChange?.Invoke(stat);
             // making sure we see the stat in the inspector
@@ -86,7 +93,7 @@ public class PlayerStatsManager : MonoBehaviour
 
     private IEnumerator Start()
     {
-        sc = FindObjectOfType<SceneController>();
+        sc = PlayerDataManager.Instance.GetComponent<SceneController>();
         // save data between scenes
         // PlayerDataManager dataManager = FindObjectOfType<PlayerDataManager>();
         // if(dataManager.GetSavedPlayerData != null)
@@ -94,7 +101,7 @@ public class PlayerStatsManager : MonoBehaviour
         //     AllPlayerStats = FindObjectOfType<PlayerDataManager>().GetSavedPlayerData.allPlayerStats;
         // }
         // else InitializeStatsData();
-        yield return new WaitForSeconds(.25f); // making sure everything loaded before we initialize the data
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay); // making sure everything loaded before we initialize the data
         if(AllPlayerStats == null) InitializeStatsData();
     }
 
@@ -112,6 +119,7 @@ public class PlayerStatsManager : MonoBehaviour
             // initialize the stat for other scripts on the player
             OnPlayerStatChange?.Invoke(stat);
         }
+        // OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
     // private void PlayerRecieveBuff(PlayerStatsType buffType)
     // {
@@ -153,5 +161,6 @@ public class PlayerStatsManager : MonoBehaviour
                 }
             }
         }
+        OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 }
