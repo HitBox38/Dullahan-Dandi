@@ -44,7 +44,6 @@ public class PlayerStatsManager : MonoBehaviour
     [SerializeField] private PlayerStat witsStatData;
     [SerializeField] private PlayerStat toughnessStatData;
 
-    private int sceneCounter = 0;
     private SceneController sc;
 
     private void Awake()
@@ -88,7 +87,6 @@ public class PlayerStatsManager : MonoBehaviour
                     break;
             }
         }
-        sceneCounter++;
     }
 
     private IEnumerator Start()

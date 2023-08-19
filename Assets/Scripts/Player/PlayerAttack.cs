@@ -1,0 +1,159 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerAttack : MonoBehaviour
+{
+    [Header("Attack stats")]
+    [SerializeField] int maxAttacksCombo = 3;
+    [SerializeField] private float attackComboRecoverMinTime = .1f;
+    [SerializeField] private float strongAttackPowerMultiplier = 1.5f;
+    [SerializeField] private float strongAttackMinRequiredLoadTime = 2f;
+    [SerializeField] private float strongAttackReloadCombatMinTime = .25f;
+    [SerializeField, Range(1f, 4f)] private float attackSpeedDividerSubtracted = 2.5f;
+    
+    [Header("Temp attack stats")]
+    [SerializeField] private CustomAttackCollider attackCollider;
+
+    private PlayerStatsManager statsManager;
+    private float attackSpeed = 0; // -> nimbleness stat
+    private float quickAttackPower = 0; // -> power stat
+    private float strongAttackPower = 0; // -> power stat
+    private float pushBackPower = 2;
+    
+    private int _maxAttacks = 0;
+    private int _currentAttackCombo = 0;
+    private float _attackComboRecoverTime = 0;
+    private Coroutine attackComboStopCoroutine;
+
+    private float _strongAttackReloadTime = 2;
+    private bool _attackReloading = false;
+    private float _strongAttackCounter = 0;
+    private float _strongAttackRequiredLoadTime = 0;
+    private Coroutine strongAttackCoroutine;
+
+    private bool DidStrongAttack = false;
+    private bool DidQuickAttack = false;
+
+    public static event Action<Enemy, float, Vector3> OnEnemyHit;
+
+    private void Awake()
+    {
+        statsManager = GetComponent<PlayerStatsManager>();
+        statsManager.OnPlayerStatChange += ChangeAttackStats;
+        InputManager.OnAttackInput += StartAttack;
+        attackCollider.OnCollision += AttackCollided;
+
+        _maxAttacks = maxAttacksCombo;
+    }
+
+    private void ChangeAttackStats(PlayerStat stat)
+    {
+        if(stat.statType == PlayerStatsType.Power) 
+        {
+            quickAttackPower = stat.statValue;
+            strongAttackPower = stat.statValue * strongAttackPowerMultiplier;
+            pushBackPower = Mathf.Clamp(stat.statValue, 2.5f, 10f);
+        }
+        else if(stat.statType == PlayerStatsType.Nimbleness)
+        {
+            attackSpeed = stat.statValue / Mathf.Max(.1f, stat.statValue - attackSpeedDividerSubtracted); // taking value returns speed which is 15 we need 0.15
+            _strongAttackReloadTime = strongAttackReloadCombatMinTime + attackSpeed;
+            // diving it to be even less so that the recovery time will be in the matter of milliseconds
+            _attackComboRecoverTime = attackComboRecoverMinTime + attackSpeed / 4;
+            _strongAttackRequiredLoadTime = strongAttackMinRequiredLoadTime + attackSpeed / 2;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        statsManager.OnPlayerStatChange -= ChangeAttackStats;
+        InputManager.OnAttackInput -= StartAttack;
+        attackCollider.OnCollision -= AttackCollided;
+    }
+    
+    private void StartAttack(bool isReleaseButton)
+    {
+        if(_currentAttackCombo < _maxAttacks && !_attackReloading)
+        {
+            if(isReleaseButton)
+            {
+                _currentAttackCombo++;
+                if(attackComboStopCoroutine != null) StopCoroutine(attackComboStopCoroutine);
+                attackComboStopCoroutine = StartCoroutine(StopAttackCombo());
+                if(_strongAttackCounter >= _strongAttackRequiredLoadTime)
+                {
+                    DidStrongAttack = true;
+                    StartCoroutine(AttackReload());
+                }
+                else
+                {
+                    DidQuickAttack = true;
+                    StopCoroutine(strongAttackCoroutine);
+                }
+                _strongAttackCounter = 0;
+                StartCoroutine(DisableAttackCollider());
+            }
+            else
+            {
+                strongAttackCoroutine = StartCoroutine(StrongAttackCounter());
+            }
+        }
+    }
+    
+    private void AttackCollided(Collider col)
+    {
+        if(col.CompareTag("Enemy")) 
+        {
+            if(DidStrongAttack)
+            {
+                Attack(col.GetComponent<Enemy>(), strongAttackPower, 
+                (attackCollider.GetClosestPoint(col.transform.position) - col.ClosestPointOnBounds(attackCollider.transform.position)) * pushBackPower);
+                DidStrongAttack = false;
+            }
+            else if(DidQuickAttack)
+            {
+                Attack(col.GetComponent<Enemy>(), quickAttackPower, 
+                (attackCollider.GetClosestPoint(col.transform.position) - col.ClosestPointOnBounds(attackCollider.transform.position)) * pushBackPower);
+                DidQuickAttack = false;
+            }
+        }
+    }
+
+    private IEnumerator DisableAttackCollider()
+    {
+        yield return new WaitForSeconds(.25f);
+        DidQuickAttack = false;
+        DidStrongAttack = false;
+    }
+
+    private void Attack(Enemy enemy, float damageToGive, Vector3 directionOfHit)
+    {
+        OnEnemyHit?.Invoke(enemy, damageToGive, directionOfHit);
+    }
+
+    private IEnumerator StrongAttackCounter()
+    {
+        while(_strongAttackCounter < _strongAttackRequiredLoadTime)
+        {
+            yield return new WaitForFixedUpdate();
+            _strongAttackCounter += Time.fixedDeltaTime;
+        }
+        
+    }
+
+    private IEnumerator StopAttackCombo()
+    {
+        yield return new WaitForSeconds(_attackComboRecoverTime);
+        _currentAttackCombo = 0;
+        attackComboStopCoroutine = null;
+    }
+
+    private IEnumerator AttackReload()
+    {
+        _attackReloading = true;
+        yield return new WaitForSeconds(_strongAttackReloadTime);
+        _attackReloading = false;
+    }
+}

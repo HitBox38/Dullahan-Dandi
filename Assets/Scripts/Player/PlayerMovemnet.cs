@@ -27,19 +27,19 @@ public class PlayerMovemnet : MonoBehaviour
     private void Awake()
     {
         statsManager = GetComponent<PlayerStatsManager>();
-        statsManager.OnPlayerStatChange += ChanceSpeed;
+        statsManager.OnPlayerStatChange += ChangeSpeed;
         InputManager.OnMovementInput += ChangeMovementInput;
         InputManager.OnDashInput += DashInput;
     }
 
     private void OnDestroy()
     {
-        statsManager.OnPlayerStatChange -= ChanceSpeed;
+        statsManager.OnPlayerStatChange -= ChangeSpeed;
         InputManager.OnMovementInput -= ChangeMovementInput;
         InputManager.OnDashInput -= DashInput;
     }
 
-    private void ChanceSpeed(PlayerStat stat)
+    private void ChangeSpeed(PlayerStat stat)
     {
         if(stat.statType == PlayerStatsType.Nimbleness) speed = stat.statValue;
     }

@@ -14,12 +14,12 @@ public class InputManager : MonoBehaviour
 
     private Vector2 moveInput2 = Vector2.zero;
     private Vector3 moveInput3 = Vector3.zero;
-    // public bool DashInput {get; private set;} = false;
-    // public bool InteractInput {get; private set;} = false;
+    // private bool IsPressReleased = false; // false = pressed button; true = released button
 
     public static event Action<Vector3> OnMovementInput;
     public static event Action OnDashInput;
     public static event Action OnInteractInput;
+    public static event Action<bool> OnAttackInput;
 
     private void Awake()
     {
@@ -39,16 +39,16 @@ public class InputManager : MonoBehaviour
         dashInputAction.Enable();
         interactInputAction.Enable();
 
-        moveInputAction.performed += Move;
         interactInputAction.performed += Interact;
         dashInputAction.performed += Dash;
+        attackInputAction.performed += Attack;
     }
 
     private void OnDisable()
     {
-        moveInputAction.performed -= Move;
         interactInputAction.performed -= Interact;
         dashInputAction.performed -= Dash;
+        attackInputAction.performed -= Attack;
         // disable every inputAction
         moveInputAction.Disable();
         attackInputAction.Disable();
@@ -56,15 +56,9 @@ public class InputManager : MonoBehaviour
         interactInputAction.Disable();
     }
 
-    void Update()
+    private void Update()
     {
-        // MovementInput = new Vector3(Input.GetAxisRaw("Horizontal"), 0, Input.GetAxisRaw("Vertical"));
-        // DashInput = Input.GetButtonDown("Dash");
-        // InteractInput = Input.GetButtonDown("Interact");
-    }
-
-    private void Move(InputAction.CallbackContext context)
-    {
+        if(moveInput2 == moveInputAction.ReadValue<Vector2>()) return;
         moveInput2 = moveInputAction.ReadValue<Vector2>();
         moveInput3 = new(moveInput2.x, 0, moveInput2.y);
         OnMovementInput?.Invoke(moveInput3);
@@ -78,5 +72,9 @@ public class InputManager : MonoBehaviour
     private void Interact(InputAction.CallbackContext context)
     {
         OnInteractInput?.Invoke();
+    }
+    private void Attack(InputAction.CallbackContext context)
+    {
+        OnAttackInput?.Invoke(attackInputAction.WasReleasedThisFrame());
     }
 }
