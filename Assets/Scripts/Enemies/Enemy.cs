@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,19 +17,25 @@ public class EnemyStat
     }
 }
 
+[RequireComponent(typeof(NavMeshAgent)), RequireComponent(typeof(Rigidbody))]
 public class Enemy : MonoBehaviour
 {
-    [SerializeField] private EnemyStat healthStat;
-    [SerializeField] private EnemyStat speedStat;
-    [SerializeField] private EnemyStat strengthStat;
-
-    [SerializeField] private float attackStumbledTime = .5f;
-
-    private NavMeshAgent navAgent;
-
+    [Header("Stats")]
+    [SerializeField] protected EnemyStat healthStat;
+    [SerializeField] protected EnemyStat speedStat;
+    [SerializeField] protected EnemyStat strengthStat;
+    [Space(5)]
+    [SerializeField] protected float attackStumbledTime = .5f;
+    [Space(5)]
+    [SerializeField] private float playerScannerRadius = 5f;
+    [SerializeField] private LayerMask playerLayer;
+    [SerializeField] private float targetUpdateDelay = 0.2f;
+    protected Transform target;
     protected Rigidbody rb;
 
-    public bool CanMove {get; private set;} = true;
+    protected bool CanMove {get; private set;} = true;
+
+    private NavMeshAgent navAgent;
 
     private void Awake()
     {
@@ -46,11 +53,56 @@ public class Enemy : MonoBehaviour
         // navMesh is being developed by unity its a navigation system so im using that for the enemy
         navAgent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
+
+        navAgent.speed = speedStat.statValue;
+
+        StartCoroutine(MoveCoroutine());
     }
 
-    private void PlayerAttacked(Enemy enemy, float damage, Vector3 impactDirection)
+    private IEnumerator MoveCoroutine()
     {
-        if(enemy = this) StartCoroutine(RecieveDamage(damage, impactDirection));
+        while(true)
+        {
+            yield return new WaitForEndOfFrame();
+            if(CanMove)
+            {
+                if(!navAgent.enabled)
+                {
+                    navAgent.enabled = true;
+                }
+
+                if(!target)
+                {
+                    Collider[] playerScanner = Physics.OverlapSphere(transform.position, playerScannerRadius, playerLayer);
+                    if(playerScanner.Length > 0)
+                    {
+                        target = playerScanner[0].transform;
+                    }
+                }
+                else 
+                {
+                    navAgent.SetDestination(target.position);
+                    rb.velocity = Vector3.zero;
+                    yield return new WaitForSeconds(targetUpdateDelay);
+                }
+            }
+            else
+            {
+                if(navAgent.enabled)
+                {
+                    navAgent.enabled = false;
+                }
+            }
+        }
+    }
+
+    private void PlayerAttacked(Enemy enemy, float damage, Vector3 impactDirection, Transform playerTransform)
+    {
+        if(enemy = this)
+        {   
+            StartCoroutine(RecieveDamage(damage, impactDirection));
+            if(!target) target = playerTransform;
+        } 
     }
 
     private IEnumerator RecieveDamage(float damage, Vector3 impactDir)

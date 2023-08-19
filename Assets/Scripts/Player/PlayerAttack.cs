@@ -36,7 +36,7 @@ public class PlayerAttack : MonoBehaviour
     private bool DidStrongAttack = false;
     private bool DidQuickAttack = false;
 
-    public static event Action<Enemy, float, Vector3> OnEnemyHit;
+    public static event Action<Enemy, float, Vector3, Transform> OnEnemyHit;
 
     private void Awake()
     {
@@ -130,7 +130,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void Attack(Enemy enemy, float damageToGive, Vector3 directionOfHit)
     {
-        OnEnemyHit?.Invoke(enemy, damageToGive, directionOfHit);
+        OnEnemyHit?.Invoke(enemy, damageToGive, directionOfHit, transform);
     }
 
     private IEnumerator StrongAttackCounter()
