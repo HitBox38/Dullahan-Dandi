@@ -18,7 +18,6 @@ public class PlayerMovemnet : MonoBehaviour
     private Rigidbody rb;
     private Collider col;
     private PlayerStatsManager statsManager;
-    private InputManager inputManager;
     private Vector3 _movementInput = Vector3.zero;
     private int _dashAmount = 0;
     private bool isGrounded = true;
@@ -29,11 +28,15 @@ public class PlayerMovemnet : MonoBehaviour
     {
         statsManager = GetComponent<PlayerStatsManager>();
         statsManager.OnPlayerStatChange += ChanceSpeed;
+        InputManager.OnMovementInput += ChangeMovementInput;
+        InputManager.OnDashInput += DashInput;
     }
 
     private void OnDestroy()
     {
         statsManager.OnPlayerStatChange -= ChanceSpeed;
+        InputManager.OnMovementInput -= ChangeMovementInput;
+        InputManager.OnDashInput -= DashInput;
     }
 
     private void ChanceSpeed(PlayerStat stat)
@@ -41,12 +44,25 @@ public class PlayerMovemnet : MonoBehaviour
         if(stat.statType == PlayerStatsType.Nimbleness) speed = stat.statValue;
     }
 
+    private void ChangeMovementInput(Vector3 input)
+    {
+        _movementInput = input;
+    }
+
+    private void DashInput()
+    {
+        if(_dashAmount > 0) 
+        {
+            _dashAmount--;
+            StartCoroutine(Dash());
+        }
+    }
+
     // Start is called before the first frame update
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
-        inputManager = FindObjectOfType<InputManager>();
         _dashAmount = dashMaxAmount;
         StartCoroutine(DashTimed());
     }
@@ -55,14 +71,6 @@ public class PlayerMovemnet : MonoBehaviour
     private void Update()
     {
         // if(speed != statsManager.AllPlayerStats[1].statValue) speed = statsManager.AllPlayerStats[1].statValue;
-
-        _movementInput = inputManager.MovementInput;
-
-        if(inputManager.DashInput && _dashAmount > 0) 
-        {
-            _dashAmount--;
-            StartCoroutine(Dash());
-        }
         //
         // looking
         //

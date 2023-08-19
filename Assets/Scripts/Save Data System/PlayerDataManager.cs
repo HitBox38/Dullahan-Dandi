@@ -142,12 +142,6 @@ public class PlayerDataManager : MonoBehaviour
         }
     }
 
-    private void OnApplicationQuit()
-    {
-        // save all required information
-        // AddNpcDataToSave();
-    }
-
     private void InitializeSaveDataFile()
     {
         savedPlayerData = new(GetAllChoices(), null, loginCounter);

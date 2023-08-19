@@ -14,27 +14,29 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private float interactionDetectorRadius = 2.5f;
     [SerializeField] private LayerMask interactionNpcLayer;
 
-    private InputManager inputManager;
+    //private InputManager inputManager;
     private bool NearInteraction = false;
+    private Collider[] interactScanner;
+
     // Start is called before the first frame update
     void Start()
     {
-        inputManager = FindObjectOfType<InputManager>();
+        // inputManager = FindObjectOfType<InputManager>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        Collider[] interactScanner = Physics.OverlapSphere(transform.position, interactionDetectorRadius, interactionNpcLayer);
-        if (interactScanner.Length > 0) 
-        {
-            if(!NearInteraction)
-            {
-                NearInteraction = true;
-                OnPlayerNearInteraction?.Invoke(NearInteraction);
-            }
+        InputManager.OnInteractInput += InteractInput;
+    }
 
-            if (inputManager.InteractInput) 
+    private void OnDestroy()
+    {
+        InputManager.OnInteractInput -= InteractInput;
+    }
+
+    private void InteractInput()
+    {
+        if (NearInteraction) 
             {
                 if (interactScanner[0].gameObject.TryGetComponent<DialogNPC>(out DialogNPC npc))
                 {
@@ -46,6 +48,18 @@ public class PlayerInteraction : MonoBehaviour
                     OnPlayerInteractWithBountyBoard?.Invoke(true);
                     OnPlayerNearInteraction?.Invoke(false);
                 }
+            }
+    }
+    // Update is called once per frame
+    void Update()
+    {
+        interactScanner = Physics.OverlapSphere(transform.position, interactionDetectorRadius, interactionNpcLayer);
+        if (interactScanner.Length > 0) 
+        {
+            if(!NearInteraction)
+            {
+                NearInteraction = true;
+                OnPlayerNearInteraction?.Invoke(NearInteraction);
             }
         }
         else 
