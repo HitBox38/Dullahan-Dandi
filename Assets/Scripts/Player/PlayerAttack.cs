@@ -102,35 +102,41 @@ public class PlayerAttack : MonoBehaviour
         }
     }
     
-    private void AttackCollided(Collider col)
+    private void AttackCollided(Collider[] colliders)
     {
-        if(col.CompareTag("Enemy")) 
+        foreach(Collider col in colliders)
         {
-            if(DidStrongAttack)
+            if(col == null) continue;
+            if(col.CompareTag("Enemy")) 
             {
-                Attack(col.GetComponent<Enemy>(), strongAttackPower, 
-                (attackCollider.GetClosestPoint(col.transform.position) - col.ClosestPointOnBounds(attackCollider.transform.position)) * pushBackPower);
-                DidStrongAttack = false;
-            }
-            else if(DidQuickAttack)
-            {
-                Attack(col.GetComponent<Enemy>(), quickAttackPower, 
-                (attackCollider.GetClosestPoint(col.transform.position) - col.ClosestPointOnBounds(attackCollider.transform.position)) * pushBackPower);
-                DidQuickAttack = false;
+                if(DidStrongAttack)
+                {
+                    Vector3 attackDir = (col.transform.position - transform.position).normalized;
+                    attackDir.y = 0;
+                    Attack(col.GetComponent<Enemy>(), strongAttackPower, attackDir * pushBackPower);
+                    DidStrongAttack = false;
+                }
+                else if(DidQuickAttack)
+                {
+                    Vector3 attackDir = (col.transform.position - transform.position).normalized;
+                    attackDir.y = 0;
+                    Attack(col.GetComponent<Enemy>(), quickAttackPower, attackDir * pushBackPower);
+                    DidQuickAttack = false;
+                }
             }
         }
-    }
-
-    private IEnumerator DisableAttackCollider()
-    {
-        yield return new WaitForSeconds(.25f);
-        DidQuickAttack = false;
-        DidStrongAttack = false;
     }
 
     private void Attack(Enemy enemy, float damageToGive, Vector3 directionOfHit)
     {
         OnEnemyHit?.Invoke(enemy, damageToGive, directionOfHit, transform);
+    }
+    
+    private IEnumerator DisableAttackCollider()
+    {
+        yield return new WaitForSeconds(.25f);
+        DidQuickAttack = false;
+        DidStrongAttack = false;
     }
 
     private IEnumerator StrongAttackCounter()

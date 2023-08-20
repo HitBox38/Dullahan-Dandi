@@ -7,36 +7,71 @@ using System;
 public class CustomAttackCollider : MonoBehaviour
 {
     [SerializeField] private List<string> tagsToCompare;
-    public event Action<Collider> OnCollision;
+    [SerializeField] private float radiusTemp = 5;
+    [SerializeField] private LayerMask layerToCompare;
+    public event Action<Collider[]> OnCollision;
 
-    private Collider col;
+    private Collider[] collidersToSend;
 
-    public Vector3 GetClosestPoint(Vector3 relative)
+    // private Collider col;
+
+    // public Vector3 GetClosestPoint(Vector3 relative)
+    // {
+    //     if(!col) col = GetComponent<Collider>();
+    //     return col.ClosestPointOnBounds(relative);
+    // }
+
+    private void Update()
     {
-        if(!col) col = GetComponent<Collider>();
-        return col.ClosestPointOnBounds(relative);
-    }
-
-    private void OnCollisionStay(Collision collision)
-    {
-        foreach(string tag in tagsToCompare)
+        collidersToSend = Physics.OverlapSphere(transform.position, radiusTemp, layerToCompare);
+        if(collidersToSend.Length > 0)
         {
-            if(collision.collider.CompareTag(tag))
-            {
-                OnCollision?.Invoke(collision.collider);
-            }
-        }
-
+            OnCollision?.Invoke(collidersToSend);
+        } 
     }
 
-    private void OnTriggerStay(Collider other)
-    {
-        foreach(string tag in tagsToCompare)
-        {
-            if(other.CompareTag(tag))
-            {
-                OnCollision?.Invoke(other);
-            }
-        }
-    }
+    // private void OnCollisionEnter(Collision collision)
+    // {
+    //     foreach(string tag in tagsToCompare)
+    //     {
+    //         if(collision.collider.CompareTag(tag))
+    //         {
+    //             collidersToSend.Add(collision.collider);
+    //         }
+    //     }
+    // }
+
+    // private void OnCollisionExit(Collision collision)
+    // {
+    //     foreach(string tag in tagsToCompare)
+    //     {
+    //         if(collision.collider.CompareTag(tag))
+    //         {
+    //             collidersToSend.Remove(collision.collider);
+    //         }
+    //     }
+    // }
+
+
+    // private void OnTriggerEnter(Collider other)
+    // {
+    //     foreach(string tag in tagsToCompare)
+    //     {
+    //         if(other.CompareTag(tag))
+    //         {
+    //             collidersToSend.Add(other);
+    //         }
+    //     }
+    // }
+
+    // private void OnTriggerExit(Collider other)
+    // {
+    //     foreach(string tag in tagsToCompare)
+    //     {
+    //         if(other.CompareTag(tag))
+    //         {
+    //             collidersToSend.Remove(other);
+    //         }
+    //     }
+    // }
 }

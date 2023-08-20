@@ -26,6 +26,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] protected EnemyStat strengthStat;
     [Space(5)]
     [SerializeField] protected float attackStumbledTime = .5f;
+    [SerializeField] private float attackedPushBackMutliplier = 2;
     [Space(5)]
     [SerializeField] private float playerScannerRadius = 5f;
     [SerializeField] private LayerMask playerLayer;
@@ -63,7 +64,7 @@ public class Enemy : MonoBehaviour
     {
         while(true)
         {
-            yield return new WaitForEndOfFrame();
+            yield return new WaitForFixedUpdate();
             if(CanMove)
             {
                 if(!navAgent.enabled)
@@ -98,7 +99,7 @@ public class Enemy : MonoBehaviour
 
     private void PlayerAttacked(Enemy enemy, float damage, Vector3 impactDirection, Transform playerTransform)
     {
-        if(enemy = this)
+        if(enemy == this)
         {   
             StartCoroutine(RecieveDamage(damage, impactDirection));
             if(!target) target = playerTransform;
@@ -110,12 +111,14 @@ public class Enemy : MonoBehaviour
         healthStat.statValue -= damage;
         if(healthStat.statValue <= 0)
         {
+            transform.position = new Vector3(0, -150, 0); // moving it from the scene
             // kill the enemy for now just destory it
+            yield return new WaitForEndOfFrame();
             Destroy(gameObject);
         }
         // add pushback to enemy
         CanMove = false;
-        rb.AddForce(impactDir, ForceMode.Impulse);
+        rb.velocity = impactDir * attackedPushBackMutliplier;
         yield return new WaitForSeconds(attackStumbledTime);
         CanMove = true;
     }

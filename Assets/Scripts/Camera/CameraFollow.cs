@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class CameraFollow : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float speed;
     [SerializeField] private Vector3 offset;
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         if(!target) 
         {
@@ -16,7 +17,8 @@ public class CameraFollow : MonoBehaviour
         }
         else 
         {
-            transform.position = Vector3.Lerp(transform.position, target.transform.position + offset, speed * Time.deltaTime);
+            transform.position = Vector3.Lerp(transform.position, target.transform.position + offset, speed * Time.fixedDeltaTime);
+            // transform.DOMove(target.transform.position + offset, speed * Time.deltaTime); ?? laggy
         }
     }
 }

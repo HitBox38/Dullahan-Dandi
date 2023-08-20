@@ -60,6 +60,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tagsToCompare:
   - Enemy
+  radiusTemp: 5
+  layerToCompare:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!1 &9010648748399217479
 GameObject:
   m_ObjectHideFlags: 0

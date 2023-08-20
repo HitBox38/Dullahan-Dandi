@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using DG.Tweening;
+using System.Text.RegularExpressions;
 
 public class DialogUIManager : MonoBehaviour
 {
@@ -14,7 +16,8 @@ public class DialogUIManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI nameNpcText;
 
     [Header("Polish")]
-    [SerializeField] private float typingSpeed = 0.04f;
+    [SerializeField] private float typingSpeedObsolete = 0.04f;
+    [SerializeField] private float typingTime = 1.5f;
 
     public static bool IsTalking {get; private set;} = false;
 
@@ -109,9 +112,10 @@ public class DialogUIManager : MonoBehaviour
             // update ui
             // to be changed with a regulator that makes dialog appear on the go like in all text games nowdays
 
-            typingCoroutine ??= StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));
+            // typingCoroutine ??= StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));----> obsolete thanks to DOTween
+            dialogNpcText.DOText(RemoveEmptyLines(DialogSystem.GetNodeContent(_currentNode)), typingTime, true);
 
-            //currentlyViewed = DialogSystem.GetNodeContent(_currentNode);
+            // currentlyViewed = DialogSystem.GetNodeContent(_currentNode);
 
             nameNpcText.text = _currentNpc.GetNpcName;
 
@@ -119,6 +123,10 @@ public class DialogUIManager : MonoBehaviour
         } 
     }
 
+    private string RemoveEmptyLines(string lines)
+    {
+        return Regex.Replace(lines, @"^\s*$\n|\r", string.Empty, RegexOptions.Multiline).TrimEnd();
+    }
     private IEnumerator DisplayLine(string line)
     {
         dialogNpcText.text = "";
@@ -130,7 +138,7 @@ public class DialogUIManager : MonoBehaviour
                 break;
             }
             dialogNpcText.text += letter;
-            yield return new WaitForSeconds(typingSpeed);
+            yield return new WaitForSeconds(typingSpeedObsolete);
         }
 
         typingCoroutine = null;
