@@ -49,6 +49,7 @@ public class SceneController : MonoBehaviour
     private IEnumerator LoadSceneDelayed(float time)
     {
         yield return new WaitForSeconds(time);
+        _sceneCounter++;
         SceneManager.LoadScene(_currentSceneIndex);
     }
 
@@ -57,7 +58,7 @@ public class SceneController : MonoBehaviour
         if(hamletSceneIndex != _currentSceneIndex)
         {
             _currentSceneIndex = hamletSceneIndex;
-            SceneManager.LoadScene(_currentSceneIndex);
+            StartCoroutine(LoadSceneDelayed(.2f));
         }
     }
 

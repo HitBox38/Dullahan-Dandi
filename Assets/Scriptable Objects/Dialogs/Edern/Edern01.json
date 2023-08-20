@@ -1,0 +1,342 @@
+{
+  "start": "Hello",
+  "title": "Edern01",
+  "nodes": [
+    {
+      "name": "AHH No head",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"HA HA HA. it doesnt hurt. but i AM looking for my head\"",
+          "destination": "about head"
+        },
+        {
+          "text": "\"yes i am. thank you for asking how are you? \"",
+          "destination": "about farm"
+        },
+        {
+          "text": "\"a bit confused. first time i meet somone like you  \"",
+          "destination": "about fairies"
+        }
+      ],
+      "content": [
+        "\"AAAHHH you Dont have a head!!!! OH NO! Are you OK?\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Ederns Blessing",
+      "affectionToAdd": 0,
+      "affectionRequired": 1,
+      "choices": [
+        {
+          "text": "\"i shure do hope so.\"",
+          "destination": "anything else i can help with?"
+        }
+      ],
+      "content": [
+        "",
+        "\" i hope you find what you need when you need it most. blessed be.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Hello",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"Hello\"",
+          "destination": "AHH No head"
+        }
+      ],
+      "content": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "about fairies",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"what's a Brownie?\"",
+          "destination": "brownies explained"
+        },
+        {
+          "text": "\"what can fairies do?\"",
+          "destination": "what fairy do"
+        },
+        {
+          "text": "\"are all the Hamlet creatures of fay?\"",
+          "destination": "creatures of Hamlet"
+        }
+      ],
+      "content": [
+        "\"i am a creature of fay.\"",
+        "\"there are many of us. all from different kinds.\"",
+        "\"we are creatures of the Natural world with affinity to that wich lies beyond\"",
+        "\"but unlike the rest of the hamlet. i am a Brownie\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "about farm",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"OH. how old are your kids?\"",
+          "destination": "the kids"
+        },
+        {
+          "text": "\"good to hear. hope they grow up happy\"",
+          "destination": "Ederns Blessing"
+        }
+      ],
+      "content": [
+        "\"Its Honest living\"",
+        "\"I make food and fairy fruits for everyone while helping around where i can\"",
+        "\"its hard but i do it for my two lads.\"",
+        "\"they are inside right now. sleeping.\"",
+        "\"but i want to make this place the best place for them to grow up in.\"",
+        "\"but they like it here so its all good.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "about head",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"it was taken from me when i slumbered\"",
+          "destination": "thats no good"
+        },
+        {
+          "text": "\"I dont know. but i feel naked without it\"",
+          "destination": "i can help"
+        }
+      ],
+      "content": [
+        "\"I have seen no loose heads. what happned to it?\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "anything else i can help with?",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"i am actually looking for my head. have you seen it?\"",
+          "destination": "about head"
+        },
+        {
+          "text": "\"what can you tell me of your life here?\"",
+          "destination": "about farm"
+        },
+        {
+          "text": "\"I hope it's not rude to ask. but what are you? frist time i meet your kind\"",
+          "destination": "about fairies"
+        },
+        {
+          "text": "\"you helped me plenty. i think i will go look for my head\"",
+          "destination": "goodbye"
+        }
+      ],
+      "content": [
+        "\" is there anything else a humble helper like me can do?\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "brownies",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"OK. as you wish. but i will be giving you a gift one day\"",
+          "destination": "anything else i can help with?"
+        }
+      ],
+      "content": [
+        "\"us brownies don't do trade.\"",
+        "\"to us trading is an insult.\"",
+        "\"we DO however enjoy giving and recieving gifts\"",
+        "\"this was a gift\"",
+        "\"i ask for nothing in return\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "brownies explained",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"How is that different from other fairy creatures\"",
+          "destination": "what fairy do"
+        },
+        {
+          "text": "\"i will be shure to remember\"",
+          "destination": "anything else i can help with?"
+        }
+      ],
+      "content": [
+        "\"Brownies are a spesific kind of Fairy that find themselves a HOME\"",
+        "\"we live in that home and help arround. even protect if necesary.\"",
+        "\"if we feel apreciated we stay pretty much forever.\"",
+        "\"we may be samll but we are good to keep arround\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "creatures of Hamlet",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"and you're a fairy right?\"",
+          "destination": "brownies explained"
+        },
+        {
+          "text": "\"\"",
+          "destination": "anything else i can help with?"
+        }
+      ],
+      "content": [
+        "\"No.\"",
+        "\"Bert for example is a tipe of giant\"",
+        "\"we are all part of the magical and natural worlds.\"",
+        "\"but most of us are fay.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "goodbye",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [],
+      "content": [
+        "\"good hunting Dullahan!\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "i can help",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"thank you .\"",
+          "destination": "anything else i can help with?"
+        },
+        {
+          "text": "\"how can i repay you?\"",
+          "destination": "brownies"
+        }
+      ],
+      "content": [
+        "#recieve pumpking head",
+        "",
+        "\"it might not be much. but..\"",
+        "\"i am a farmer... and i do have a head shaped pumkin I grew with magic.\"",
+        "\"maby you will feel less exposed with this.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "thats no good",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"you really dont have t-\"",
+          "destination": "i can help"
+        }
+      ],
+      "content": [
+        "\"oh. that's no good.\"",
+        "\"i cant have that.\"",
+        "\"you are in my home and without a head. something must be done\"",
+        "\"for your dignity\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "the kids",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"i know they will grow up well with a father like you.\"",
+          "destination": "Ederns Blessing"
+        }
+      ],
+      "content": [
+        "\"Oh They are very young.\"",
+        "\"kids you see.\"",
+        "\"still at the age of playing 'pretend to be a human'. ha ha.\"",
+        "\"They are my everything.\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "what fairy do",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"are all the people living here fay?\"",
+          "destination": "creatures of Hamlet"
+        },
+        {
+          "text": "\"thank you kindly.\"",
+          "destination": "anything else i can help with?"
+        }
+      ],
+      "content": [
+        "\"Fairies are a specific form of a natural spirit that came from a very specific place\"",
+        "\"beyond what is here\"",
+        "\"all of us are a part of the natural world\"",
+        "\"and some of us are so in tune with it they can effet it\"",
+        "\"but that is as much as i am premmited to say right now\"",
+        "",
+        "",
+        ""
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -36,16 +37,34 @@ public class PlayerAttack : MonoBehaviour
     private bool DidStrongAttack = false;
     private bool DidQuickAttack = false;
 
+    private Vector3 _lookingInput = Vector3.zero;
+
     public static event Action<Enemy, float, Vector3, Transform> OnEnemyHit;
+
+    public bool IsAttacking => DidQuickAttack || DidStrongAttack;
 
     private void Awake()
     {
         statsManager = GetComponent<PlayerStatsManager>();
         statsManager.OnPlayerStatChange += ChangeAttackStats;
         InputManager.OnAttackInput += StartAttack;
+        InputManager.OnLookInput += ChangeLookInput;
         attackCollider.OnCollision += AttackCollided;
 
         _maxAttacks = maxAttacksCombo;
+    }
+
+    private void OnDestroy()
+    {
+        statsManager.OnPlayerStatChange -= ChangeAttackStats;
+        InputManager.OnAttackInput -= StartAttack;
+        InputManager.OnLookInput -= ChangeLookInput;
+        attackCollider.OnCollision -= AttackCollided;
+    }
+    
+    private void ChangeLookInput(Vector3 input)
+    {
+        _lookingInput = input;
     }
 
     private void ChangeAttackStats(PlayerStat stat)
@@ -66,19 +85,18 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-    private void OnDestroy()
-    {
-        statsManager.OnPlayerStatChange -= ChangeAttackStats;
-        InputManager.OnAttackInput -= StartAttack;
-        attackCollider.OnCollision -= AttackCollided;
-    }
-    
     private void StartAttack(bool isReleaseButton)
     {
         if(_currentAttackCombo < _maxAttacks && !_attackReloading)
         {
             if(isReleaseButton)
             {
+                // change looking direction first
+                Vector3 dir = _lookingInput - transform.position;
+                dir.y = 0;
+                Quaternion rot = Quaternion.LookRotation(dir, Vector3.up); // ToIso is a function i made in Helpers
+                transform.DORotateQuaternion(rot, .005f);
+                // then attack
                 _currentAttackCombo++;
                 if(attackComboStopCoroutine != null) StopCoroutine(attackComboStopCoroutine);
                 attackComboStopCoroutine = StartCoroutine(StopAttackCombo());
@@ -90,7 +108,7 @@ public class PlayerAttack : MonoBehaviour
                 else
                 {
                     DidQuickAttack = true;
-                    StopCoroutine(strongAttackCoroutine);
+                    if(strongAttackCoroutine != null) StopCoroutine(strongAttackCoroutine);
                 }
                 _strongAttackCounter = 0;
                 StartCoroutine(DisableAttackCollider());

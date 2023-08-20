@@ -11,15 +11,22 @@ public class InputManager : MonoBehaviour
     private InputAction attackInputAction;
     private InputAction dashInputAction;
     private InputAction interactInputAction;
+    private InputAction lookingInputAction;
 
     private Vector2 moveInput2 = Vector2.zero;
     private Vector3 moveInput3 = Vector3.zero;
+    private Vector2 lookInput2 = Vector2.zero;
+    private Vector3 lookInput3 = Vector3.zero;
     // private bool IsPressReleased = false; // false = pressed button; true = released button
 
     public static event Action<Vector3> OnMovementInput;
     public static event Action OnDashInput;
     public static event Action OnInteractInput;
     public static event Action<bool> OnAttackInput;
+    public static event Action<Vector3> OnLookInput;
+
+    private Vector3 mousePositionViewport = Vector3.zero;
+    private Quaternion desiredRotation = Quaternion.identity;
 
     private void Awake()
     {
@@ -33,11 +40,15 @@ public class InputManager : MonoBehaviour
         attackInputAction = playerInput.Player.Fire;
         dashInputAction = playerInput.Player.Dash;
         interactInputAction = playerInput.Player.Interact;
+        lookingInputAction = playerInput.Player.Looking;
         // enabling all of them
         moveInputAction.Enable();
         attackInputAction.Enable();
         dashInputAction.Enable();
         interactInputAction.Enable();
+        lookingInputAction.Enable();
+
+        StartCoroutine(LookInput());
 
         interactInputAction.performed += Interact;
         dashInputAction.performed += Dash;
@@ -54,14 +65,17 @@ public class InputManager : MonoBehaviour
         attackInputAction.Disable();
         dashInputAction.Disable();
         interactInputAction.Disable();
+        lookingInputAction.Disable();
     }
 
     private void Update()
     {
-        if(moveInput2 == moveInputAction.ReadValue<Vector2>()) return;
-        moveInput2 = moveInputAction.ReadValue<Vector2>();
-        moveInput3 = new(moveInput2.x, 0, moveInput2.y);
-        OnMovementInput?.Invoke(moveInput3);
+        if(moveInput2 != moveInputAction.ReadValue<Vector2>())
+        {
+            moveInput2 = moveInputAction.ReadValue<Vector2>();
+            moveInput3 = new(moveInput2.x, 0, moveInput2.y);
+            OnMovementInput?.Invoke(moveInput3);
+        }
     }
 
     private void Dash(InputAction.CallbackContext context)
@@ -76,5 +90,24 @@ public class InputManager : MonoBehaviour
     private void Attack(InputAction.CallbackContext context)
     {
         OnAttackInput?.Invoke(attackInputAction.WasReleasedThisFrame());
+    }
+
+    private IEnumerator LookInput()
+    {
+        while(true)
+        {
+            lookInput2 = lookingInputAction.ReadValue<Vector2>();
+            // lookInput3 = new(lookInput2.x, lookInput2.y, Camera.main.nearClipPlane);
+            if(!(lookInput2.x <= 1 && lookInput2.y <= 1 && lookInput2.x >= -1 && lookInput2.y >= -1))
+            {
+                Ray ray = Camera.main.ScreenPointToRay(lookInput2);
+                if (Physics.Raycast(ray, out RaycastHit hitInfo, 100))
+                {
+                    lookInput3 = hitInfo.point;
+                }
+            }
+            yield return new WaitForSeconds(0.1f);
+            OnLookInput?.Invoke(lookInput3);
+        }
     }
 }

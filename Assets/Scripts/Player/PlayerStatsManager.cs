@@ -16,6 +16,7 @@ public class PlayerStat
 {
     public PlayerStatsType statType;
     public float statValue = 0;
+    public float statBaseValue = 0;
     public float statMaxValue = 0;
     public List<StatBuff> activeBuffs;
     public List<PlayerStatModifier> activeModifiers;
@@ -51,6 +52,8 @@ public class PlayerStatsManager : MonoBehaviour
 
     public static event Action<List<PlayerStat>> OnPlayerStatNeedSave;
 
+    public static event Action OnPlayerLoadedData;
+
     public List<PlayerStat> AllPlayerStats {get; private set;}
 
     [Header("Stats")]
@@ -60,6 +63,7 @@ public class PlayerStatsManager : MonoBehaviour
     [SerializeField] private PlayerStat toughnessStatData;
 
     private SceneController sc;
+    private bool didLoadData = false;
 
     private void Awake()
     {
@@ -104,6 +108,8 @@ public class PlayerStatsManager : MonoBehaviour
                     break;
             }
         }
+        OnPlayerLoadedData?.Invoke();
+        didLoadData = true;
     }
 
     private IEnumerator Start()
@@ -118,16 +124,22 @@ public class PlayerStatsManager : MonoBehaviour
         // else InitializeStatsData();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay); // making sure everything loaded before we initialize the data
         if(AllPlayerStats == null) InitializeStatsData();
-        else CheckForExpiredBuffsOrModifiers();
+        else StartCoroutine(CheckForExpiredBuffsOrModifiers());
     }
 
-    private void CheckForExpiredBuffsOrModifiers()
+    private IEnumerator CheckForExpiredBuffsOrModifiers()
     {
+        while(!didLoadData)
+        {
+            yield return new WaitForEndOfFrame();
+        }
+
         foreach(PlayerStat stat in AllPlayerStats)
         {
             if(stat.activeBuffs.Count > 0)
             {
-                foreach (StatBuff buff in stat.activeBuffs)
+                List<StatBuff> activeStatBuffs = new(stat.activeBuffs);
+                foreach (StatBuff buff in activeStatBuffs)
                 {
                     if(buff.BuffReceiveSceneCounter + buff.buffSceneSurvivingAmount < sc.GetCurrentSceneCounter)
                     {
@@ -140,7 +152,8 @@ public class PlayerStatsManager : MonoBehaviour
 
             if(stat.activeModifiers.Count > 0)
             {
-                foreach(PlayerStatModifier modifier in stat.activeModifiers)
+                List<PlayerStatModifier> activeStatModifiers = new(stat.activeModifiers);
+                foreach(PlayerStatModifier modifier in activeStatModifiers)
                 {
                     if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
                     {
@@ -168,9 +181,12 @@ public class PlayerStatsManager : MonoBehaviour
         foreach(PlayerStat stat in AllPlayerStats)
         {
             // initialize the stat for other scripts on the player
+            stat.statValue = stat.statBaseValue;
             OnPlayerStatChange?.Invoke(stat);
         }
         // OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
+        OnPlayerLoadedData?.Invoke();
+        didLoadData = true;
     }
     // private void PlayerRecieveBuff(PlayerStatsType buffType)
     // {
@@ -206,12 +222,13 @@ public class PlayerStatsManager : MonoBehaviour
             {
                 if(stat.statType == statBuff.buffStatType)
                 {
-                    stat.statValue += statBuff.buffAmount;
+                    // stat.statValue += statBuff.buffAmount;
                     stat.activeBuffs.Add(statBuff);
-                    OnPlayerStatChange?.Invoke(stat);
+                    // OnPlayerStatChange?.Invoke(stat);
                 }
             }
         }
+        StatsValueCalculator();
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
@@ -223,12 +240,37 @@ public class PlayerStatsManager : MonoBehaviour
             {
                 if(type == stat.statType)
                 {
-                    stat.statValue *= value;
+                    // stat.statValue *= value;
                     stat.activeModifiers.Add(new PlayerStatModifier(type, value, sc.GetCurrentSceneCounter));
-                    OnPlayerStatChange?.Invoke(stat);
+                    // OnPlayerStatChange?.Invoke(stat);
                 }
             }
         }
+        StatsValueCalculator();
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
+    }
+
+    private void StatsValueCalculator()
+    {
+        foreach(PlayerStat stat in AllPlayerStats)
+        {
+            float newStatValue = stat.statBaseValue;
+            if(stat.activeBuffs.Count > 0)
+            {
+                foreach(StatBuff buff in stat.activeBuffs)
+                {
+                    newStatValue += buff.buffAmount;
+                }
+            }
+            if(stat.activeModifiers.Count > 0)
+            {
+                foreach(PlayerStatModifier modifier in stat.activeModifiers)
+                {
+                    newStatValue *= modifier.modifierValue;
+                }
+            }
+            stat.statValue = newStatValue;
+            OnPlayerStatChange?.Invoke(stat);
+        }
     }
 }

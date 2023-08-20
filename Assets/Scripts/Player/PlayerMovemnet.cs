@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class PlayerMovemnet : MonoBehaviour
 {
 
-    [SerializeField] private float turnSpeed = 360;
+    // [SerializeField] private float turnSpeed = 2600;
+    [SerializeField] private float turnDuration = .05f;
 
     [Header("Dashes")]
     [SerializeField] private float recoverFromDashTime = 0.2f;
@@ -14,10 +16,12 @@ public class PlayerMovemnet : MonoBehaviour
     [SerializeField] private int dashMaxAmount = 2;
     [SerializeField] private float dashReloadTime = 2;
     [SerializeField] private LayerMask dashBlockedLayers;
-
+    [Header("Ground Detection")]
+    [SerializeField] private LayerMask groundLayer;
     private Rigidbody rb;
     private Collider col;
     private PlayerStatsManager statsManager;
+    private PlayerAttack pAttack;
     private Vector3 _movementInput = Vector3.zero;
     private int _dashAmount = 0;
     private bool isGrounded = true;
@@ -63,6 +67,7 @@ public class PlayerMovemnet : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
+        pAttack = GetComponent<PlayerAttack>();
         _dashAmount = dashMaxAmount;
         StartCoroutine(DashTimed());
     }
@@ -74,18 +79,19 @@ public class PlayerMovemnet : MonoBehaviour
         //
         // looking
         //
-        if(_movementInput != Vector3.zero) 
+        if(_movementInput != Vector3.zero && !pAttack.IsAttacking) 
         {
             Quaternion rot = Quaternion.LookRotation(_movementInput.ToIso(), Vector3.up); // ToIso is a function i made in Helpers
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
+            // transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
+            transform.DORotateQuaternion(rot, turnDuration);
             //rb.rotation = Quaternion.Lerp(transform.rotation, rot, turnSpeed * Time.deltaTime);
         }
         // check if there is a ground beneath
-        if(!Physics.Raycast(transform.position, Vector3.down, 1.5f) && isGrounded)
+        if(!Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.5f, groundLayer) && isGrounded)
         {
             isGrounded = false;
         }
-        else if (Physics.Raycast(transform.position, Vector3.down, 1.5f) && !isGrounded)
+        else if (Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.5f, groundLayer) && !isGrounded)
         {
             isGrounded = true;
         }
@@ -120,6 +126,7 @@ public class PlayerMovemnet : MonoBehaviour
         
         // TODO
         // dashing towards the mouse when no input from WASD
+        dash.y = 0; // making sure we dont jump with it
         rb.velocity = dash * dashForceMultiplier;
         yield return new WaitForSeconds(recoverFromDashTime);
         col.enabled = true;

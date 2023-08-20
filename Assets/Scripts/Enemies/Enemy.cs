@@ -148,6 +148,7 @@ public class Enemy : MonoBehaviour
         CanMove = true;
     }
 
+    // to be replaced with the spawner doing this
     private void GameRunsModifierEffectEnemy(List<EnemyStatType> types, float value)
     {
         foreach(EnemyStatType type in types)

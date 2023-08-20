@@ -12,6 +12,7 @@ public class RunsManager : MonoBehaviour
 
     private SceneController sc;
     private BountySO _currentBounty = null;
+    private bool didPlayerLoadData = false;
 
     public bool IsPlayerInRun {get; private set;} = false;
 
@@ -24,11 +25,13 @@ public class RunsManager : MonoBehaviour
     private void OnEnable()
     {
         SceneController.OnSceneMove += SceneMoved;
+        PlayerStatsManager.OnPlayerLoadedData += PlayerLoadedData;
     }
 
     private void OnDisable()
     {
         SceneController.OnSceneMove -= SceneMoved;
+        PlayerStatsManager.OnPlayerLoadedData -= PlayerLoadedData;
     }
 
     private void Update()
@@ -40,8 +43,14 @@ public class RunsManager : MonoBehaviour
         }
     }
 
+    private void PlayerLoadedData()
+    {
+        didPlayerLoadData = true;
+    }
+
     private void SceneMoved(int index)
     {
+        didPlayerLoadData = false;
         if(index == sc.GetGameRunsSceneIndex)
         {
             StartCoroutine(StartMods());
@@ -55,7 +64,11 @@ public class RunsManager : MonoBehaviour
 
     private IEnumerator StartMods()
     {
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay * 2);
+        while(!didPlayerLoadData) // making the function wait until the player loaded the data
+        {
+            yield return new WaitForEndOfFrame(); 
+        }
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         _currentBounty = sc.GetCurrentBounty;
         foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)
         {

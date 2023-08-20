@@ -100,7 +100,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private IEnumerator LoadedNewSceneDataLoaderDelayed()
     {
-        yield return new WaitForSeconds(.1f);
+        yield return new WaitForSeconds(.05f);
         Debug.Log("Loading Data between scenes");
         OnGameLoadedNewScene?.Invoke(savedPlayerData);
     }
