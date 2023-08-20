@@ -17,36 +17,42 @@ public class BountyBoard : MonoBehaviour
 
     private void Awake() 
     {
+        List<BountySO> availableBounties = bounties;
         for(int i = 0; i < bountiesAmount; i++)
         {
             float bountyChance = UnityEngine.Random.Range(0, 100);
 
-            int bountyIndex = UnityEngine.Random.Range(0, bountiesAmount);
-            BountySO bounty = bounties[bountyIndex];
-
+            int bountyIndex = UnityEngine.Random.Range(0, availableBounties.Count);
+            BountySO bounty = availableBounties[bountyIndex];
+            
+            // while it has no chance to appear roll again to fill 3 bounties
             while(bounty.bountyChancesToAppear < bountyChance)
             {
                 bountyChance = UnityEngine.Random.Range(0, 100);
-                bountyIndex = UnityEngine.Random.Range(0, bountiesAmount);
-                bounty = bounties[bountyIndex];
+                bountyIndex = UnityEngine.Random.Range(0, availableBounties.Count);
+                bounty = availableBounties[bountyIndex];
             }
+            
+            availableBounties.Remove(bounty);
 
             int modifierAmount = UnityEngine.Random.Range(bounty.minModifierAmount, bounty.maxModifierAmount);
             List<BountyModifierSO> modifiers = new();
+            List<BountyModifierSO> availableModifiers = bountyModifiers;
             for(int j = 0; j < modifierAmount; j++)
             {
                 float modifierChance = UnityEngine.Random.Range(0, 100);
 
-                int modifierIndex = UnityEngine.Random.Range(0, bountyModifiers.Count);
-                BountyModifierSO randomModifier = bountyModifiers[modifierIndex];
+                int modifierIndex = UnityEngine.Random.Range(0, availableModifiers.Count);
+                BountyModifierSO randomModifier = availableModifiers[modifierIndex];
 
                 while(randomModifier.modifierChancesToAppear < modifierChance)
                 {
                     modifierChance = UnityEngine.Random.Range(0, 100);
-                    modifierIndex = UnityEngine.Random.Range(0, bountyModifiers.Count);
-                    randomModifier = bountyModifiers[modifierIndex];
+                    modifierIndex = UnityEngine.Random.Range(0, availableModifiers.Count);
+                    randomModifier = availableModifiers[modifierIndex];
                 }
-
+                availableModifiers.Remove(randomModifier);
+                
                 modifiers.Add(randomModifier);
             }
             

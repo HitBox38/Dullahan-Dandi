@@ -4,16 +4,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+public enum EnemyStatType
+{
+    Health,
+    Speed,
+    Strength
+}
+
 [System.Serializable]
 public class EnemyStat
 {
     public float statValue;
     public float statMaxValue;
+    public EnemyStatType statType;
+    public List<EnemyStatModifier> activeModifiers;
+}
 
-    public EnemyStat(float value, float maxValue)
+[System.Serializable]
+public class EnemyStatModifier
+{
+    public EnemyStatType modifierStatType;
+    public float modifierValue;
+    public int modifierSceneCounter;
+    public EnemyStatModifier(EnemyStatType modType, float modValue)
     {
-        statValue = value;
-        statMaxValue = maxValue;
+        modifierStatType = modType;
+        modifierValue = modValue;
     }
 }
 
@@ -31,8 +47,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float playerScannerRadius = 5f;
     [SerializeField] private LayerMask playerLayer;
     [SerializeField] private float targetUpdateDelay = 0.2f;
+
     protected Transform target;
     protected Rigidbody rb;
+
+    public List<EnemyStat> AllEnemyStats {get; private set;} = new();
 
     protected bool CanMove {get; private set;} = true;
 
@@ -40,12 +59,18 @@ public class Enemy : MonoBehaviour
 
     private void Awake()
     {
+        AllEnemyStats.Add(healthStat);
+        AllEnemyStats.Add(speedStat);
+        AllEnemyStats.Add(strengthStat);
+
         PlayerAttack.OnEnemyHit += PlayerAttacked;
+        RunsManager.OnModifierForEnemy += GameRunsModifierEffectEnemy;
     }
 
     private void OnDestroy()
     {
         PlayerAttack.OnEnemyHit -= PlayerAttacked;
+        RunsManager.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
     }
 
     // Start is called before the first frame update
@@ -121,5 +146,20 @@ public class Enemy : MonoBehaviour
         rb.velocity = impactDir * attackedPushBackMutliplier;
         yield return new WaitForSeconds(attackStumbledTime);
         CanMove = true;
+    }
+
+    private void GameRunsModifierEffectEnemy(List<EnemyStatType> types, float value)
+    {
+        foreach(EnemyStatType type in types)
+        {
+            foreach(EnemyStat stat in AllEnemyStats)
+            {
+                if(type == stat.statType)
+                {
+                    stat.statValue *= value;
+                    stat.activeModifiers.Add(new EnemyStatModifier(type, value));
+                }
+            }
+        }
     }
 }

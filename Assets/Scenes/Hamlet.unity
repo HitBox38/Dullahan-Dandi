@@ -1714,6 +1714,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
   - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
   - {fileID: 11400000, guid: f18d834f16bb73c4d82cbadd208b761f, type: 2}
+  - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
 --- !u!65 &1967980045
 BoxCollider:
   m_ObjectHideFlags: 0

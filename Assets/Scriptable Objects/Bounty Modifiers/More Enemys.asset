@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierName: More Enemies
   modifierDescription: 20% more enemies
-  modifierVariable: 20
+  modifierVariable: 1.2
+  modifierTypes: 02000000
+  modifierChancesToAppear: 61.3

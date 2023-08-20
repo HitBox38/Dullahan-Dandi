@@ -70,6 +70,6 @@ public class BountyBoardUI : MonoBehaviour
     public void ChooseBounty(int index)
     {
         OnPlayerChooseBounty?.Invoke(bountyMap[index]);
-        Debug.Log(bountyMap[index].name);
+        // Debug.Log(bountyMap[index].name);
     }
 }

@@ -18,6 +18,7 @@ public class PlayerStat
     public float statValue = 0;
     public float statMaxValue = 0;
     public List<StatBuff> activeBuffs;
+    public List<PlayerStatModifier> activeModifiers;
 }
 
 [System.Serializable]
@@ -26,7 +27,21 @@ public class StatBuff
     public PlayerStatsType buffStatType;
     public float buffAmount;
     public int buffSceneSurvivingAmount;
-    public int BuffReceiveSceneIndex;
+    public int BuffReceiveSceneCounter;
+}
+
+[System.Serializable]
+public class PlayerStatModifier
+{
+    public PlayerStatsType modifierStatType;
+    public float modifierValue;
+    public int modifierSceneCounter;
+    public PlayerStatModifier(PlayerStatsType modType, float modValue, int counter)
+    {
+        modifierStatType = modType;
+        modifierValue = modValue;
+        modifierSceneCounter = counter;
+    }
 }
 
 public class PlayerStatsManager : MonoBehaviour
@@ -52,6 +67,7 @@ public class PlayerStatsManager : MonoBehaviour
         PlayerDataManager.OnGameLoadedPlayerData += LoadStats;
         PlayerDataManager.OnGameLoadedNewScene += LoadStats;
         DialogNPC.OnNpcGiveBlessing += PlayerRecieveBuff;
+        RunsManager.OnModifierForPlayer += GameRunsModifierEffectPlayer;
     }
 
     private void OnDestroy()
@@ -59,6 +75,7 @@ public class PlayerStatsManager : MonoBehaviour
         PlayerDataManager.OnGameLoadedPlayerData -= LoadStats;
         PlayerDataManager.OnGameLoadedNewScene -= LoadStats;
         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
+        RunsManager.OnModifierForPlayer -= GameRunsModifierEffectPlayer;
     }
     
     private void LoadStats(PlayerData data)
@@ -101,6 +118,42 @@ public class PlayerStatsManager : MonoBehaviour
         // else InitializeStatsData();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay); // making sure everything loaded before we initialize the data
         if(AllPlayerStats == null) InitializeStatsData();
+        else CheckForExpiredBuffsOrModifiers();
+    }
+
+    private void CheckForExpiredBuffsOrModifiers()
+    {
+        foreach(PlayerStat stat in AllPlayerStats)
+        {
+            if(stat.activeBuffs.Count > 0)
+            {
+                foreach (StatBuff buff in stat.activeBuffs)
+                {
+                    if(buff.BuffReceiveSceneCounter + buff.buffSceneSurvivingAmount < sc.GetCurrentSceneCounter)
+                    {
+                        // remove the buff effect
+                        stat.statValue -= buff.buffAmount;
+                        stat.activeBuffs.Remove(buff);
+                    }
+                }
+            }
+
+            if(stat.activeModifiers.Count > 0)
+            {
+                foreach(PlayerStatModifier modifier in stat.activeModifiers)
+                {
+                    if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
+                    {
+                        // remove modifier effect
+                        stat.statValue /= modifier.modifierValue;
+                        stat.activeModifiers.Remove(modifier);
+                    }
+                }
+            }
+
+            OnPlayerStatChange?.Invoke(stat);
+        }
+        OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
     private void InitializeStatsData()
@@ -148,13 +201,30 @@ public class PlayerStatsManager : MonoBehaviour
     {
         foreach(StatBuff statBuff in buffRecieved.buffStats)
         {
-            statBuff.buffSceneSurvivingAmount = sc.GetCurrentSceneIndex;
+            statBuff.BuffReceiveSceneCounter = sc.GetCurrentSceneCounter;
             foreach(PlayerStat stat in AllPlayerStats)
             {
                 if(stat.statType == statBuff.buffStatType)
                 {
                     stat.statValue += statBuff.buffAmount;
                     stat.activeBuffs.Add(statBuff);
+                    OnPlayerStatChange?.Invoke(stat);
+                }
+            }
+        }
+        OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
+    }
+
+    private void GameRunsModifierEffectPlayer(List<PlayerStatsType> types, float value)
+    {
+        foreach(PlayerStatsType type in types)
+        {
+            foreach(PlayerStat stat in AllPlayerStats)
+            {
+                if(type == stat.statType)
+                {
+                    stat.statValue *= value;
+                    stat.activeModifiers.Add(new PlayerStatModifier(type, value, sc.GetCurrentSceneCounter));
                     OnPlayerStatChange?.Invoke(stat);
                 }
             }

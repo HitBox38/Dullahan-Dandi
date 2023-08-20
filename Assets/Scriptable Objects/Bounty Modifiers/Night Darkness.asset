@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
   m_Name: Night Darkness
   m_EditorClassIdentifier: 
-  modifierName: Night Darkness
+  modifierName: Night Darkness (TBA)
   modifierDescription: Makes things unclear to see as though there is no moon this
     night
   modifierVariable: 0
+  modifierTypes: 
+  modifierChancesToAppear: 33.9

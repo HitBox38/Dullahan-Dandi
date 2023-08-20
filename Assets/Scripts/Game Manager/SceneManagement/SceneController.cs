@@ -11,10 +11,12 @@ public class SceneController : MonoBehaviour
     [SerializeField] private int gameRunsSceneIndex = 1;
 
     private int _currentSceneIndex = 0;
+    private int _sceneCounter = 0;
     private BountySO _currentBounty = null;
 
     public static event Action<int> OnSceneMove;
 
+    public int GetCurrentSceneCounter => _sceneCounter;
     public int GetCurrentSceneIndex => _currentSceneIndex;
     public int GetHamletSceneIndex => hamletSceneIndex;
     public int GetGameRunsSceneIndex => gameRunsSceneIndex;
@@ -24,12 +26,14 @@ public class SceneController : MonoBehaviour
     {
         SceneManager.activeSceneChanged += SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
+        GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
     }
 
     private void OnDisable()
     {
         SceneManager.activeSceneChanged -= SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
+        GameRunsMenu.OnPlayerClickReturnToHamlet -= MoveToHamletScene;
     }
 
     private void MoveToBattleScene(BountySO bounty)

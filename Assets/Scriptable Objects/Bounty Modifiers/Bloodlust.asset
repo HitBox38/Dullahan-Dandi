@@ -14,4 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierName: Bloodlust
   modifierDescription: 15% more damage to foes and to you too
-  modifierVariable: 15
+  modifierVariable: 1.15
+  modifierEffects:
+    playerModifierStatTypes: 00000000
+    enemyModifierStatTypes: 02000000
+  modifierChancesToAppear: 64.7
