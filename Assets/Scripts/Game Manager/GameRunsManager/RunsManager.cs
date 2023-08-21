@@ -8,7 +8,7 @@ public class RunsManager : MonoBehaviour
     public static event Action<List<PlayerStatsType>, float> OnModifierForPlayer;
     public static event Action<List<EnemyStatType>, float> OnModifierForEnemy;
 
-    public static event Action OnPlayerWonRun;
+    public static event Action<int> OnPlayerWonRun;
 
     private SceneController sc;
     private BountySO _currentBounty = null;
@@ -38,7 +38,7 @@ public class RunsManager : MonoBehaviour
     {
         if(FindObjectsOfType<Enemy>().Length <= 0 && IsPlayerInRun)
         {
-            OnPlayerWonRun?.Invoke();
+            OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
             IsPlayerInRun = false;
         }
     }

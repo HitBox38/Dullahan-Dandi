@@ -1,0 +1,279 @@
+{
+  "start": "Hello",
+  "title": "Eamon01",
+  "nodes": [
+    {
+      "name": "Blesing",
+      "affectionToAdd": 0,
+      "affectionRequired": 1,
+      "choices": [
+        {
+          "text": "\"Thank you\"",
+          "destination": "goodbye"
+        }
+      ],
+      "content": [
+        "",
+        "\"bless your heart Dullahan. May luck be at your side. Blessed be.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Forest Economy",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"Can humans be trusted?\"",
+          "destination": "some of them can"
+        },
+        {
+          "text": "\"what do you usually trade with?\"",
+          "destination": "I am Creating coins"
+        }
+      ],
+      "content": [
+        "\"we trade with specific individuals we trust. like specific fairies and magical creatures who do not reside here. we also trade with very few and closly selected humans who help hide us and give us gifts.",
+        "they dont find us. we find them. usually we send a mesenger to trade.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Hello",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"greetings. i am Dullahan. i hear you are the Mayor of this place and came to make my pressence known.\"",
+          "destination": "Yes Yes"
+        }
+      ],
+      "content": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "I am Creating coins",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"If i find Coins on my sirch for my head i will be shure to spend them here\"",
+          "destination": "The cult"
+        },
+        {
+          "text": "\"aren't you scared someone will raid this place in search of that gold?\"",
+          "destination": "Magical hiding"
+        }
+      ],
+      "content": [
+        "\"I am CONSTANTLY making coins. it is the only way to get them reliably so far.",
+        "I evoke them for hours on end untill the point of exhaustion. ",
+        "its... just ...\"",
+        "SIGH",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Lorcan",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"I'll se if i can help him out\"",
+          "destination": "Blesing"
+        },
+        {
+          "text": "\"why are these guys here\"",
+          "destination": "good go ask them"
+        }
+      ],
+      "content": [
+        "\"Loracn our dear protector has been driving all unwanted guests away so far. ",
+        "we owe our safty to him\"",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Magical hiding",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"if its so well hidden there is no reason to worry about the humans\"",
+          "destination": "The cult"
+        },
+        {
+          "text": "\"how do you trade if its so hard to get here?\"",
+          "destination": "Forest Economy"
+        }
+      ],
+      "content": [
+        "\"the Sidhes and Brownies are skilled at weaving illusions and hiding this place in various sophisticated ways. some of them just make you wander elsewhere.",
+        "it is surprisingly hard to get here.",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "The cult",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"Do you think they have my head.\"",
+          "destination": "good go ask them"
+        },
+        {
+          "text": "\"what is the vail?\"",
+          "destination": "no time right now"
+        },
+        {
+          "text": "\"how have you delt with them so far?\"",
+          "destination": "Lorcan"
+        }
+      ],
+      "content": [
+        "\"these are no Normal Humans. they carry with them some dark pressence about them.",
+        "as if they commited a vial deed.",
+        "they can reach beyond the vail and draw some dark power from a place un-known to the living.",
+        "We can deal with normal humans but these guys posses magic they should'nt have.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "YA think?",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"see you soon Eamon\"",
+          "destination": "goodbye"
+        }
+      ],
+      "content": [
+        "\"YA think?!",
+        "of course you do. if you are a magical creature you sure as heck do.",
+        "anyhow i have to get back to work\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Yes Yes",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"I thought Leprechauns were able to create gold coins\"",
+          "destination": "I am Creating coins"
+        },
+        {
+          "text": "\"Cult? \"",
+          "destination": "The cult"
+        },
+        {
+          "text": "\"who do you tend to trade with from the outside?\"",
+          "destination": "Forest Economy"
+        },
+        {
+          "text": "\"what tricks?\"",
+          "destination": "Magical hiding"
+        }
+      ],
+      "content": [
+        "\"Yes Yes. thank you for the courtacy. it is very appreciated. I am Eamon. the mayor.",
+        "but you see. i am quite buisy. a damn Human cult is wandering the forest so i must make shure that all the Sidhes and Brownies have no gaps in their tricks for even a moment.",
+        "and we are running very low on gold coins to trade with the outside and eachother.",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "good go ask them",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"ill see what i can do\"",
+          "destination": "Blesing"
+        },
+        {
+          "text": "\"I will be going now\"",
+          "destination": "goodbye"
+        }
+      ],
+      "content": [
+        "\"I dont know but i sugge starting with asking that cult directly. And Violently.",
+        "i put up some bounties myself for some of their more crule memebers. and i will pay for every one of them taken down.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "goodbye",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [],
+      "content": [
+        "\"see you soon Dullahan. and Happy hunting\" ",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "no time right now",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"how does the cult know about the vail?\"",
+          "destination": "good go ask them"
+        },
+        {
+          "text": "\"i think i draw my power from there too\"",
+          "destination": "YA think?"
+        }
+      ],
+      "content": [
+        "\"it's... hard to explain. and i am really busy.",
+        "but in short its that thing that seperates other existances from this one.",
+        "like the fay relm or the land of the dead.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "some of them can",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "choices": [
+        {
+          "text": "\"not so shure about that. Most humans can be crule\"",
+          "destination": "The cult"
+        }
+      ],
+      "content": [
+        "\"Some of them can. But. i have a feeling you know that alredy\"",
+        "",
+        ""
+      ]
+    }
+  ]
+}

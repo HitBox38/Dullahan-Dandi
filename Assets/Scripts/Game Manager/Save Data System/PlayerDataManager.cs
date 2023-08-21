@@ -12,12 +12,14 @@ public class PlayerData
     public List<PlayerChoicesData> allPlayerChoices;
     public List<PlayerStat> allPlayerStats;
     public int loginCount;
+    public int playerCoins;
 
-    public PlayerData(List<PlayerChoicesData> allChoices, List<PlayerStat> stats, int count)
+    public PlayerData(List<PlayerChoicesData> allChoices, List<PlayerStat> stats, int count, int coinage)
     {
         allPlayerChoices = allChoices;
         allPlayerStats = stats;
         loginCount = count;
+        playerCoins = coinage;
     }
 }
 [System.Serializable]
@@ -79,6 +81,7 @@ public class PlayerDataManager : MonoBehaviour
         SceneController.OnSceneMove += BetweenScenesLoader;
         PlayerStatsManager.OnPlayerStatNeedSave += PlayerStatSaveData;
         DialogNPC.OnPlayerChooseAnswer += AddNpcDataToSave;
+        PlayerCoinsPocket.OnPlayerCoinsChange += CoinsChange;
     }
 
     private void OnDisable()
@@ -86,6 +89,13 @@ public class PlayerDataManager : MonoBehaviour
         SceneController.OnSceneMove -= BetweenScenesLoader;
         PlayerStatsManager.OnPlayerStatNeedSave -= PlayerStatSaveData;
         DialogNPC.OnPlayerChooseAnswer -= AddNpcDataToSave;
+        PlayerCoinsPocket.OnPlayerCoinsChange -= CoinsChange;
+    }
+
+    private void CoinsChange(int value)
+    {
+        savedPlayerData.playerCoins = value;
+        SaveData();
     }
 
     private void BetweenScenesLoader(int index)
@@ -144,7 +154,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private void InitializeSaveDataFile()
     {
-        savedPlayerData = new(GetAllChoices(), null, loginCounter);
+        savedPlayerData = new(GetAllChoices(), null, loginCounter, 0);
         string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(path, dataToSave);

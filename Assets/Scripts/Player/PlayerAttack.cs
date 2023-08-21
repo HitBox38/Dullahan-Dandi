@@ -94,7 +94,7 @@ public class PlayerAttack : MonoBehaviour
                 // change looking direction first
                 Vector3 dir = _lookingInput - transform.position;
                 dir.y = 0;
-                Quaternion rot = Quaternion.LookRotation(dir, Vector3.up); // ToIso is a function i made in Helpers
+                Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);
                 transform.DORotateQuaternion(rot, .005f);
                 // then attack
                 _currentAttackCombo++;

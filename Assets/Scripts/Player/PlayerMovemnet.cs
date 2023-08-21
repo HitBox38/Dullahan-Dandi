@@ -23,8 +23,9 @@ public class PlayerMovemnet : MonoBehaviour
     private PlayerStatsManager statsManager;
     private PlayerAttack pAttack;
     private Vector3 _movementInput = Vector3.zero;
+    private Vector3 _lookingInput = Vector3.zero;
     private int _dashAmount = 0;
-    private bool isGrounded = true;
+    private bool isGrounded = false;
     private bool isDashing = false;
     private float speed = 5f;
 
@@ -33,6 +34,7 @@ public class PlayerMovemnet : MonoBehaviour
         statsManager = GetComponent<PlayerStatsManager>();
         statsManager.OnPlayerStatChange += ChangeSpeed;
         InputManager.OnMovementInput += ChangeMovementInput;
+        InputManager.OnLookInput += ChangeLookInput;
         InputManager.OnDashInput += DashInput;
     }
 
@@ -40,6 +42,7 @@ public class PlayerMovemnet : MonoBehaviour
     {
         statsManager.OnPlayerStatChange -= ChangeSpeed;
         InputManager.OnMovementInput -= ChangeMovementInput;
+        InputManager.OnLookInput -= ChangeLookInput;
         InputManager.OnDashInput -= DashInput;
     }
 
@@ -51,6 +54,11 @@ public class PlayerMovemnet : MonoBehaviour
     private void ChangeMovementInput(Vector3 input)
     {
         _movementInput = input;
+    }
+
+    private void ChangeLookInput(Vector3 input)
+    {
+        _lookingInput = input;
     }
 
     private void DashInput()
@@ -87,11 +95,11 @@ public class PlayerMovemnet : MonoBehaviour
             //rb.rotation = Quaternion.Lerp(transform.rotation, rot, turnSpeed * Time.deltaTime);
         }
         // check if there is a ground beneath
-        if(!Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.5f, groundLayer) && isGrounded)
+        if(!Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y  * 1.1f, groundLayer) && isGrounded)
         {
             isGrounded = false;
         }
-        else if (Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.5f, groundLayer) && !isGrounded)
+        else if (Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.1f, groundLayer) && !isGrounded)
         {
             isGrounded = true;
         }
@@ -108,22 +116,39 @@ public class PlayerMovemnet : MonoBehaviour
         isDashing = true;
         Vector3 dash = Vector3.zero;
         col.enabled = false;
-        // making sure we dont go pass walls
         float dashDistance = dashMaxDistance;
-        if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+        if(_movementInput.magnitude == 0)
         {
-            dashDistance = hit.distance - 1;
+            
+            Vector3 dir = _lookingInput - transform.position;
+            dir.y = 0;
+            // making sure we dont go pass walls
+            if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+            {
+                dashDistance = hit.distance - 1;
+            }
+            // rotating towards the dash
+            Quaternion rot = Quaternion.LookRotation(dir, Vector3.up);
+            transform.DORotateQuaternion(rot, .005f);
+            dash = dir.normalized * dashDistance;
         }
-        // adding to position based on movement * dash multiplier
-        if(_movementInput.z != 0) 
+        else
         {
-            dash += _movementInput.z * dashDistance * Vector3.forward.ToIso();
+            // making sure we dont go pass walls
+            if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+            {
+                dashDistance = hit.distance - 1;
+            }
+            // adding to position based on movement * dash multiplier
+            if(_movementInput.z != 0) 
+            {
+                dash += _movementInput.z * dashDistance * Vector3.forward.ToIso();
+            }
+            if(_movementInput.x != 0)
+            {
+                dash += _movementInput.x * dashDistance * Vector3.right.ToIso();
+            }
         }
-        if(_movementInput.x != 0)
-        {
-            dash += _movementInput.x * dashDistance * Vector3.right.ToIso();
-        }
-        
         // TODO
         // dashing towards the mouse when no input from WASD
         dash.y = 0; // making sure we dont jump with it

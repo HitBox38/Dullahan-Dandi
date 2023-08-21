@@ -252,7 +252,7 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1448,4 +1448,5 @@ MonoBehaviour:
   dialogChoisePrefab: {fileID: 396130311523650721, guid: 65292363f574d9f4bb349387a2e6d64e, type: 3}
   dialogNpcText: {fileID: 5564867845997241305}
   nameNpcText: {fileID: 6868437260519679867}
-  typingSpeed: 0.04
+  typingSpeedObsolete: 0.04
+  typingTime: 1.5

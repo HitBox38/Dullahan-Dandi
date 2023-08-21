@@ -9,7 +9,8 @@ public class BountySO : ScriptableObject
     public string bountyDescription;
     [Range(0f, 100f)] public float bountyChancesToAppear;
     public int minModifierAmount;
-    public int maxModifierAmount;   
+    public int maxModifierAmount;
+    public int coinsReward;
     public List<BountyModifierSO> bountyModifiers;
 
     public void SetModifiers(List<BountyModifierSO> modifiers)

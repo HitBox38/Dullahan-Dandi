@@ -38,7 +38,8 @@ public class BountyBoardUI : MonoBehaviour
             }
 
             bountiesParents[i].GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
-            bountiesParents[i].GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
+            bountiesParents[i].GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].coinsReward.ToString();
+            bountiesParents[i].GetChild(2).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
 
             bountyMap.Add(i, bountyBoard.bountiesToShow[i]);
         }

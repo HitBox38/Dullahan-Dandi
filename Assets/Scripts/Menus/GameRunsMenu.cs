@@ -19,7 +19,7 @@ public class GameRunsMenu : MonoBehaviour
         RunsManager.OnPlayerWonRun -= EnableWinMenu;
     }
 
-    private void EnableWinMenu()
+    private void EnableWinMenu(int _)
     {
         if (winMenu != null) winMenu.SetActive(true);
     }

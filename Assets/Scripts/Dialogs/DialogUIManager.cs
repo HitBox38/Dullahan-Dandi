@@ -111,9 +111,9 @@ public class DialogUIManager : MonoBehaviour
 
             // update ui
             // to be changed with a regulator that makes dialog appear on the go like in all text games nowdays
-
+            dialogNpcText.text = "";
             // typingCoroutine ??= StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));----> obsolete thanks to DOTween
-            dialogNpcText.DOText(RemoveEmptyLines(DialogSystem.GetNodeContent(_currentNode)), typingTime, true);
+            dialogNpcText.DOText(RemoveEmptyLines(DialogSystem.GetNodeContent(_currentNode)), typingTime);
 
             // currentlyViewed = DialogSystem.GetNodeContent(_currentNode);
 

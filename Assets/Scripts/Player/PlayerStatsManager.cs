@@ -81,7 +81,7 @@ public class PlayerStatsManager : MonoBehaviour
         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer -= GameRunsModifierEffectPlayer;
     }
-    
+
     private void LoadStats(PlayerData data)
     {
         AllPlayerStats = data.allPlayerStats;

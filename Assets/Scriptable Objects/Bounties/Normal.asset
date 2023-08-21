@@ -17,4 +17,5 @@ MonoBehaviour:
   bountyChancesToAppear: 90.4
   minModifierAmount: 0
   maxModifierAmount: 0
+  coinsReward: 15
   bountyModifiers: []

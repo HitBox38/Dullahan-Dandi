@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48fa5e6282ee0274f9debcbd82005a53, type: 3}
+  m_Name: EamonDialogs
+  m_EditorClassIdentifier: 
+  dialogsJsons:
+  - {fileID: 4900000, guid: 69249dd04d7a64640854ed514631c519, type: 3}
