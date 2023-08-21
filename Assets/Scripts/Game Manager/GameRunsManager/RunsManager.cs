@@ -7,6 +7,7 @@ public class RunsManager : MonoBehaviour
 {
     public static event Action<List<PlayerStatsType>, float> OnModifierForPlayer;
     public static event Action<List<EnemyStatType>, float> OnModifierForEnemy;
+    public static event Action<List<HeadAbilityModifier>> OnModifierForHead;
 
     public static event Action<int> OnPlayerWonRun;
 
@@ -76,6 +77,8 @@ public class RunsManager : MonoBehaviour
                 OnModifierForPlayer?.Invoke(modifier.modifierEffects.playerModifierStatTypes, modifier.modifierVariable);
             if(modifier.modifierEffects.enemyModifierStatTypes.Count > 0)
                 OnModifierForEnemy?.Invoke(modifier.modifierEffects.enemyModifierStatTypes, modifier.modifierVariable);
+            if(modifier.modifierEffects.headAbilityModifiers.Count > 0)
+                OnModifierForHead?.Invoke(modifier.modifierEffects.headAbilityModifiers);
             // TODO: stats apply to the enemies spawner manager which Norman said he will do will be added later
         }
     }

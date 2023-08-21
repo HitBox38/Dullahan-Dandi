@@ -13,7 +13,7 @@ public class CameraFollow : MonoBehaviour
     {
         if(!target) 
         {
-            target = FindObjectOfType<PlayerMovemnet>().transform;
+            target = FindObjectOfType<PlayerMovement>().transform;
         }
         else 
         {

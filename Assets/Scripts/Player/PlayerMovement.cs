@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 
-public class PlayerMovemnet : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
 
     // [SerializeField] private float turnSpeed = 2600;

@@ -16,9 +16,8 @@ MonoBehaviour:
   buffDescription: Gives you the oppertunity to be as nimlbe and sharp of senses.
   buffRarity: 0
   buffStats:
-  - buffStatType: 1
-    buffAmount: 5
-    buffSceneSurvivingAmount: 1
-  - buffStatType: 2
-    buffAmount: 10
-    buffSceneSurvivingAmount: 1
+  - modifierStatType: 1
+    modifierType: 0
+    modifierValue: 5
+    modifierSceneSurvivingAmount: 1
+    modifierSceneCounter: 0

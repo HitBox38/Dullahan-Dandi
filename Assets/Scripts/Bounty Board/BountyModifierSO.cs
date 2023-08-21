@@ -9,6 +9,7 @@ public class ModifierEffects
 {
     public List<PlayerStatsType> playerModifierStatTypes;
     public List<EnemyStatType> enemyModifierStatTypes;
+    public List<HeadAbilityModifier> headAbilityModifiers;
     // add more into it as the types increases
 }
 

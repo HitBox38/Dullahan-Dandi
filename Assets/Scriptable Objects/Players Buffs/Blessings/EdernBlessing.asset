@@ -16,7 +16,13 @@ MonoBehaviour:
   buffDescription: 
   buffRarity: 0
   buffStats:
-  - buffStatType: 3
-    buffAmount: 25
-    buffSceneSurvivingAmount: 1
-    BuffReceiveSceneCounter: 0
+  - modifierStatType: 1
+    modifierType: 0
+    modifierValue: 25
+    modifierSceneSurvivingAmount: 1
+    modifierSceneCounter: 0
+  - modifierStatType: 0
+    modifierType: 0
+    modifierValue: 25
+    modifierSceneSurvivingAmount: 1
+    modifierSceneCounter: 0

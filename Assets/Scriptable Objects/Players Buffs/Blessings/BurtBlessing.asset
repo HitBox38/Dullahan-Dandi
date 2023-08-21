@@ -16,9 +16,13 @@ MonoBehaviour:
   buffDescription: Gives you the oppurnity to be as strong as Burt!
   buffRarity: 0
   buffStats:
-  - buffStatType: 0
-    buffAmount: 5
-    buffSceneSurvivingAmount: 1
-  - buffStatType: 3
-    buffAmount: 20
-    buffSceneSurvivingAmount: 1
+  - modifierStatType: 0
+    modifierType: 0
+    modifierValue: 5
+    modifierSceneSurvivingAmount: 1
+    modifierSceneCounter: 0
+  - modifierStatType: 3
+    modifierType: 0
+    modifierValue: 25
+    modifierSceneSurvivingAmount: 1
+    modifierSceneCounter: 0

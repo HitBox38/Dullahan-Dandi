@@ -49,7 +49,6 @@ public class SceneController : MonoBehaviour
     private IEnumerator LoadSceneDelayed(float time)
     {
         yield return new WaitForSeconds(time);
-        _sceneCounter++;
         SceneManager.LoadScene(_currentSceneIndex);
     }
 
@@ -64,6 +63,7 @@ public class SceneController : MonoBehaviour
 
     private void SceneMoved(Scene from, Scene to)
     {
+        _sceneCounter++;
         OnSceneMove?.Invoke(_currentSceneIndex);
     }
 }

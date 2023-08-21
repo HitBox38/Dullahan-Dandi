@@ -16,5 +16,5 @@ public class PlayerStatBuffSO : ScriptableObject
     public string buffName;
     public string buffDescription;
     public BuffRarity buffRarity;
-    public List<StatBuff> buffStats;
+    public List<PlayerStatModifier> buffStats;
 }
