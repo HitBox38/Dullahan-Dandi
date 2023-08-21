@@ -815,7 +815,7 @@ RectTransform:
   m_Children:
   - {fileID: 557309679}
   m_Father: {fileID: 0}
-  m_RootOrder: 18
+  m_RootOrder: 17
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -1318,10 +1318,6 @@ PrefabInstance:
     - target: {fileID: 2041540783931613909, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_Name
       value: GameManager
-      objectReference: {fileID: 0}
-    - target: {fileID: 2041540783931613914, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
-      propertyPath: encrypt
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_RootOrder
@@ -2238,7 +2234,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 17
+  m_RootOrder: 18
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1638151783
 MonoBehaviour:
