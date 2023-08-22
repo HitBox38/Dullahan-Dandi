@@ -8,6 +8,7 @@ public class PlayerInteraction : MonoBehaviour
     public event Action<DialogNPC> OnPlayerInteractWithNPC;
 
     public static event Action<bool> OnPlayerInteractWithBountyBoard;
+    public static event Action<bool> OnPlayerInteractWithHeadStorage;
     public static event Action<bool> OnPlayerNearInteraction;
 
     [Header("Interaction Detector")]
@@ -48,6 +49,11 @@ public class PlayerInteraction : MonoBehaviour
                     OnPlayerInteractWithBountyBoard?.Invoke(true);
                     OnPlayerNearInteraction?.Invoke(false);
                 }
+                else if (interactScanner[0].gameObject.TryGetComponent<HeadStorage>(out _))
+                {
+                    OnPlayerInteractWithHeadStorage?.Invoke(true);
+                    OnPlayerNearInteraction?.Invoke(false);
+                }
             }
     }
     // Update is called once per frame
@@ -70,6 +76,7 @@ public class PlayerInteraction : MonoBehaviour
                 OnPlayerNearInteraction?.Invoke(NearInteraction);
                 OnPlayerInteractWithNPC?.Invoke(null);
                 OnPlayerInteractWithBountyBoard?.Invoke(false);
+                OnPlayerInteractWithHeadStorage?.Invoke(false);
             }
         }
     }

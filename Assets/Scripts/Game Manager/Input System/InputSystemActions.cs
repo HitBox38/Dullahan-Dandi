@@ -71,6 +71,15 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""HeadUse"",
+                    ""type"": ""Button"",
+                    ""id"": ""8609d0ee-a77a-4712-ac8c-ea89df64f08c"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Press(behavior=2)"",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -231,7 +240,7 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""c2fdad95-c00e-48ee-b0cc-801cde84a18f"",
-                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
@@ -280,6 +289,28 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Looking"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1fef0825-6170-40c9-8d68-99bfd79ed6c4"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""HeadUse"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fe74603e-6e6d-44f7-9168-ac0fa0131b5e"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""HeadUse"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -872,6 +903,7 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
         m_Player_Dash = m_Player.FindAction("Dash", throwIfNotFound: true);
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
         m_Player_Looking = m_Player.FindAction("Looking", throwIfNotFound: true);
+        m_Player_HeadUse = m_Player.FindAction("HeadUse", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -948,6 +980,7 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Dash;
     private readonly InputAction m_Player_Interact;
     private readonly InputAction m_Player_Looking;
+    private readonly InputAction m_Player_HeadUse;
     public struct PlayerActions
     {
         private @InputSystemActions m_Wrapper;
@@ -957,6 +990,7 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
         public InputAction @Dash => m_Wrapper.m_Player_Dash;
         public InputAction @Interact => m_Wrapper.m_Player_Interact;
         public InputAction @Looking => m_Wrapper.m_Player_Looking;
+        public InputAction @HeadUse => m_Wrapper.m_Player_HeadUse;
         public InputActionMap Get() { return m_Wrapper.m_Player; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -981,6 +1015,9 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
                 @Looking.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLooking;
                 @Looking.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLooking;
                 @Looking.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnLooking;
+                @HeadUse.started -= m_Wrapper.m_PlayerActionsCallbackInterface.OnHeadUse;
+                @HeadUse.performed -= m_Wrapper.m_PlayerActionsCallbackInterface.OnHeadUse;
+                @HeadUse.canceled -= m_Wrapper.m_PlayerActionsCallbackInterface.OnHeadUse;
             }
             m_Wrapper.m_PlayerActionsCallbackInterface = instance;
             if (instance != null)
@@ -1000,6 +1037,9 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
                 @Looking.started += instance.OnLooking;
                 @Looking.performed += instance.OnLooking;
                 @Looking.canceled += instance.OnLooking;
+                @HeadUse.started += instance.OnHeadUse;
+                @HeadUse.performed += instance.OnHeadUse;
+                @HeadUse.canceled += instance.OnHeadUse;
             }
         }
     }
@@ -1161,6 +1201,7 @@ public partial class @InputSystemActions : IInputActionCollection2, IDisposable
         void OnDash(InputAction.CallbackContext context);
         void OnInteract(InputAction.CallbackContext context);
         void OnLooking(InputAction.CallbackContext context);
+        void OnHeadUse(InputAction.CallbackContext context);
     }
     public interface IUIActions
     {

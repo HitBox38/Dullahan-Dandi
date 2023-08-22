@@ -84,6 +84,7 @@ public class PlayerStatsManager : MonoBehaviour
         DialogNPC.OnNpcGiveBlessing += PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer += GameRunsModifierEffectPlayer;
         StatueAblities.OnPassiveEffect += HeadPassiveEffectPlayer;
+        StatueAblities.OnPassiveRevoke += HeadPassiveRevoked;
     }
 
     private void OnDestroy()
@@ -93,6 +94,7 @@ public class PlayerStatsManager : MonoBehaviour
         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer -= GameRunsModifierEffectPlayer;
         StatueAblities.OnPassiveEffect -= HeadPassiveEffectPlayer;
+        StatueAblities.OnPassiveRevoke -= HeadPassiveRevoked;
     }
 
     private void LoadStats(PlayerData data)
@@ -101,7 +103,6 @@ public class PlayerStatsManager : MonoBehaviour
         if(AllPlayerStats == null) return;
         foreach(PlayerStat stat in AllPlayerStats)
         {
-            // if(stat.activeBuffs.Count <= 0) continue;
             // initialize the stat for other scripts on the player
             OnPlayerStatChange?.Invoke(stat);
             // making sure we see the stat in the inspector
@@ -128,13 +129,6 @@ public class PlayerStatsManager : MonoBehaviour
     private IEnumerator Start()
     {
         sc = PlayerDataManager.Instance.GetComponent<SceneController>();
-        // save data between scenes
-        // PlayerDataManager dataManager = FindObjectOfType<PlayerDataManager>();
-        // if(dataManager.GetSavedPlayerData != null)
-        // {
-        //     AllPlayerStats = FindObjectOfType<PlayerDataManager>().GetSavedPlayerData.allPlayerStats;
-        // }
-        // else InitializeStatsData();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay); // making sure everything loaded before we initialize the data
         if(AllPlayerStats == null) InitializeStatsData();
         else StartCoroutine(CheckForExpiredBuffsOrModifiers());
@@ -149,20 +143,6 @@ public class PlayerStatsManager : MonoBehaviour
 
         foreach(PlayerStat stat in AllPlayerStats)
         {
-            // if(stat.activeBuffs.Count > 0)
-            // {
-            //     List<StatBuff> activeStatBuffs = new(stat.activeBuffs);
-            //     foreach (StatBuff buff in activeStatBuffs)
-            //     {
-            //         if(buff.BuffReceiveSceneCounter + buff.buffSceneSurvivingAmount < sc.GetCurrentSceneCounter)
-            //         {
-            //             // remove the buff effect
-            //             stat.statValue -= buff.buffAmount;
-            //             stat.activeBuffs.Remove(buff);
-            //         }
-            //     }
-            // }
-
             if(stat.activeModifiers.Count > 0)
             {
                 List<PlayerStatModifier> activeStatModifiers = new(stat.activeModifiers);
@@ -218,30 +198,6 @@ public class PlayerStatsManager : MonoBehaviour
         OnPlayerLoadedData?.Invoke();
         didLoadData = true;
     }
-    // private void PlayerRecieveBuff(PlayerStatsType buffType)
-    // {
-    //     PlayerStatBuffSO buff = null;
-    //     foreach(PlayerStatBuffSO buffSO in playerStatBuffs)
-    //     {
-    //         if(buffSO.buffType == buffType)
-    //         {
-    //             buff = buffSO;
-    //             break;
-    //         }
-    //     }
-    //     foreach(PlayerStat stat in AllPlayerStats)
-    //     {
-    //         if(buff.buffType == stat.statType)
-    //         {
-    //             if(stat.statValue + buff.buffAmount <= stat.statMaxValue)
-    //             {
-    //                 stat.statValue += buff.buffAmount;
-    //                 stat.activeBuffs.Add(buff);
-    //             }
-    //             break;
-    //         }
-    //     }
-    // }
 
     private void PlayerRecieveBuff(PlayerStatBuffSO buffRecieved)
     {
@@ -294,20 +250,27 @@ public class PlayerStatsManager : MonoBehaviour
         }
         StatsValueCalculator();
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
-    } 
+    }
+
+    private void HeadPassiveRevoked()
+    {
+        foreach(PlayerStat stat in AllPlayerStats)
+        {
+            foreach(PlayerStatModifier statModifier in stat.activeModifiers)
+            {
+                if(statModifier.modifierType == StatModifierType.HeadsModifiers)
+                {
+                    stat.activeModifiers.Remove(statModifier);
+                }
+            }
+        }
+    }
 
     private void StatsValueCalculator()
     {
         foreach(PlayerStat stat in AllPlayerStats)
         {
             float newStatValue = stat.statBaseValue;
-            // if(stat.activeBuffs.Count > 0)
-            // {
-            //     foreach(StatBuff buff in stat.activeBuffs)
-            //     {
-            //         newStatValue += buff.buffAmount;
-            //     }
-            // }
             if(stat.activeModifiers.Count > 0)
             {
                 // first add the additive modifier types

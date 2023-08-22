@@ -16,6 +16,8 @@ public class Node
     public string name;
     public int affectionToAdd;
     public int affectionRequired;
+    public bool giveBlessing;
+    public bool giveHead;
     public List<Choice> choices;
     public List<string> content;
 }

@@ -5,7 +5,9 @@
     {
       "name": "Blesing",
       "affectionToAdd": 0,
-      "affectionRequired": 1,
+      "affectionRequired": 0,
+      "giveBlessing": true,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Thank you\"",
@@ -24,6 +26,8 @@
       "name": "Forest Economy",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Can humans be trusted?\"",
@@ -46,6 +50,8 @@
       "name": "Hello",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"greetings. i am Dullahan. i hear you are the Mayor of this place and came to make my pressence known.\"",
@@ -61,6 +67,8 @@
       "name": "I am Creating coins",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"If i find Coins on my sirch for my head i will be shure to spend them here\"",
@@ -85,6 +93,8 @@
       "name": "Lorcan",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"I'll se if i can help him out\"",
@@ -106,6 +116,8 @@
       "name": "Magical hiding",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"if its so well hidden there is no reason to worry about the humans\"",
@@ -128,6 +140,8 @@
       "name": "The cult",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Do you think they have my head.\"",
@@ -156,6 +170,8 @@
       "name": "YA think?",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"see you soon Eamon\"",
@@ -173,8 +189,10 @@
     },
     {
       "name": "Yes Yes",
-      "affectionToAdd": 1,
+      "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"I thought Leprechauns were able to create gold coins\"",
@@ -207,6 +225,8 @@
       "name": "good go ask them",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"ill see what i can do\"",
@@ -229,6 +249,8 @@
       "name": "goodbye",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [],
       "content": [
         "\"see you soon Dullahan. and Happy hunting\" ",
@@ -240,6 +262,8 @@
       "name": "no time right now",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"how does the cult know about the vail?\"",
@@ -263,6 +287,8 @@
       "name": "some of them can",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"not so shure about that. Most humans can be crule\"",

@@ -21,7 +21,6 @@ public class HeadAbilityModifier
 public class HeadAbilityBase : MonoBehaviour
 {
     [Header("Ablity Properties")]
-    [SerializeField] protected Head headParent;
     [SerializeField] protected int upgradeCost;
     [SerializeField] protected float upgradeCostMultiplier;
     [SerializeField] protected List<HeadAbilityModifier> abilityModifiers;
@@ -38,6 +37,8 @@ public class HeadAbilityBase : MonoBehaviour
 
     protected float activeAbilityPower = 0;
     protected float passiveAbilityPower = 0;
+    protected Head headParent;
+    protected bool activatedPassive = false;
 
     public int GetUpgradeCost => upgradeCost;
     public float GetUpgradeCostMultiplier => upgradeCostMultiplier;
@@ -46,14 +47,15 @@ public class HeadAbilityBase : MonoBehaviour
 
     private void Awake()
     {
+        headParent = GetComponent<Head>();
         RunsManager.OnModifierForHead += AddBountyModifiers;
-        headParent.OnHeadEquipped += ActivatePassive;
+        headParent.OnHeadUseActive += UseActive;
     }
 
     private void OnDestroy()
     {
         RunsManager.OnModifierForHead -= AddBountyModifiers;
-        headParent.OnHeadEquipped -= ActivatePassive;
+        headParent.OnHeadUseActive -= UseActive;
     }
 
     private void AddBountyModifiers(List<HeadAbilityModifier> modifiers)
@@ -68,27 +70,47 @@ public class HeadAbilityBase : MonoBehaviour
         passiveAbilityPower = passvieAbilityStartPower;
         foreach(HeadAbilityModifier modifier in abilityModifiers)
         {
-            activeAbilityPower *= modifier.modifierValue;
-            passiveAbilityPower *= modifier.modifierValue;
+            if(modifier.modifierAbilityType == HeadAbilityType.Passive)
+            {
+                passiveAbilityPower *= modifier.modifierValue;
+            }
+            else if(modifier.modifierAbilityType == HeadAbilityType.Active)
+            {
+                activeAbilityPower *= modifier.modifierValue;
+            }
         }
     }
 
-    private void UseActive()
+    private void Update()
     {
-        ActiveAbility();
+        if(headParent.IsHeadEquipped && !activatedPassive)
+        {
+            activatedPassive = true;
+            TogglePassive(activatedPassive);
+        }
+        else if(!headParent.IsHeadEquipped && activatedPassive)
+        {
+            activatedPassive = false;
+            TogglePassive(activatedPassive);
+        }
     }
 
-    private void ActivatePassive()
+    private void UseActive(bool releasedButton)
     {
-        PassiveAbility();
+        ActiveAbility(releasedButton);
     }
 
-    protected virtual void ActiveAbility()
+    private void TogglePassive(bool activatePassive)
     {
-
+        PassiveAbility(activatePassive);
     }
 
-    protected virtual void PassiveAbility()
+    protected virtual void ActiveAbility(bool releasedButton)
+    {
+        
+    }
+
+    protected virtual void PassiveAbility(bool activatePassive)
     {
         
     }

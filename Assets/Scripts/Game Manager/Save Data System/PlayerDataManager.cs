@@ -13,13 +13,13 @@ public class PlayerData
     public List<PlayerStat> allPlayerStats;
     public int loginCount;
     public int playerCoins;
+    public List<string> collectedHeads;
+    public string equippedHead;
 
-    public PlayerData(List<PlayerChoicesData> allChoices, List<PlayerStat> stats, int count, int coinage)
+    public PlayerData(List<PlayerChoicesData> allChoices, int count)
     {
         allPlayerChoices = allChoices;
-        allPlayerStats = stats;
         loginCount = count;
-        playerCoins = coinage;
     }
 }
 [System.Serializable]
@@ -82,6 +82,7 @@ public class PlayerDataManager : MonoBehaviour
         PlayerStatsManager.OnPlayerStatNeedSave += PlayerStatSaveData;
         DialogNPC.OnPlayerChooseAnswer += AddNpcDataToSave;
         PlayerCoinsPocket.OnPlayerCoinsChange += CoinsChange;
+        HeadStorage.OnHeadCollectionUpdated += PlayerHeadsCollectionSaveData;
     }
 
     private void OnDisable()
@@ -90,6 +91,7 @@ public class PlayerDataManager : MonoBehaviour
         PlayerStatsManager.OnPlayerStatNeedSave -= PlayerStatSaveData;
         DialogNPC.OnPlayerChooseAnswer -= AddNpcDataToSave;
         PlayerCoinsPocket.OnPlayerCoinsChange -= CoinsChange;
+        HeadStorage.OnHeadCollectionUpdated -= PlayerHeadsCollectionSaveData;
     }
 
     private void CoinsChange(int value)
@@ -122,6 +124,12 @@ public class PlayerDataManager : MonoBehaviour
         SaveData();
     }
 
+    private void PlayerHeadsCollectionSaveData(List<string> headsCollection)
+    {
+        Debug.Log("Player Heads Collection Saved!");
+        savedPlayerData.collectedHeads = headsCollection;
+    }
+
     private void DeleteSaveFile()
     {
         if(File.Exists(path)) File.Delete(path);
@@ -143,6 +151,7 @@ public class PlayerDataManager : MonoBehaviour
         {
             LoadData();
             loginCounter = savedPlayerData.loginCount + 1;
+            savedPlayerData.loginCount = loginCounter;
             Debug.Log($"You have started the game {loginCounter} times" );
         }
         else 
@@ -154,7 +163,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private void InitializeSaveDataFile()
     {
-        savedPlayerData = new(GetAllChoices(), null, loginCounter, 0);
+        savedPlayerData = new(new(), loginCounter);
         string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(path, dataToSave);

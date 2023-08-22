@@ -119,11 +119,10 @@ public class PlayerMovement : MonoBehaviour
         float dashDistance = dashMaxDistance;
         if(_movementInput.magnitude == 0)
         {
-            
-            Vector3 dir = _lookingInput - transform.position;
+            Vector3 dir = _lookingInput;
             dir.y = 0;
             // making sure we dont go pass walls
-            if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+            if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers))
             {
                 dashDistance = hit.distance - 1;
             }
@@ -140,7 +139,7 @@ public class PlayerMovement : MonoBehaviour
                 dashDistance = hit.distance - 1;
             }
             // adding to position based on movement * dash multiplier
-            if(_movementInput.z != 0) 
+            if(_movementInput.z != 0)
             {
                 dash += _movementInput.z * dashDistance * Vector3.forward.ToIso();
             }

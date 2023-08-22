@@ -6,13 +6,14 @@ using UnityEngine;
 public class DialogNPC : MonoBehaviour
 {
     public static event Action<PlayerStatBuffSO> OnNpcGiveBlessing;
+    public static event Action<GameObject> OnNpcGiveHead;
     public static event Action OnPlayerChooseAnswer;
 
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
     [SerializeField] private PlayerStatBuffSO[] npcBlessings;
+    [SerializeField] private GameObject npcHeadToGivePrefab;
     [SerializeField] private GameObject npcTalkMark;
-    //[SerializeField] private float loadDelay = .5f;
 
     public int DialogIndex {get; private set;} = 0;
     public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
@@ -139,15 +140,20 @@ public class DialogNPC : MonoBehaviour
                 OnPlayerChooseAnswer?.Invoke();
 
                 // if the next node has a buff attached then
-                if(node.affectionRequired > 1) // maybe need anouther variable but it works for now
+                if(node.affectionRequired <= AffectionForPlayer) // maybe need anouther variable but it works for now
                 {
-                    // TODO
-                    // activate buff
-                    if(npcBlessings.Length <= 0) return;
-                    OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
-                    if(CurrentBlessingIndex + 1 < npcBlessings.Length)
+                    if(node.giveBlessing)
                     {
-                        CurrentBlessingIndex++;
+                        if(npcBlessings.Length <= 0) return;
+                            OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
+                        if(CurrentBlessingIndex + 1 < npcBlessings.Length)
+                        {
+                            CurrentBlessingIndex++;
+                        }
+                    }
+                    if(node.giveHead)
+                    {
+                        OnNpcGiveHead?.Invoke(npcHeadToGivePrefab);
                     }
                 }
             }

@@ -6,6 +6,8 @@
       "name": "Do as you please",
       "affectionToAdd": 1,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"i just woke up aftera long slumber. any good tips?\"",
@@ -27,6 +29,8 @@
       "name": "Good Bye",
       "affectionToAdd": 1,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [],
       "content": [
         "\"Good Bye for now. I will be watching you\"",
@@ -38,6 +42,8 @@
       "name": "Hello",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"I am Dullahan, its my first time here \"",
@@ -56,6 +62,8 @@
       "name": "I am Lorcan",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Just stumbled here by accident\"",
@@ -81,6 +89,8 @@
       "name": "I dont believe that",
       "affectionToAdd": -1,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"someone took my head. thought it might be here\"",
@@ -106,6 +116,8 @@
       "name": "Loracans Blessing",
       "affectionToAdd": 0,
       "affectionRequired": 2,
+      "giveBlessing": true,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Thank you\"",
@@ -117,6 +129,7 @@
         }
       ],
       "content": [
+        "#%@%",
         "\"I have no tips but a humble Blessing.\"",
         "\"May you feet keep you on your path and may your spirit honor life. Blessed be.\"",
         "\"I will now train you.\"",
@@ -129,6 +142,8 @@
       "name": "Lorcan Honest",
       "affectionToAdd": 1,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"what else did you sense? it might help me find my head\"",
@@ -154,6 +169,8 @@
       "name": "Lorcan Training menu",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [],
       "content": [
         "\"lets get this training started!\"",
@@ -165,6 +182,8 @@
       "name": "No Need To Hide Intentions",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"where did they go?\"",
@@ -194,6 +213,8 @@
       "name": "Rules of Hamlet",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"I swear by the rules!\"",
@@ -227,6 +248,8 @@
       "name": "The Road and wanted poster",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"How did they look like again?\"",
@@ -257,6 +280,8 @@
       "name": "The Robed Figure",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Where did they run to?\"",
@@ -285,6 +310,8 @@
       "name": "respect",
       "affectionToAdd": 1,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"They have my head. ill find them\"",

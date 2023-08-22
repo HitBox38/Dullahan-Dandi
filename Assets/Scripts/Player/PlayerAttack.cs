@@ -92,7 +92,7 @@ public class PlayerAttack : MonoBehaviour
             if(isReleaseButton)
             {
                 // change looking direction first
-                Vector3 dir = _lookingInput - transform.position;
+                Vector3 dir = _lookingInput;
                 dir.y = 0;
                 Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);
                 transform.DORotateQuaternion(rot, .005f);

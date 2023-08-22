@@ -4,8 +4,10 @@
   "nodes": [
     {
       "name": "AHH No head",
-      "affectionToAdd": 1,
+      "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"HA HA HA. it doesnt hurt. but i AM looking for my head\"",
@@ -30,7 +32,9 @@
     {
       "name": "Ederns Blessing",
       "affectionToAdd": 0,
-      "affectionRequired": 1,
+      "affectionRequired": 0,
+      "giveBlessing": true,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"i shure do hope so.\"",
@@ -38,7 +42,6 @@
         }
       ],
       "content": [
-        "",
         "\" i hope you find what you need when you need it most. blessed be.\"",
         "",
         "",
@@ -49,6 +52,8 @@
       "name": "Hello",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"Hello\"",
@@ -64,6 +69,8 @@
       "name": "about fairies",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"what's a Brownie?\"",
@@ -93,6 +100,8 @@
       "name": "about farm",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"OH. how old are your kids?\"",
@@ -119,6 +128,8 @@
       "name": "about head",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"it was taken from me when i slumbered\"",
@@ -140,6 +151,8 @@
       "name": "anything else i can help with?",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"i am actually looking for my head. have you seen it?\"",
@@ -169,6 +182,8 @@
       "name": "brownies",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"OK. as you wish. but i will be giving you a gift one day\"",
@@ -190,6 +205,8 @@
       "name": "brownies explained",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"How is that different from other fairy creatures\"",
@@ -214,6 +231,8 @@
       "name": "creatures of Hamlet",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"and you're a fairy right?\"",
@@ -238,6 +257,8 @@
       "name": "goodbye",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [],
       "content": [
         "\"good hunting Dullahan!\"",
@@ -251,6 +272,8 @@
       "name": "i can help",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": true,
       "choices": [
         {
           "text": "\"thank you .\"",
@@ -262,7 +285,7 @@
         }
       ],
       "content": [
-        "#recieve pumpking head",
+        "**recieved pumpking head**",
         "",
         "\"it might not be much. but..\"",
         "\"i am a farmer... and i do have a head shaped pumkin I grew with magic.\"",
@@ -276,6 +299,8 @@
       "name": "thats no good",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"you really dont have t-\"",
@@ -296,6 +321,8 @@
       "name": "the kids",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"i know they will grow up well with a father like you.\"",
@@ -317,6 +344,8 @@
       "name": "what fairy do",
       "affectionToAdd": 0,
       "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
       "choices": [
         {
           "text": "\"are all the people living here fay?\"",

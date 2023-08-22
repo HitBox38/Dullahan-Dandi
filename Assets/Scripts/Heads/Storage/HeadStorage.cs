@@ -1,0 +1,88 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+public class HeadStorage : MonoBehaviour
+{
+    public static event Action<List<string>> OnHeadCollectionUpdated;
+
+    public static event Action<Head> OnHeadEquippedChange;
+
+    public List<Head> CollectedHeadsSpawned {get; private set;} = new();
+
+    [SerializeField] private List<GameObject> collectedHeadsPrefabs = new();
+    [SerializeField] private HeadStorageUI storageUI;
+
+    private SceneController sc;
+    private List<string> collectedHeads = new();
+
+    private IEnumerator Start()
+    {
+        sc = PlayerDataManager.Instance.GetComponent<SceneController>();
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
+        // if in hamlet load the heads
+        if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex)
+        {
+            foreach(string headName in collectedHeads)
+            {
+                foreach(GameObject headPrefab in collectedHeadsPrefabs)
+                {
+                    if(headPrefab.GetComponent<Head>().GetHeadName == headName)
+                    {
+                        Instantiate(headPrefab, transform);
+                        CollectedHeadsSpawned.Add(Instantiate(headPrefab, transform).GetComponent<Head>());
+                    }
+                }
+            }
+            foreach(Head head in CollectedHeadsSpawned)
+            {
+                head.gameObject.SetActive(false);
+            }
+        }
+        
+    }
+
+    private void OnEnable()
+    {
+        PlayerDataManager.OnGameLoadedPlayerData += AddHeadsFromData;
+        PlayerDataManager.OnGameLoadedNewScene += AddHeadsFromData;
+        DialogNPC.OnNpcGiveHead += AddHeadToCollection;
+        storageUI.OnHeadSelected += EquipHead;
+    }
+
+    private void OnDisable()
+    {
+        PlayerDataManager.OnGameLoadedPlayerData -= AddHeadsFromData;
+        PlayerDataManager.OnGameLoadedNewScene -= AddHeadsFromData;
+        DialogNPC.OnNpcGiveHead -= AddHeadToCollection;
+        storageUI.OnHeadSelected -= EquipHead;
+    }
+
+    private void AddHeadToCollection(GameObject headObject)
+    {
+        Head head = headObject.GetComponent<Head>();
+        collectedHeads.Add(head.GetHeadName);
+        OnHeadCollectionUpdated?.Invoke(collectedHeads);
+    }
+
+    private void AddHeadsFromData(PlayerData data)
+    {
+        foreach(string headName in data.collectedHeads)
+        {
+            collectedHeads.Add(headName);
+        }
+    }
+
+    private void EquipHead(string headName)
+    {
+        foreach(Head head in CollectedHeadsSpawned)
+        {
+            if(head.GetHeadName == headName)
+            {
+                // equip the head
+                OnHeadEquippedChange?.Invoke(head);
+            }
+        }
+    }
+}

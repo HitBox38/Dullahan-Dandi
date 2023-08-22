@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Burt Dialogs
   m_EditorClassIdentifier: 
   dialogsJsons:
-  - {fileID: 4900000, guid: 02c14d0e70911d743b24ec7943deef6a, type: 3}
+  - {fileID: 4900000, guid: 37292dfe10523ec44b073a4d523231d9, type: 3}
