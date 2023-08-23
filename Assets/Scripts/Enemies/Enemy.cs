@@ -65,12 +65,14 @@ public class Enemy : MonoBehaviour
 
         PlayerAttack.OnEnemyHit += PlayerAttacked;
         RunsManager.OnModifierForEnemy += GameRunsModifierEffectEnemy;
+        StatueAblities.OnActiveHit += PlayerAttacked;
     }
 
     private void OnDestroy()
     {
         PlayerAttack.OnEnemyHit -= PlayerAttacked;
         RunsManager.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
+        StatueAblities.OnActiveHit -= PlayerAttacked;
     }
 
     // Start is called before the first frame update

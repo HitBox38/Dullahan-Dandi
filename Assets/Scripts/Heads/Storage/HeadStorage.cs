@@ -64,7 +64,11 @@ public class HeadStorage : MonoBehaviour
     {
         foreach(GameObject headPrefab in collectedHeadsPrefabs)
         {
-            if(headObject == headPrefab) Instantiate(headPrefab, transform);
+            if(headObject == headPrefab)
+            {
+                Head h = Instantiate(headPrefab, transform).GetComponent<Head>();
+                CollectedHeadsSpawned.Add(h);
+            } 
         }
         Head head = headObject.GetComponent<Head>();
         collectedHeads.Add(head.GetHeadName);
@@ -75,7 +79,15 @@ public class HeadStorage : MonoBehaviour
     {
         foreach(string headName in data.collectedHeads)
         {
-            collectedHeads.Add(headName);
+            bool didHead = false;
+            foreach(string collectedHeadName in collectedHeads)
+            {
+                if(headName == collectedHeadName)
+                {
+                    didHead = true;
+                }
+            }
+            if(!didHead) collectedHeads.Add(headName);
         }
     }
 

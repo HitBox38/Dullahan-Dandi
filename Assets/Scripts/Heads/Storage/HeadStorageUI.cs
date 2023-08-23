@@ -16,6 +16,9 @@ public class HeadStorageUI : MonoBehaviour
     [Header("Head Info")]
     [SerializeField] private TextMeshProUGUI headInfoContentText;
     [SerializeField] private TextMeshProUGUI headInfoHeaderText;
+    [Header("Head Selection")]
+    [SerializeField] private Button selectHeadButton;
+
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .25f);
@@ -35,13 +38,48 @@ public class HeadStorageUI : MonoBehaviour
         UnlistenToButtons();
     }
 
-    private void HeadSelected(GameObject buttonObject)
+    // private void HeadSelected(GameObject buttonObject)
+    // {
+    //     // OnHeadSelected?.Invoke(buttonObject.GetComponentInChildren<TextMeshProUGUI>().text);
+    //     foreach(Head head in headStorage.CollectedHeadsSpawned)
+    //     {
+
+    //     }
+    // }
+
+    private void HeadSelectedToView(Head head)
     {
-        OnHeadSelected?.Invoke(buttonObject.GetComponentInChildren<TextMeshProUGUI>().text);
+        headInfoHeaderText.text = head.GetHeadName;
+        headInfoContentText.text = head.GetHeadDescription;
+        selectHeadButton.onClick.AddListener(() => HeadSelected(head));
+    }
+
+    private void HeadSelected(Head head)
+    {
+        if(head == null) return;
+        if(PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead != null)
+        {
+            if(head.GetHeadName != PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead.GetHeadName)
+            {
+                OnHeadSelected?.Invoke(head.GetHeadName);
+                selectHeadButton.onClick.RemoveAllListeners();
+            }
+        }
+        else
+        {
+            OnHeadSelected?.Invoke(head.GetHeadName);
+            selectHeadButton.onClick.RemoveAllListeners();
+        }
     }
 
     private void UpdateButtons(List<string> _)
     {
+        StartCoroutine(UpdateButtonsDelayed());
+    }
+
+    private IEnumerator UpdateButtonsDelayed()
+    {
+        yield return new WaitForSeconds(0.5f);
         InstantiateHeadButtons();
     }
 
@@ -52,7 +90,7 @@ public class HeadStorageUI : MonoBehaviour
             GameObject temp = Instantiate(headDisplayButtonPrefab, collectionParent);
             // add image for each head
             temp.GetComponentInChildren<TextMeshProUGUI>().text = head.GetHeadName;
-            temp.GetComponent<Button>().onClick.AddListener(() => HeadSelected(temp));
+            temp.GetComponent<Button>().onClick.AddListener(() => HeadSelectedToView(head));
         }
     }
 

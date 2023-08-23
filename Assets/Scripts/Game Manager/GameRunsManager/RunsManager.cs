@@ -88,6 +88,11 @@ public class RunsManager : MonoBehaviour
 
     private void HeadEquipChange(Head head)
     {
-        if(head != EquippedHead && head.gameObject != null) EquippedHead = Instantiate(head.gameObject, transform).GetComponent<Head>();
+        if(head != EquippedHead && head.gameObject != null)
+        {
+            GameObject temp = Instantiate(head.gameObject, transform);
+            EquippedHead = temp.GetComponent<Head>();
+            temp.SetActive(false);
+        } 
     }
 }

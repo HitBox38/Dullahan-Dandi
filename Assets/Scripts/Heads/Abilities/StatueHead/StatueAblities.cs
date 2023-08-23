@@ -9,6 +9,7 @@ public class StatueAblities : HeadAbilityBase
 {
     public static event Action<List<PlayerStatsType>, float> OnPassiveEffect;
     public static event Action OnPassiveRevoke;
+    public static event Action<Enemy, float, Vector3, Transform> OnActiveHit;
 
     private event Action OnEnableHead;
 
@@ -20,12 +21,14 @@ public class StatueAblities : HeadAbilityBase
     [SerializeField] private float throwBasePowerUpDirectionMultiplier = .5f;
     [SerializeField] private float thrownStayTime = 1.5f;
     [SerializeField] private float thrownReturnTime = 1.5f;
+    [SerializeField] private float thrownReturnSpeed = 1.5f;
 
     private Rigidbody rb;
     private Collider col;
     private Vector3 _lookingInput = Vector3.zero;
     private bool drawAimAssist = false;
-
+    private bool isThrown = false;
+    private Coroutine returnCoroutine;
     private Transform playerTransform;
 
     private void OnEnable()
@@ -63,6 +66,7 @@ public class StatueAblities : HeadAbilityBase
 
     protected override void ActiveAbility(bool releasedButton)
     {
+        if(isThrown || returnCoroutine != null) return;
         // throw mechanic   
         if(releasedButton)
         {
@@ -73,6 +77,7 @@ public class StatueAblities : HeadAbilityBase
             dirToThrow.y = 0;
             rb.velocity = dirToThrow * activeAbilityPower + Vector3.up * throwBasePowerUpDirectionMultiplier;
             drawAimAssist = false;
+            isThrown = true;
         }
         else 
         {
@@ -113,26 +118,37 @@ public class StatueAblities : HeadAbilityBase
         if(collision.collider.CompareTag("Enemy"))
         {
             // damage the enemy
+            Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
+            OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), rb.velocity.magnitude, impact.normalized * 5, playerTransform);
         }
         else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
         {
             // start return to player
-            StartCoroutine(ReturnToPlayer());
+            returnCoroutine ??= StartCoroutine(ReturnToPlayer());
         }
     }
 
     private IEnumerator ReturnToPlayer()
     {
-        rb.DOMove(transform.position + Vector3.up * 2, thrownStayTime);
+        yield return new WaitForSeconds(thrownStayTime);
+        rb.velocity = Physics.gravity * -0.75f;
         yield return new WaitForSeconds(thrownStayTime);
         rb.DOLookAt((playerTransform.position - transform.position).normalized, thrownStayTime);
         yield return new WaitForSeconds(thrownStayTime);
-        rb.DOMove(playerTransform.position, thrownReturnTime + .33f);
-        yield return new WaitForSeconds(thrownReturnTime);
+        float timer = 0;
+        while(!Helpers.V3AlmostEqual(playerTransform.position, transform.position, 0.1f))
+        {
+            rb.velocity = (playerTransform.position - transform.position).normalized * thrownReturnSpeed;
+            timer += Time.fixedDeltaTime;
+            yield return new WaitForFixedUpdate();
+            if(timer >= thrownReturnTime) break;
+        }
         transform.SetParent(playerTransform, false);
         rb.isKinematic = true;
         col.isTrigger = true;
         transform.position = playerTransform.GetChild(2).position; // TODO: replace this with something that actually makes sense
+        isThrown = false;
+        returnCoroutine = null;
     }
 
 }

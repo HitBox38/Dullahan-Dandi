@@ -256,7 +256,7 @@ public class PlayerStatsManager : MonoBehaviour
     {
         foreach(PlayerStat stat in AllPlayerStats)
         {
-            List<PlayerStatModifier> currentStatModifiers = stat.activeModifiers;
+            List<PlayerStatModifier> currentStatModifiers = new(stat.activeModifiers);
             foreach(PlayerStatModifier statModifier in stat.activeModifiers)
             {
                 if(statModifier.modifierType == StatModifierType.HeadsModifiers)

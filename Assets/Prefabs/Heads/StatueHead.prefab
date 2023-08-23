@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 379574393526535016}
   - component: {fileID: 379574393526535017}
   - component: {fileID: 379574393526535018}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: StatueHead
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -151,9 +151,10 @@ MonoBehaviour:
   passiveAbilityMaxPower: 15
   passvieAbilityStartPower: 5
   activeAbilityDescription: Increases your health
-  activeAbilityMaxPower: 10
-  activeAbilityStartPower: 4
+  activeAbilityMaxPower: 250
+  activeAbilityStartPower: 80
   statsToEffect: 03000000
-  throwBasePowerUpDirectionMultiplier: 0.5
-  thrownStayTime: 1.5
-  thrownReturnTime: 1.5
+  throwBasePowerUpDirectionMultiplier: -5
+  thrownStayTime: 0.5
+  thrownReturnTime: 2
+  thrownReturnSpeed: 10
