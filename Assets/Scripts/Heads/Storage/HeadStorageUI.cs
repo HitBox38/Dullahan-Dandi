@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
-using UnityEditor;
 
 public class HeadStorageUI : MonoBehaviour
 {
@@ -26,17 +25,24 @@ public class HeadStorageUI : MonoBehaviour
     private void OnEnable()
     {
         PlayerInteraction.OnPlayerInteractWithHeadStorage += ToggleGUI;
+        HeadStorage.OnHeadCollectionUpdated += UpdateButtons;
     }
 
     private void OnDisable()
     {
         PlayerInteraction.OnPlayerInteractWithHeadStorage -= ToggleGUI;
+        HeadStorage.OnHeadCollectionUpdated -= UpdateButtons;
         UnlistenToButtons();
     }
 
     private void HeadSelected(GameObject buttonObject)
     {
         OnHeadSelected?.Invoke(buttonObject.GetComponentInChildren<TextMeshProUGUI>().text);
+    }
+
+    private void UpdateButtons(List<string> _)
+    {
+        InstantiateHeadButtons();
     }
 
     private void InstantiateHeadButtons()

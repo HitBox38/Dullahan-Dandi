@@ -16,6 +16,7 @@ public class RunsManager : MonoBehaviour
     private bool didPlayerLoadData = false;
 
     public bool IsPlayerInRun {get; private set;} = false;
+    public Head EquippedHead {get; private set;} = null;
 
     // Start is called before the first frame update
     private void Awake()
@@ -27,12 +28,14 @@ public class RunsManager : MonoBehaviour
     {
         SceneController.OnSceneMove += SceneMoved;
         PlayerStatsManager.OnPlayerLoadedData += PlayerLoadedData;
+        HeadStorage.OnHeadEquippedChange += HeadEquipChange;
     }
 
     private void OnDisable()
     {
         SceneController.OnSceneMove -= SceneMoved;
         PlayerStatsManager.OnPlayerLoadedData -= PlayerLoadedData;
+        HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
     }
 
     private void Update()
@@ -81,5 +84,10 @@ public class RunsManager : MonoBehaviour
                 OnModifierForHead?.Invoke(modifier.modifierEffects.headAbilityModifiers);
             // TODO: stats apply to the enemies spawner manager which Norman said he will do will be added later
         }
+    }
+
+    private void HeadEquipChange(Head head)
+    {
+        if(head != EquippedHead && head.gameObject != null) EquippedHead = Instantiate(head.gameObject, transform).GetComponent<Head>();
     }
 }

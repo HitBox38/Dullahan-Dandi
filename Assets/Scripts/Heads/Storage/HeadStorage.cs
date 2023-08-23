@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.AI;
 
 public class HeadStorage : MonoBehaviour
 {
@@ -61,6 +62,10 @@ public class HeadStorage : MonoBehaviour
 
     private void AddHeadToCollection(GameObject headObject)
     {
+        foreach(GameObject headPrefab in collectedHeadsPrefabs)
+        {
+            if(headObject == headPrefab) Instantiate(headPrefab, transform);
+        }
         Head head = headObject.GetComponent<Head>();
         collectedHeads.Add(head.GetHeadName);
         OnHeadCollectionUpdated?.Invoke(collectedHeads);

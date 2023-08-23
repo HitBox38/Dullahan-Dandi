@@ -15,4 +15,9 @@ public static class Helpers
     public static Vector3 ToIso(this Vector3 input) => isoMatrix.MultiplyPoint3x4(input);
 
     private static Matrix4x4 isoMatrix = Matrix4x4.Rotate(Quaternion.Euler(0, 45, 0));
+
+    public static bool V3AlmostEqual(Vector3 a, Vector3 b, float comparisonNumber)
+    {
+        return Vector3.SqrMagnitude(a - b) < comparisonNumber;
+    }
 }

@@ -37,7 +37,7 @@ public class HeadAbilityBase : MonoBehaviour
 
     protected float activeAbilityPower = 0;
     protected float passiveAbilityPower = 0;
-    protected Head headParent;
+    protected Head _currentHead;
     protected bool activatedPassive = false;
 
     public int GetUpgradeCost => upgradeCost;
@@ -45,29 +45,29 @@ public class HeadAbilityBase : MonoBehaviour
     public string GetPassiveAbilityDescription => passiveAbilityDescription;
     public string GetActiveAbilityDescription => activeAbilityDescription;
 
-    private void Awake()
+    protected void Awake()
     {
-        headParent = GetComponent<Head>();
+        _currentHead = GetComponent<Head>();
         RunsManager.OnModifierForHead += AddBountyModifiers;
-        headParent.OnHeadUseActive += UseActive;
+        _currentHead.OnHeadUseActive += UseActive;
     }
 
-    private void OnDestroy()
+    protected void OnDestroy()
     {
         RunsManager.OnModifierForHead -= AddBountyModifiers;
-        headParent.OnHeadUseActive -= UseActive;
+        _currentHead.OnHeadUseActive -= UseActive;
     }
 
-    private void AddBountyModifiers(List<HeadAbilityModifier> modifiers)
+    protected void AddBountyModifiers(List<HeadAbilityModifier> modifiers)
     {
         abilityModifiers = modifiers;
     }
 
-    private IEnumerator Start()
+    protected virtual IEnumerator Start()
     {
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         activeAbilityPower = activeAbilityStartPower;
         passiveAbilityPower = passvieAbilityStartPower;
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         foreach(HeadAbilityModifier modifier in abilityModifiers)
         {
             if(modifier.modifierAbilityType == HeadAbilityType.Passive)
@@ -81,27 +81,28 @@ public class HeadAbilityBase : MonoBehaviour
         }
     }
 
-    private void Update()
+    protected virtual void Update()
     {
-        if(headParent.IsHeadEquipped && !activatedPassive)
+        if(_currentHead.IsHeadEquipped && !activatedPassive)
         {
             activatedPassive = true;
-            TogglePassive(activatedPassive);
+            StartCoroutine(TogglePassive(activatedPassive));
         }
-        else if(!headParent.IsHeadEquipped && activatedPassive)
+        else if(!_currentHead.IsHeadEquipped && activatedPassive)
         {
             activatedPassive = false;
-            TogglePassive(activatedPassive);
+            StartCoroutine(TogglePassive(activatedPassive));
         }
     }
 
-    private void UseActive(bool releasedButton)
+    protected void UseActive(bool releasedButton)
     {
-        ActiveAbility(releasedButton);
+        if(_currentHead.IsHeadEquipped) ActiveAbility(releasedButton);
     }
 
-    private void TogglePassive(bool activatePassive)
+    protected IEnumerator TogglePassive(bool activatePassive)
     {
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         PassiveAbility(activatePassive);
     }
 

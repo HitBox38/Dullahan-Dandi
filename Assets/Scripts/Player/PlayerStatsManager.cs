@@ -256,13 +256,15 @@ public class PlayerStatsManager : MonoBehaviour
     {
         foreach(PlayerStat stat in AllPlayerStats)
         {
+            List<PlayerStatModifier> currentStatModifiers = stat.activeModifiers;
             foreach(PlayerStatModifier statModifier in stat.activeModifiers)
             {
                 if(statModifier.modifierType == StatModifierType.HeadsModifiers)
                 {
-                    stat.activeModifiers.Remove(statModifier);
+                    currentStatModifiers.Remove(statModifier);
                 }
             }
+            stat.activeModifiers = currentStatModifiers;
         }
     }
 

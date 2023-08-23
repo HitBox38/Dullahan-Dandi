@@ -83,6 +83,7 @@ public class PlayerDataManager : MonoBehaviour
         DialogNPC.OnPlayerChooseAnswer += AddNpcDataToSave;
         PlayerCoinsPocket.OnPlayerCoinsChange += CoinsChange;
         HeadStorage.OnHeadCollectionUpdated += PlayerHeadsCollectionSaveData;
+        HeadStorage.OnHeadEquippedChange += HeadEquipChange;
     }
 
     private void OnDisable()
@@ -92,6 +93,13 @@ public class PlayerDataManager : MonoBehaviour
         DialogNPC.OnPlayerChooseAnswer -= AddNpcDataToSave;
         PlayerCoinsPocket.OnPlayerCoinsChange -= CoinsChange;
         HeadStorage.OnHeadCollectionUpdated -= PlayerHeadsCollectionSaveData;
+        HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
+    }
+
+    private void HeadEquipChange(Head head)
+    {
+        savedPlayerData.equippedHead = head.GetHeadName;
+        SaveData();
     }
 
     private void CoinsChange(int value)
@@ -128,6 +136,7 @@ public class PlayerDataManager : MonoBehaviour
     {
         Debug.Log("Player Heads Collection Saved!");
         savedPlayerData.collectedHeads = headsCollection;
+        SaveData();
     }
 
     private void DeleteSaveFile()

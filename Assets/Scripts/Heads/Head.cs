@@ -14,26 +14,28 @@ public class Head : MonoBehaviour
     public string GetHeadName => headName;
     public string GetHeadDescription => headDescription;
     public HeadAbilityBase GetHeadAbilities => abilities;
+    public bool IsHeadEquipped {get; private set;} = false;
 
     private void OnEnable()
     {
         InputManager.OnHeadUseInput += UseActiveAbility;
         HeadStorage.OnHeadEquippedChange += EquipHeadChange;
+        PlayerHeadHolder.OnActivateHeadObject += EquipHeadChange;
     }
 
     private void OnDisable()
     {
         InputManager.OnHeadUseInput -= UseActiveAbility;
         HeadStorage.OnHeadEquippedChange -= EquipHeadChange;
+        PlayerHeadHolder.OnActivateHeadObject -= EquipHeadChange;
     }
 
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
-        gameObject.SetActive(false);
+        // if(transform.parent.parent.TryGetComponent<PlayerMovement>(out _)) IsHeadEquipped = true;
+        if(!IsHeadEquipped) gameObject.SetActive(false);
     }
-
-    public bool IsHeadEquipped {get; private set;} = false;
 
     private void EquipHeadChange(Head head)
     {
