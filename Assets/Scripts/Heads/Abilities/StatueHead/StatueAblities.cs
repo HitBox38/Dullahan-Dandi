@@ -4,7 +4,6 @@ using UnityEngine;
 using System;
 using DG.Tweening;
 
-[System.Serializable]
 public class StatueAblities : HeadAbilityBase
 {
     public static event Action<List<PlayerStatsType>, float> OnPassiveEffect;
@@ -28,8 +27,8 @@ public class StatueAblities : HeadAbilityBase
     private Vector3 _lookingInput = Vector3.zero;
     private bool drawAimAssist = false;
     private bool isThrown = false;
+    private float playerDamageStat = 0;
     private Coroutine returnCoroutine;
-    private Transform playerTransform;
 
     private void OnEnable()
     {
@@ -37,11 +36,18 @@ public class StatueAblities : HeadAbilityBase
         OnEnableHead += StartTheStartFunction;
         OnEnableHead?.Invoke();
         OnEnableHead -= StartTheStartFunction;
+        SceneController.OnSceneMove += SceneMoved;
     }
 
     private void OnDisable()
     {
         InputManager.OnLookInput -= ChangeLookInput;
+        SceneController.OnSceneMove -= SceneMoved;
+    }
+
+    private void SceneMoved(int i)
+    {
+        if (returnCoroutine != null) StopCoroutine(returnCoroutine);
     }
 
     private void StartTheStartFunction()
@@ -106,6 +112,13 @@ public class StatueAblities : HeadAbilityBase
         {
             if(!playerTransform) playerTransform = transform.parent.parent;
             OnPassiveEffect?.Invoke(statsToEffect, passiveAbilityPower);
+            foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
+            {
+                if(stat.statType == PlayerStatsType.Power)
+                {
+                    playerDamageStat = stat.statValue;
+                }
+            }
         }
         else
         {
@@ -119,14 +132,6 @@ public class StatueAblities : HeadAbilityBase
         {
             // damage the enemy
             Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
-            float playerDamageStat = 0;
-            foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
-            {
-                if(stat.statType == PlayerStatsType.Power)
-                {
-                    playerDamageStat = stat.statValue;
-                }
-            }
             OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat, impact.normalized * 5, playerTransform);
         }
         else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
@@ -153,10 +158,10 @@ public class StatueAblities : HeadAbilityBase
             yield return new WaitForFixedUpdate();
             if(timer >= thrownReturnTime) break;
         }
-        transform.SetParent(playerTransform.GetChild(2), false);
         rb.isKinematic = true;
         col.isTrigger = true;
-        transform.SetPositionAndRotation(playerTransform.GetChild(2).position, Quaternion.Euler(0, 0, 0));
+        transform.SetParent(playerTransform.GetChild(2), false);
+        transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         isThrown = false;
         returnCoroutine = null;
     }

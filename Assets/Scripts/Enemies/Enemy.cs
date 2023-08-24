@@ -43,6 +43,7 @@ public class Enemy : MonoBehaviour
     [Space(5)]
     [SerializeField] protected float attackStumbledTime = .5f;
     [SerializeField] private float attackedPushBackMutliplier = 2;
+    [SerializeField] private float headFazedTime = 2;
     [Space(5)]
     [SerializeField] private float playerScannerRadius = 5f;
     [SerializeField] private LayerMask playerLayer;
@@ -50,6 +51,7 @@ public class Enemy : MonoBehaviour
 
     protected Transform target;
     protected Rigidbody rb;
+    protected bool enemyFazed;
 
     public List<EnemyStat> AllEnemyStats {get; private set;} = new();
 
@@ -66,6 +68,7 @@ public class Enemy : MonoBehaviour
         PlayerAttack.OnEnemyHit += PlayerAttacked;
         RunsManager.OnModifierForEnemy += GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit += PlayerAttacked;
+        SkullHeadAbilities.OnActiveHit += PlayerSkullHead;
     }
 
     private void OnDestroy()
@@ -73,6 +76,7 @@ public class Enemy : MonoBehaviour
         PlayerAttack.OnEnemyHit -= PlayerAttacked;
         RunsManager.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit -= PlayerAttacked;
+        SkullHeadAbilities.OnActiveHit -= PlayerSkullHead;
     }
 
     // Start is called before the first frame update
@@ -138,16 +142,35 @@ public class Enemy : MonoBehaviour
         healthStat.statValue -= damage;
         if(healthStat.statValue <= 0)
         {
-            transform.position = new Vector3(0, -150, 0); // moving it from the scene
+            // transform.position = new Vector3(0, -150, 0); // moving it from the scene
             // kill the enemy for now just destory it
             yield return new WaitForEndOfFrame();
             Destroy(gameObject);
         }
         // add pushback to enemy
-        CanMove = false;
+        while(enemyFazed)
+        {
+            yield return new WaitForEndOfFrame();
+        }
+        if(!enemyFazed) CanMove = false;
         rb.velocity = impactDir * attackedPushBackMutliplier;
         yield return new WaitForSeconds(attackStumbledTime);
+        if(!enemyFazed) CanMove = true;
+    }
+
+    private void PlayerSkullHead(Enemy enemy, float damage, Transform playerTransform)
+    {
+        StartCoroutine(EnemyFazed());
+        StartCoroutine(RecieveDamage(damage, Vector3.zero));
+    }
+
+    private IEnumerator EnemyFazed()
+    {
+        CanMove = false;
+        enemyFazed = true;
+        yield return new WaitForSeconds(headFazedTime);
         CanMove = true;
+        enemyFazed = false;
     }
 
     // to be replaced with the spawner doing this

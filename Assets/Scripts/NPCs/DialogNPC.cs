@@ -151,9 +151,10 @@ public class DialogNPC : MonoBehaviour
                             CurrentBlessingIndex++;
                         }
                     }
-                    if(node.giveHead)
+                    if(node.giveHead && npcHeadToGivePrefab != null)
                     {
                         OnNpcGiveHead?.Invoke(npcHeadToGivePrefab);
+                        npcHeadToGivePrefab = null;
                     }
                 }
             }

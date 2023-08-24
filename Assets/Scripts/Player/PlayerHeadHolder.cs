@@ -38,7 +38,8 @@ public class PlayerHeadHolder : MonoBehaviour
         }
         _currentHeldHead = head;
         head.transform.SetParent(headHolderTransform, false);
-        head.transform.position = headHolderTransform.position;
+        //head.transform.position = headHolderTransform.position;
+        head.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         head.gameObject.SetActive(true);
         if(!head.IsHeadEquipped) OnActivateHeadObject?.Invoke(head);
     }

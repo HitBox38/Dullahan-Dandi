@@ -18,6 +18,7 @@ public class HeadAbilityModifier
     public HeadAbilityType modifierAbilityType;
 }
 
+[RequireComponent(typeof(Head))]
 public class HeadAbilityBase : MonoBehaviour
 {
     [Header("Ablity Properties")]
@@ -39,6 +40,7 @@ public class HeadAbilityBase : MonoBehaviour
     protected float passiveAbilityPower = 0;
     protected Head _currentHead;
     protected bool activatedPassive = false;
+    protected Transform playerTransform;
 
     public int GetUpgradeCost => upgradeCost;
     public float GetUpgradeCostMultiplier => upgradeCostMultiplier;

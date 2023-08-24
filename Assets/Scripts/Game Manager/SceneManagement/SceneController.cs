@@ -53,6 +53,7 @@ public class SceneController : MonoBehaviour
 
     private IEnumerator LoadSceneDelayed(float time)
     {
+        curtainImage.DOColor(Color.black, time);
         yield return new WaitForSeconds(time);
         SceneManager.LoadScene(_currentSceneIndex);
     }
