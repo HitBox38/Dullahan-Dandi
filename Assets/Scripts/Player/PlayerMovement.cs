@@ -108,7 +108,8 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate() 
     {
         //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
-        if(isGrounded && !isDashing) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;
+        if(isGrounded && !isDashing && !pAttack.IsAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
+        else if(isGrounded) rb.velocity = Vector3.zero;
     }
 
     private IEnumerator Dash() 

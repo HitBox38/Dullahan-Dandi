@@ -3,12 +3,17 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using DG.Tweening;
 
 
 public class SceneController : MonoBehaviour
 {
     [SerializeField] private int hamletSceneIndex = 0;
     [SerializeField] private int gameRunsSceneIndex = 1;
+
+    [SerializeField] private Image curtainImage;
+    [SerializeField] private float curtainTime = 1;
 
     private int _currentSceneIndex = 0;
     private int _sceneCounter = 0;
@@ -65,5 +70,7 @@ public class SceneController : MonoBehaviour
     {
         _sceneCounter++;
         OnSceneMove?.Invoke(_currentSceneIndex);
+        // do curtain
+        curtainImage.DOColor(Color.clear, curtainTime);
     }
 }

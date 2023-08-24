@@ -1431,10 +1431,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2041540783931613908, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
-      propertyPath: whatCanMouseAimTouch.m_Bits
-      value: 4032
-      objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613909, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_Name
       value: GameManager

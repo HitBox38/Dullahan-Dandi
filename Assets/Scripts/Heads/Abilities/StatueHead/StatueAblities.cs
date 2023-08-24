@@ -119,7 +119,15 @@ public class StatueAblities : HeadAbilityBase
         {
             // damage the enemy
             Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
-            OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), rb.velocity.magnitude, impact.normalized * 5, playerTransform);
+            float playerDamageStat = 0;
+            foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
+            {
+                if(stat.statType == PlayerStatsType.Power)
+                {
+                    playerDamageStat = stat.statValue;
+                }
+            }
+            OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat, impact.normalized * 5, playerTransform);
         }
         else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
         {
@@ -136,17 +144,19 @@ public class StatueAblities : HeadAbilityBase
         rb.DOLookAt((playerTransform.position - transform.position).normalized, thrownStayTime);
         yield return new WaitForSeconds(thrownStayTime);
         float timer = 0;
-        while(!Helpers.V3AlmostEqual(playerTransform.position, transform.position, 0.1f))
+        float speedMultiplier = 1;
+        while(!Helpers.V3AlmostEqual(playerTransform.position, transform.position, 0.15f))
         {
-            rb.velocity = (playerTransform.position - transform.position).normalized * thrownReturnSpeed;
+            rb.velocity = speedMultiplier * thrownReturnSpeed * (playerTransform.position - transform.position).normalized;
+            speedMultiplier += Time.fixedDeltaTime * 5;
             timer += Time.fixedDeltaTime;
             yield return new WaitForFixedUpdate();
             if(timer >= thrownReturnTime) break;
         }
-        transform.SetParent(playerTransform, false);
+        transform.SetParent(playerTransform.GetChild(2), false);
         rb.isKinematic = true;
         col.isTrigger = true;
-        transform.position = playerTransform.GetChild(2).position; // TODO: replace this with something that actually makes sense
+        transform.SetPositionAndRotation(playerTransform.GetChild(2).position, Quaternion.Euler(0, 0, 0));
         isThrown = false;
         returnCoroutine = null;
     }

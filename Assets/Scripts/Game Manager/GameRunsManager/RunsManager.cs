@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Unity.VisualScripting;
 
 public class RunsManager : MonoBehaviour
 {
@@ -74,6 +75,7 @@ public class RunsManager : MonoBehaviour
         }
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         _currentBounty = sc.GetCurrentBounty;
+        if(_currentBounty.bountyModifiers.Count <= 0) yield break;
         foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)
         {
             if(modifier.modifierEffects.playerModifierStatTypes.Count > 0)

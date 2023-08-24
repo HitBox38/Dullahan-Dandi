@@ -7,11 +7,12 @@ using System;
 public class CustomAttackCollider : MonoBehaviour
 {
     [SerializeField] private List<string> tagsToCompare;
-    [SerializeField] private float radiusTemp = 5;
     [SerializeField] private LayerMask layerToCompare;
     public event Action<Collider[]> OnCollision;
 
     private Collider[] collidersToSend;
+    private PlayerAttack attackScript;
+    private float _currentRadius = 5;
 
     // private Collider col;
 
@@ -21,14 +22,52 @@ public class CustomAttackCollider : MonoBehaviour
     //     return col.ClosestPointOnBounds(relative);
     // }
 
-    private void Update()
+    private void Awake()
     {
-        collidersToSend = Physics.OverlapSphere(transform.position, radiusTemp, layerToCompare);
-        if(collidersToSend.Length > 0)
-        {
-            OnCollision?.Invoke(collidersToSend);
-        } 
+        attackScript = FindObjectOfType<PlayerAttack>();
+        _currentRadius = attackScript.GetMinColliderRadius;
+
+        attackScript.OnAttackNeedColliderChange += Attack;
     }
+
+    private void OnDestroy()
+    {
+        attackScript.OnAttackNeedColliderChange -= Attack;
+    }
+
+    private void Attack(bool activated)
+    {
+        if(activated)
+        {
+            if(attackScript.IsStrongAttack)
+            {
+                _currentRadius = attackScript.GetMaxColliderRadius;
+            }
+            else if(_currentRadius + (attackScript.GetCurrentComboNumber / 2) <= attackScript.GetMaxColliderRadius)
+            {
+                _currentRadius += attackScript.GetCurrentComboNumber / 2;
+            }
+            collidersToSend = Physics.OverlapSphere(transform.position, _currentRadius, layerToCompare);
+            if(collidersToSend.Length > 0)
+            {
+                OnCollision?.Invoke(collidersToSend);
+            }
+        }
+        else
+        {
+            _currentRadius = attackScript.GetMinColliderRadius;
+        }
+    }
+
+    #if UNITY_EDITOR
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireSphere(transform.position, _currentRadius);
+    }
+
+    #endif
 
     // private void OnCollisionEnter(Collision collision)
     // {

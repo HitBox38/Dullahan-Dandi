@@ -16,6 +16,8 @@ public class PlayerAttack : MonoBehaviour
     
     [Header("Temp attack stats")]
     [SerializeField] private CustomAttackCollider attackCollider;
+    [SerializeField] private float maxAttackColliderRadius = 5;
+    [SerializeField] private float minAttackColliderRadius = 5;
 
     private PlayerStatsManager statsManager;
     private float attackSpeed = 0; // -> nimbleness stat
@@ -41,7 +43,13 @@ public class PlayerAttack : MonoBehaviour
 
     public static event Action<Enemy, float, Vector3, Transform> OnEnemyHit;
 
-    public bool IsAttacking => DidQuickAttack || DidStrongAttack;
+    public event Action<bool> OnAttackNeedColliderChange;
+
+    public bool IsAttacking => DidQuickAttack || DidStrongAttack || _currentAttackCombo > 0;
+    public int GetCurrentComboNumber => _currentAttackCombo;
+    public bool IsStrongAttack => DidStrongAttack;
+    public float GetMaxColliderRadius => maxAttackColliderRadius;
+    public float GetMinColliderRadius => minAttackColliderRadius;
 
     private void Awake()
     {
@@ -78,10 +86,10 @@ public class PlayerAttack : MonoBehaviour
         else if(stat.statType == PlayerStatsType.Nimbleness)
         {
             attackSpeed = stat.statValue / Mathf.Max(.1f, stat.statValue - attackSpeedDividerSubtracted); // taking value returns speed which is 15 we need 0.15
-            _strongAttackReloadTime = strongAttackReloadCombatMinTime + attackSpeed;
+            _strongAttackReloadTime = strongAttackReloadCombatMinTime - attackSpeed / 2;
             // diving it to be even less so that the recovery time will be in the matter of milliseconds
-            _attackComboRecoverTime = attackComboRecoverMinTime + attackSpeed / 4;
-            _strongAttackRequiredLoadTime = strongAttackMinRequiredLoadTime + attackSpeed / 2;
+            _attackComboRecoverTime = attackComboRecoverMinTime - attackSpeed / 2;
+            _strongAttackRequiredLoadTime = strongAttackMinRequiredLoadTime - attackSpeed / 2;
         }
     }
 
@@ -103,11 +111,13 @@ public class PlayerAttack : MonoBehaviour
                 if(_strongAttackCounter >= _strongAttackRequiredLoadTime)
                 {
                     DidStrongAttack = true;
+                    OnAttackNeedColliderChange?.Invoke(true);
                     StartCoroutine(AttackReload());
                 }
                 else
                 {
                     DidQuickAttack = true;
+                    OnAttackNeedColliderChange?.Invoke(true);
                     if(strongAttackCoroutine != null) StopCoroutine(strongAttackCoroutine);
                 }
                 _strongAttackCounter = 0;
@@ -152,7 +162,7 @@ public class PlayerAttack : MonoBehaviour
     
     private IEnumerator DisableAttackCollider()
     {
-        yield return new WaitForSeconds(.25f);
+        yield return new WaitForSeconds(.15f);
         DidQuickAttack = false;
         DidStrongAttack = false;
     }
@@ -171,6 +181,7 @@ public class PlayerAttack : MonoBehaviour
     {
         yield return new WaitForSeconds(_attackComboRecoverTime);
         _currentAttackCombo = 0;
+        OnAttackNeedColliderChange?.Invoke(false); // combo stops shrink to normal
         attackComboStopCoroutine = null;
     }
 

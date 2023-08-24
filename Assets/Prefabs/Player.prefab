@@ -56,7 +56,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804926227727588110}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.9, z: 0}
+  m_LocalPosition: {x: 0, y: 1.153, z: 0.106}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -105,7 +105,7 @@ SphereCollider:
   m_GameObject: {fileID: 9010648748110383522}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
@@ -123,7 +123,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tagsToCompare:
   - Enemy
-  radiusTemp: 5
   layerToCompare:
     serializedVersion: 2
     m_Bits: 1024
@@ -303,12 +302,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxAttacksCombo: 3
-  attackComboRecoverMinTime: 0.1
+  attackComboRecoverMinTime: 1.5
   strongAttackPowerMultiplier: 3
-  strongAttackMinRequiredLoadTime: 1
-  strongAttackReloadCombatMinTime: 0.25
+  strongAttackMinRequiredLoadTime: 1.33
+  strongAttackReloadCombatMinTime: 1.75
   attackSpeedDividerSubtracted: 2.5
   attackCollider: {fileID: 9010648748110383524}
+  maxAttackColliderRadius: 3
+  minAttackColliderRadius: 1
 --- !u!114 &5508169613000690036
 MonoBehaviour:
   m_ObjectHideFlags: 0
