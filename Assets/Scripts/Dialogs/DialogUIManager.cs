@@ -54,6 +54,7 @@ public class DialogUIManager : MonoBehaviour
         if((dialogUIParent.activeInHierarchy && !activated) || npc == null)
         {
             dialogUIParent.SetActive(false);
+            SceneController.GameUI = false;
             _currentNpc = null;
             _currentNode = null;
             IsTalking = false;
@@ -64,6 +65,7 @@ public class DialogUIManager : MonoBehaviour
         // _currentNpc.ApproachNpc(); - shouldnt be here??
         IsTalking = true;
         dialogUIParent.SetActive(true);
+        SceneController.GameUI = true;
         dialogHud.SetActive(false);
         RefreshUI();
     }
@@ -78,6 +80,7 @@ public class DialogUIManager : MonoBehaviour
         {
             dialogHud.SetActive(false);
             dialogUIParent.SetActive(false);
+            SceneController.GameUI = false;
             _currentNpc = null;
             _currentNode = null;
         }

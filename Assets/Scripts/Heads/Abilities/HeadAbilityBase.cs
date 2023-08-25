@@ -33,6 +33,8 @@ public class HeadAbilityBase : MonoBehaviour
     [SerializeField] protected string activeAbilityDescription;
     [SerializeField] protected float activeAbilityMaxPower = 2;
     [SerializeField] protected float activeAbilityStartPower = 2;
+    [SerializeField] protected float activeAbilityReloadTime = 2;
+    [SerializeField] protected float activeStartTime = 2f;
 
     public int AbilityLevel {get; protected set;} = 1;
 
@@ -41,7 +43,11 @@ public class HeadAbilityBase : MonoBehaviour
     protected Head _currentHead;
     protected bool activatedPassive = false;
     protected Transform playerTransform;
+    protected bool activeReloaderBoolean = false;
+    protected float activeTime = 2f;
 
+    public float GetActiveTime => activeTime;
+    public float GetActiveReloaderTime => activeAbilityReloadTime / AbilityLevel;
     public int GetUpgradeCost => upgradeCost;
     public float GetUpgradeCostMultiplier => upgradeCostMultiplier;
     public string GetPassiveAbilityDescription => passiveAbilityDescription;
@@ -81,6 +87,9 @@ public class HeadAbilityBase : MonoBehaviour
                 activeAbilityPower *= modifier.modifierValue;
             }
         }
+
+        passiveAbilityPower *= Mathf.Clamp(AbilityLevel, 1, 10);
+        activeAbilityPower *= Mathf.Clamp(AbilityLevel, 1, 10);
     }
 
     protected virtual void Update()
@@ -99,7 +108,11 @@ public class HeadAbilityBase : MonoBehaviour
 
     protected void UseActive(bool releasedButton)
     {
-        if(_currentHead.IsHeadEquipped) ActiveAbility(releasedButton);
+        if(_currentHead.IsHeadEquipped && !activeReloaderBoolean) 
+        { 
+            ActiveAbility(releasedButton);
+            StartCoroutine(ReloadActiveAbility(releasedButton));
+        }
     }
 
     protected IEnumerator TogglePassive(bool activatePassive)
@@ -116,5 +129,13 @@ public class HeadAbilityBase : MonoBehaviour
     protected virtual void PassiveAbility(bool activatePassive)
     {
         
+    }
+
+    protected IEnumerator ReloadActiveAbility(bool releasedButton)
+    {
+        if(!releasedButton) yield break;
+        activeReloaderBoolean = true;
+        yield return new WaitForSeconds(activeAbilityReloadTime / AbilityLevel + activeTime);
+        activeReloaderBoolean = false;
     }
 }

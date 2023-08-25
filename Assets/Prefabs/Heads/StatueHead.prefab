@@ -155,10 +155,10 @@ MonoBehaviour:
   activeAbilityDescription: Increases your health
   activeAbilityMaxPower: 250
   activeAbilityStartPower: 80
+  activeAbilityReloadTime: 2
+  activeStartTime: 2
   statsToEffect: 03000000
   throwBasePowerUpDirectionMultiplier: -10
-  thrownStayTime: 0.5
-  thrownReturnTime: 2
   thrownReturnSpeed: 10
 --- !u!1001 &2357260448236741656
 PrefabInstance:
@@ -301,6 +301,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8177da5e22d4fb7459b50f69ff8ba79c, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 046ca5391417a7543b1facb8bc214c00, type: 2}
     - target: {fileID: 919132149155446097, guid: 8177da5e22d4fb7459b50f69ff8ba79c, type: 3}
       propertyPath: m_Name
       value: Statue Head Low Poly v2

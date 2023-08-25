@@ -17,12 +17,10 @@ public class SkullHeadAbilities : HeadAbilityBase
     [SerializeField] private List<PlayerStatsType> statsToEffect;
     [Header("Active Ability")]
     [SerializeField] private float activeDamageMultiplier = 0.25f;
-    [SerializeField] private float activeStartTime = 2f;
     [SerializeField] private GameObject abilityCollider;
 
     private bool didActive = false;
     private float damageToGive = 0;
-    private float activeTime = 2f;
     private Coroutine activeCoroutine = null;
 
     private void OnEnable()
@@ -103,7 +101,7 @@ public class SkullHeadAbilities : HeadAbilityBase
             {
                 if(stat.statType == PlayerStatsType.Power)
                 {
-                    damageToGive = stat.statValue / 10 * activeAbilityPower * activeDamageMultiplier;
+                    damageToGive = stat.statValue / 25 * activeAbilityPower * activeDamageMultiplier;
                 }
                 if(stat.statType == PlayerStatsType.Wits)
                 {

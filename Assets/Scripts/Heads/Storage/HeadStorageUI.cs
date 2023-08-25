@@ -107,10 +107,12 @@ public class HeadStorageUI : MonoBehaviour
         if(activate)
         {
             transform.GetChild(0).gameObject.SetActive(true);
+            SceneController.GameUI = true;
         }
         else 
         {
             transform.GetChild(0).gameObject.SetActive(false);
+            SceneController.GameUI = false;
         }
     }
 }

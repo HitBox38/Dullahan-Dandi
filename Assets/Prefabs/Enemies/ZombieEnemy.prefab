@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3163028874073622603}
   - component: {fileID: 5202704547094570634}
   - component: {fileID: 5202704547094570643}
-  - component: {fileID: 5202704547094570642}
+  - component: {fileID: 7457116913405262192}
   m_Layer: 10
   m_Name: ZombieEnemy
   m_TagString: Enemy
@@ -29,7 +29,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5202704547094570635}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.9031913, y: 1.869, z: 0.5076433}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -101,7 +101,7 @@ NavMeshAgent:
   m_BaseOffset: 1.33
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &5202704547094570642
+--- !u!114 &7457116913405262192
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -110,7 +110,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5202704547094570635}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b4b33b0f0636c442abd7598e50272ca, type: 3}
+  m_Script: {fileID: 11500000, guid: 9628555f51c61374fb4488ce0ec3a3bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   healthStat:
@@ -124,18 +124,22 @@ MonoBehaviour:
     statType: 1
     activeModifiers: []
   strengthStat:
-    statValue: 10
+    statValue: 5
     statMaxValue: 10
     statType: 2
     activeModifiers: []
   attackStumbledTime: 0.33
-  attackedPushBackMutliplier: 0.5
+  attackedPushBackMutliplier: 2
   headFazedTime: 2
   playerScannerRadius: 5
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
-  targetUpdateDelay: 0.1
+  targetUpdateDelay: 0.2
+  attackPushBackMulitplier: 2
+  playerScannerStopRadius: 1
+  attackReloadTime: 2
+  attackRadius: 1.5
 --- !u!1001 &4633484454901563564
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -18,8 +18,6 @@ public class StatueAblities : HeadAbilityBase
     [SerializeField] private List<PlayerStatsType> statsToEffect;
     [Header("Active Ability")]
     [SerializeField] private float throwBasePowerUpDirectionMultiplier = .5f;
-    [SerializeField] private float thrownStayTime = 1.5f;
-    [SerializeField] private float thrownReturnTime = 1.5f;
     [SerializeField] private float thrownReturnSpeed = 1.5f;
 
     private Rigidbody rb;
@@ -143,11 +141,11 @@ public class StatueAblities : HeadAbilityBase
 
     private IEnumerator ReturnToPlayer()
     {
-        yield return new WaitForSeconds(thrownStayTime);
+        yield return new WaitForSeconds(activeStartTime / 2);
         rb.velocity = Physics.gravity * -0.75f;
-        yield return new WaitForSeconds(thrownStayTime);
-        rb.DOLookAt((playerTransform.position - transform.position).normalized, thrownStayTime);
-        yield return new WaitForSeconds(thrownStayTime);
+        yield return new WaitForSeconds(activeStartTime / 2);
+        rb.DOLookAt((playerTransform.position - transform.position).normalized, activeStartTime / 2);
+        yield return new WaitForSeconds(activeStartTime / 2);
         float timer = 0;
         float speedMultiplier = 1;
         while(!Helpers.V3AlmostEqual(playerTransform.position, transform.position, 0.15f))
@@ -156,7 +154,7 @@ public class StatueAblities : HeadAbilityBase
             speedMultiplier += Time.fixedDeltaTime * 5;
             timer += Time.fixedDeltaTime;
             yield return new WaitForFixedUpdate();
-            if(timer >= thrownReturnTime) break;
+            if(timer >= activeStartTime / 2) break;
         }
         rb.isKinematic = true;
         col.isTrigger = true;

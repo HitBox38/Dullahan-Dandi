@@ -36,30 +36,36 @@ public class EnemyStatModifier
 [RequireComponent(typeof(NavMeshAgent)), RequireComponent(typeof(Rigidbody))]
 public class Enemy : MonoBehaviour
 {
+
+    public static event Action<float, Vector3> OnEnemyHit;
+
+    protected virtual event Action<float, Vector3> OnChildEnemyHit;
+
     [Header("Stats")]
     [SerializeField] protected EnemyStat healthStat;
     [SerializeField] protected EnemyStat speedStat;
     [SerializeField] protected EnemyStat strengthStat;
     [Space(5)]
     [SerializeField] protected float attackStumbledTime = .5f;
-    [SerializeField] private float attackedPushBackMutliplier = 2;
-    [SerializeField] private float headFazedTime = 2;
+    [SerializeField] protected float attackedPushBackMutliplier = 2;
+    [SerializeField] protected float headFazedTime = 2;
     [Space(5)]
     [SerializeField] private float playerScannerRadius = 5f;
-    [SerializeField] private LayerMask playerLayer;
+    [SerializeField] protected LayerMask playerLayer;
     [SerializeField] private float targetUpdateDelay = 0.2f;
+    [SerializeField] protected float attackPushBackMulitplier = 2;
 
     protected Transform target;
     protected Rigidbody rb;
     protected bool enemyFazed;
 
-    public List<EnemyStat> AllEnemyStats {get; private set;} = new();
+    public List<EnemyStat> AllEnemyStats {get; protected set;} = new();
 
-    protected bool CanMove {get; private set;} = true;
+    protected bool CanMove = true;
 
     private NavMeshAgent navAgent;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         AllEnemyStats.Add(healthStat);
         AllEnemyStats.Add(speedStat);
@@ -69,18 +75,20 @@ public class Enemy : MonoBehaviour
         RunsManager.OnModifierForEnemy += GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit += PlayerAttacked;
         SkullHeadAbilities.OnActiveHit += PlayerSkullHead;
+        OnChildEnemyHit += EnemyGiveDamage;
     }
 
-    private void OnDestroy()
+    protected virtual void OnDestroy()
     {
         PlayerAttack.OnEnemyHit -= PlayerAttacked;
         RunsManager.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit -= PlayerAttacked;
         SkullHeadAbilities.OnActiveHit -= PlayerSkullHead;
+        OnChildEnemyHit -= EnemyGiveDamage;
     }
 
     // Start is called before the first frame update
-    void Start()
+    protected virtual void Start()
     {
         // navMesh is being developed by unity its a navigation system so im using that for the enemy
         navAgent = GetComponent<NavMeshAgent>();
@@ -96,7 +104,7 @@ public class Enemy : MonoBehaviour
         while(true)
         {
             yield return new WaitForFixedUpdate();
-            if(CanMove)
+            if(CanMove && !enemyFazed)
             {
                 if(!navAgent.enabled)
                 {
@@ -162,6 +170,11 @@ public class Enemy : MonoBehaviour
     {
         StartCoroutine(EnemyFazed());
         StartCoroutine(RecieveDamage(damage, Vector3.zero));
+    }
+
+    private void EnemyGiveDamage(float damage, Vector3 impactDirection)
+    {
+        OnEnemyHit?.Invoke(damage, impactDirection);
     }
 
     private IEnumerator EnemyFazed()
