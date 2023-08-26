@@ -63,6 +63,8 @@ public class Enemy : MonoBehaviour
 
     protected bool CanMove = true;
 
+    protected Vector3 targetPosition;
+
     private NavMeshAgent navAgent;
 
     protected virtual void Awake()
@@ -88,8 +90,9 @@ public class Enemy : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    protected virtual void Start()
+    protected virtual IEnumerator Start()
     {
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         // navMesh is being developed by unity its a navigation system so im using that for the enemy
         navAgent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
@@ -121,7 +124,7 @@ public class Enemy : MonoBehaviour
                 }
                 else 
                 {
-                    navAgent.SetDestination(target.position);
+                    navAgent.SetDestination(targetPosition);
                     rb.velocity = Vector3.zero;
                     yield return new WaitForSeconds(targetUpdateDelay);
                 }

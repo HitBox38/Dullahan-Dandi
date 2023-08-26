@@ -31,6 +31,7 @@ public class UndeadZombieEnemy : Enemy
             else
             {
                 CanMove = true;
+                targetPosition = target.position;
             }
         }
     }

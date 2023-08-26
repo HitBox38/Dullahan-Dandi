@@ -21,7 +21,7 @@ public class BountyBoardUI : MonoBehaviour
     // Start is called before the first frame update
     private IEnumerator Start()
     {
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .25f);
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .33f);
         UpdateBoardUI();
     }
 

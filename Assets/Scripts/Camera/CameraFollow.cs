@@ -42,5 +42,6 @@ public class CameraFollow : MonoBehaviour
     private void ShakeScreen()
     {
         cam.DOShakePosition(screenShakeDuration, screenShakeVibration, screenShakeRandomness);
+        cam.transform.DOLocalMove(new(0, 0, -10), screenShakeDuration);
     }
 }

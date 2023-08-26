@@ -67,7 +67,6 @@ public class PlayerHealthManager : MonoBehaviour
         {
             PlayerHealth += healthToGive;
         }
-        Debug.Log(PlayerHealth);
     }
 
     private void RemoveHealth(float healthToRemove, Vector3 impactDir)

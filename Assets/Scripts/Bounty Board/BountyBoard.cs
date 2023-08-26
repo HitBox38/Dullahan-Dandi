@@ -22,14 +22,14 @@ public class BountyBoard : MonoBehaviour
         {
             float bountyChance = UnityEngine.Random.Range(0, 100);
 
-            int bountyIndex = UnityEngine.Random.Range(0, availableBounties.Count - 1);
+            int bountyIndex = UnityEngine.Random.Range(0, availableBounties.Count);
             BountySO bounty = availableBounties[bountyIndex];
             
             // while it has no chance to appear roll again to fill 3 bounties
             while(bounty.bountyChancesToAppear < bountyChance)
             {
                 bountyChance = UnityEngine.Random.Range(0, 100);
-                bountyIndex = UnityEngine.Random.Range(0, availableBounties.Count - 1);
+                bountyIndex = UnityEngine.Random.Range(0, availableBounties.Count);
                 bounty = availableBounties[bountyIndex];
             }
             
@@ -42,13 +42,13 @@ public class BountyBoard : MonoBehaviour
             {
                 float modifierChance = UnityEngine.Random.Range(0, 100);
 
-                int modifierIndex = UnityEngine.Random.Range(0, availableModifiers.Count - 1);
+                int modifierIndex = UnityEngine.Random.Range(0, availableModifiers.Count);
                 BountyModifierSO randomModifier = availableModifiers[modifierIndex];
 
                 while(randomModifier.modifierChancesToAppear < modifierChance)
                 {
                     modifierChance = UnityEngine.Random.Range(0, 100);
-                    modifierIndex = UnityEngine.Random.Range(0, availableModifiers.Count - 1);
+                    modifierIndex = UnityEngine.Random.Range(0, availableModifiers.Count);
                     randomModifier = availableModifiers[modifierIndex];
                 }
                 availableModifiers.Remove(randomModifier);
