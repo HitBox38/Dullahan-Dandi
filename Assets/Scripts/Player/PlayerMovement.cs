@@ -26,7 +26,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _lookingInput = Vector3.zero;
     private int _dashAmount = 0;
     private bool isGrounded = false;
-    private bool isDashing = false;
+    public bool IsDashing {get; private set;} = false;
     private float speed = 5f;
 
     private void Awake()
@@ -108,13 +108,13 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate() 
     {
         //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
-        if(isGrounded && !isDashing && !pAttack.IsAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
+        if(isGrounded && !IsDashing && !pAttack.IsAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
         else if(isGrounded) rb.velocity = Vector3.zero;
     }
 
     private IEnumerator Dash() 
     {
-        isDashing = true;
+        IsDashing = true;
         Vector3 dash = Vector3.zero;
         col.enabled = false;
         float dashDistance = dashMaxDistance;
@@ -155,7 +155,7 @@ public class PlayerMovement : MonoBehaviour
         rb.velocity = dash * dashForceMultiplier;
         yield return new WaitForSeconds(recoverFromDashTime);
         col.enabled = true;
-        isDashing = false;
+        IsDashing = false;
     }
 
     private IEnumerator DashTimed() 

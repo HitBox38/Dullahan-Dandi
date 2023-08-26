@@ -11,6 +11,7 @@ public class UndeadZombieEnemy : Enemy
     [SerializeField] private float playerScannerStopRadius = 1f;
     [SerializeField] private float attackReloadTime = 1f;
     [SerializeField] private float attackRadius = 1f;
+    [SerializeField] private Vector3 attackColliderOffset = Vector3.zero;
 
     private Coroutine attackCoroutine = null;
     private bool canAttack = true;
@@ -36,7 +37,7 @@ public class UndeadZombieEnemy : Enemy
 
     private IEnumerator AttackRoutine()
     {
-        Collider[] attackScanner = Physics.OverlapSphere(transform.position, attackRadius, playerLayer);
+        Collider[] attackScanner = Physics.OverlapSphere(transform.position + attackColliderOffset, attackRadius, playerLayer);
         if(attackScanner.Length > 0)
         {
             Vector3 impact = attackScanner[0].transform.position - transform.position;
@@ -46,4 +47,15 @@ public class UndeadZombieEnemy : Enemy
         attackCoroutine = null;
         canAttack = true;
     }
+
+#if UNITY_EDITOR
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position + attackColliderOffset, attackRadius);
+    }
+
+#endif
+
 }

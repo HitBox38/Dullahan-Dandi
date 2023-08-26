@@ -24,7 +24,10 @@ public class PlayerUIManager : MonoBehaviour
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         sc ??= PlayerDataManager.Instance.GetComponent<SceneController>();
-        if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex) transform.GetChild(0).gameObject.SetActive(false);
+        if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex)
+        {
+            healthBarFill.transform.parent.gameObject.SetActive(false);
+        }
     }
 
     // Start is called before the first frame update

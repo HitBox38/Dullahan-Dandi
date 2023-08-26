@@ -1300,10 +1300,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 246702150088644834, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613909, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -1361,10 +1357,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 9010648749065606409, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
-      propertyPath: outlineTargets.Array.size
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 9010648749065606409, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: outlineTargets.Array.data[0].IsVisible
       value: 0
@@ -2621,14 +2613,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 8531259993955119674, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
-      propertyPath: far clip plane
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 8531259993955119812, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
-      objectReference: {fileID: 0}
     - target: {fileID: 8531259995281151248, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
       propertyPath: target
       value: 
@@ -2680,10 +2664,6 @@ PrefabInstance:
     - target: {fileID: 8531259995281151251, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
       propertyPath: m_Name
       value: Camera Pivot
-      objectReference: {fileID: 0}
-    - target: {fileID: 8531259995281151251, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}

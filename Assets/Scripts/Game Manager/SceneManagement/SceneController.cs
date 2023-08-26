@@ -59,6 +59,7 @@ public class SceneController : MonoBehaviour
     {
         curtainImage.DOColor(Color.black, time);
         yield return new WaitForSeconds(time);
+        GameUI = false;
         SceneManager.LoadScene(_currentSceneIndex);
     }
 

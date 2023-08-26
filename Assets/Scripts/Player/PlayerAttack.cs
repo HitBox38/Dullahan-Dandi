@@ -95,8 +95,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void StartAttack(bool isReleaseButton)
     {
-        if(SceneController.GameUI) return;
-        if(_currentAttackCombo < _maxAttacks && !_attackReloading)
+        if(_currentAttackCombo < _maxAttacks && !_attackReloading && !SceneController.GameUI)
         {
             if(isReleaseButton)
             {
