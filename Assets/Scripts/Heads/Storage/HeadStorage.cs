@@ -77,6 +77,7 @@ public class HeadStorage : MonoBehaviour
 
     private void AddHeadsFromData(PlayerData data)
     {
+        if(data.collectedHeads == null || data.collectedHeads.Count <= 0) return;
         foreach(string headName in data.collectedHeads)
         {
             bool didHead = false;

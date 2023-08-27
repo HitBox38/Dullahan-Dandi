@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogsJsons:
   - {fileID: 4900000, guid: 37292dfe10523ec44b073a4d523231d9, type: 3}
+  - {fileID: 4900000, guid: 53d3210d9f5878c458c11340dd973a15, type: 3}

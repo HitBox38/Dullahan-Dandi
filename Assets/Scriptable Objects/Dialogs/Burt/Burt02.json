@@ -1,0 +1,304 @@
+{
+  "start": "Hello2",
+  "title": "Burt02",
+  "nodes": [
+    {
+      "name": "Burt flattered",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"Then i will pour my pride in to my own work.\"",
+          "destination": "Burts Blessing"
+        },
+        {
+          "text": "\"And i only wish to give you a place to pour your pride in.\"",
+          "destination": "Burts shop"
+        }
+      ],
+      "content": [
+        "\"Ha Ha. thank you Dullahan.",
+        "I put my pride in this work of mine\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Burts Blessing",
+      "affectionToAdd": 0,
+      "affectionRequired": 1,
+      "giveBlessing": true,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"may i count on you once again to work on my weapons\"",
+          "destination": "Burts shop"
+        }
+      ],
+      "content": [
+        "\"Yes! that's the spirit! may you find the strength to do what you must\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Burts shop",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [],
+      "content": [
+        "\"lets make this whip of yours really dangerous\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Death in a cage",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"what cage could they construct to hold a fay?\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"How do I set them free?\"",
+          "destination": "Whack the cage. Real good."
+        }
+      ],
+      "content": [
+        "\"eventually. ",
+        "No conection to nature and no freedom to interact with the veil as they please would drain them.",
+        "and eventually. yes. kill them.",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Hello2",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"I got some of those Cult bastards\"",
+          "destination": "doing good"
+        },
+        {
+          "text": "\"Could have been better.\"",
+          "destination": "not doing good"
+        },
+        {
+          "text": "\"Those Humans whield power they shouldn't\"",
+          "destination": "The cults powers"
+        }
+      ],
+      "content": [
+        "",
+        "\"good to see you Dullahan. How Did the Hunt go?\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Please save as many as you can",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"how were the fairies trapped?\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"they wil just . die there?\"",
+          "destination": "Death in a cage"
+        }
+      ],
+      "content": [
+        "\"Thank you Dullahan.",
+        "Please save as many of them as you can.",
+        "these fay are creatures of nature and freedom. ",
+        "Cages would spell their end.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "The cults powers",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"I trust your judgment is the assesment of might\"",
+          "destination": "Burt flattered"
+        },
+        {
+          "text": "\"then i ask for your skill as a smith to make my whip just as mighty.\"",
+          "destination": "Burts shop"
+        }
+      ],
+      "content": [
+        "\"These ...Humans hold some power that is not rightfully theirs.",
+        "they weild it with disregard to the natural order.",
+        "I know not where they obtianed it from.",
+        "i only know of its potency. such as trapping Fairies.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Trapped fairies",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"I will do the best i can. No one should live in chains\"",
+          "destination": "Please save as many as you can"
+        },
+        {
+          "text": "\"How did they do it?\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"these hunst aren't easy I could use all the help i can get\"",
+          "destination": "you came back from the grave"
+        }
+      ],
+      "content": [
+        "\"Not all fairies are in this Hamlet.",
+        "some choose a solitary life.",
+        "and those 'Disciples Of Twilight' came out'a nowhere and started caging them up.",
+        "If you free them, i am sure they will help you.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Whack the cage. Real good.",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"Last i heard humans cant do that.\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"could i count on your help in making shure my whip indeed 'whacks real hard'.\"",
+          "destination": "Burts shop"
+        }
+      ],
+      "content": [
+        "\"after you kill the ones Protecting the cage.",
+        "In your size its just a matter of whacking it real hard\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "doing good",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"i saw the fairies. but how did they trap them?\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"what fairies? i thought all of the faireis were here\"",
+          "destination": "Trapped fairies"
+        },
+        {
+          "text": "\"I will be shure to look out for them\"",
+          "destination": "Please save as many as you can"
+        }
+      ],
+      "content": [
+        "\"Good to hear! People say they took some of the fairies in the forest and caged them up.",
+        "Serves them right! ",
+        "If you ask me.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "not doing good",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"Tank you for the vote of confidence\"",
+          "destination": "you came back from the grave"
+        },
+        {
+          "text": "\"They got me with this strange, yet familiar, power.\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"Any tips for my next escapade?\"",
+          "destination": "Trapped fairies"
+        }
+      ],
+      "content": [
+        "\"Sorry to hear.",
+        "Next time the hunt will be successful. I believe it to be so.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "you came back from the grave",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"Do you think THEY have my head?\"",
+          "destination": "The cults powers"
+        },
+        {
+          "text": "\"to do so i will need the help of the best smith i know\"",
+          "destination": "Burt flattered"
+        }
+      ],
+      "content": [
+        "\"You came out of a grave. ",
+        "Twice.",
+        "you will get them eventually.",
+        "My gut feeling tells me so\" ",
+        "",
+        ""
+      ]
+    }
+  ]
+}

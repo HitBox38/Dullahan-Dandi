@@ -149,8 +149,6 @@ public class PlayerMovement : MonoBehaviour
                 dash += _movementInput.x * dashDistance * Vector3.right.ToIso();
             }
         }
-        // TODO
-        // dashing towards the mouse when no input from WASD
         dash.y = 0; // making sure we dont jump with it
         rb.velocity = dash * dashForceMultiplier;
         yield return new WaitForSeconds(recoverFromDashTime);

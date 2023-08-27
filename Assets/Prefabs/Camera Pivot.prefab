@@ -159,5 +159,5 @@ MonoBehaviour:
   speed: 5
   offset: {x: -1.5, y: 1.5, z: -1.5}
   screenShakeDuration: 0.25
-  screenShakeVibration: 5
+  screenShakeVibration: 2.5
   screenShakeRandomness: 90

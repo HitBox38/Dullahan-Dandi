@@ -17,7 +17,7 @@ public class BountyBoard : MonoBehaviour
 
     private void Awake() 
     {
-        List<BountySO> availableBounties = bounties;
+        List<BountySO> availableBounties = new(bounties);
         for(int i = 0; i < bountiesAmount; i++)
         {
             float bountyChance = UnityEngine.Random.Range(0, 100);
@@ -35,9 +35,9 @@ public class BountyBoard : MonoBehaviour
             
             availableBounties.Remove(bounty);
 
-            int modifierAmount = UnityEngine.Random.Range(bounty.minModifierAmount, bounty.maxModifierAmount);
+            int modifierAmount = UnityEngine.Random.Range(bounty.minModifierAmount, bounty.maxModifierAmount + 1);
             List<BountyModifierSO> modifiers = new();
-            List<BountyModifierSO> availableModifiers = bountyModifiers;
+            List<BountyModifierSO> availableModifiers = new(bountyModifiers);
             for(int j = 0; j < modifierAmount; j++)
             {
                 float modifierChance = UnityEngine.Random.Range(0, 100);
@@ -55,7 +55,6 @@ public class BountyBoard : MonoBehaviour
                 
                 modifiers.Add(randomModifier);
             }
-            
             bounty.SetModifiers(modifiers);
             bountiesToShow.Add(bounty);
         }

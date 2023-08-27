@@ -27,13 +27,15 @@ public class PlayerChoicesData
 {
     public string NpcName;
     public Node currentNode;
+    public bool lastNode;
     public int currentDialogIndex;
     public int blessingsRecieved;
 
-    public PlayerChoicesData(string name, Node node, int index, int numberOfBlessings)
+    public PlayerChoicesData(string name, Node node, bool last, int index, int numberOfBlessings)
     {
         NpcName = name;
         currentNode = node;
+        lastNode = last;
         currentDialogIndex = index;
         blessingsRecieved = numberOfBlessings;
     }
@@ -84,6 +86,7 @@ public class PlayerDataManager : MonoBehaviour
         PlayerCoinsPocket.OnPlayerCoinsChange += CoinsChange;
         HeadStorage.OnHeadCollectionUpdated += PlayerHeadsCollectionSaveData;
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
+        DialogNPC.OnNpcLastDialogNode += AddNpcDataToSave;
     }
 
     private void OnDisable()
@@ -94,6 +97,7 @@ public class PlayerDataManager : MonoBehaviour
         PlayerCoinsPocket.OnPlayerCoinsChange -= CoinsChange;
         HeadStorage.OnHeadCollectionUpdated -= PlayerHeadsCollectionSaveData;
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
+        DialogNPC.OnNpcLastDialogNode -= AddNpcDataToSave;
     }
 
     private void HeadEquipChange(Head head)
@@ -229,7 +233,7 @@ public class PlayerDataManager : MonoBehaviour
 
         foreach(DialogNPC npc in FindObjectsOfType<DialogNPC>())
         {
-            PlayerChoicesData choiceData = new(npc.GetNpcName, npc.GetCurrentNode, npc.DialogIndex, npc.CurrentBlessingIndex);
+            PlayerChoicesData choiceData = new(npc.GetNpcName, npc.GetCurrentNode, npc.GetIsInLastNode, npc.DialogIndex, npc.CurrentBlessingIndex);
             allChoices.Add(choiceData);
         }
         return allChoices;

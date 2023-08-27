@@ -8,6 +8,7 @@ public class DialogNPC : MonoBehaviour
     public static event Action<PlayerStatBuffSO> OnNpcGiveBlessing;
     public static event Action<GameObject> OnNpcGiveHead;
     public static event Action OnPlayerChooseAnswer;
+    public static event Action OnNpcLastDialogNode;
 
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
@@ -21,6 +22,7 @@ public class DialogNPC : MonoBehaviour
     public string GetNpcName => npcName;
     public Node GetCurrentNode => _currentNode;
     public DialogData GetCurrentDialog => _currentDialog;
+    public bool GetIsInLastNode => lastNode;
 
     private TextAsset _dialogJson;
     private DialogData _currentDialog;
@@ -51,6 +53,7 @@ public class DialogNPC : MonoBehaviour
                 {
                     DialogIndex = choicesData.currentDialogIndex;
                     _currentNode = choicesData.currentNode;
+                    lastNode = choicesData.lastNode;
                     CurrentBlessingIndex = choicesData.blessingsRecieved;
                 }
             }
@@ -62,7 +65,7 @@ public class DialogNPC : MonoBehaviour
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         if(dialogsDataHolder.dialogsJsons.Length != 0) 
         {
-            InitiateDialogData(DialogIndex);
+            CheckForLastDialog(); // check for new one
         }
         else 
         {
@@ -74,14 +77,13 @@ public class DialogNPC : MonoBehaviour
     {
         if(_currentNode != null)
         {
-            if(_currentNode.choices.Count <= 0)
+            if((_currentNode.choices.Count <= 0 || _currentNode.choices == null) && !lastNode)
             {
                 // Last Node in the dialog move to new dialog
                 lastNode = true;
-            }
-            else
-            {
-                lastNode = false;
+                // save data
+                OnNpcLastDialogNode?.Invoke();
+                Debug.Log($"{npcName} -> Hit last node!");
             }
         }
         
@@ -97,6 +99,7 @@ public class DialogNPC : MonoBehaviour
 
     private void InitiateDialogData(int index) 
     {
+        Debug.Log($"{npcName} -> Started Dialog at i = {index}!");
         _dialogJson = dialogsDataHolder.dialogsJsons[index];
         _currentDialog = GetDialogData(_dialogJson.text);
         _currentNode ??= DialogSystem.GetFirstNode(_currentDialog);
@@ -108,25 +111,26 @@ public class DialogNPC : MonoBehaviour
         return dialogData;
     }
 
-    public void ApproachNpc() 
+    private void CheckForLastDialog() 
     {
-        if(lastNode && DialogIndex < dialogsDataHolder.dialogsJsons.Length - 1) 
+        if(lastNode && DialogIndex <= dialogsDataHolder.dialogsJsons.Length - 1) 
         {
-            DialogIndex++;
-            // TODO 
-            // 1. make this only on Start so that each time we reset the scene it will be a different dialog
-            // 2. create a script that has DontDestroyOnLoad() and has each NPCs DialogIndex stored so we wont lose it as we progress through scenes
+            DialogIndex += 1;
+            Debug.Log($"{npcName} -> Started New Dialog!");
             InitiateDialogData(DialogIndex);
+            _currentNode = DialogSystem.GetFirstNode(_currentDialog);
         }
-        else if (DialogIndex >= dialogsDataHolder.dialogsJsons.Length - 1)
+        else if (DialogIndex >= dialogsDataHolder.dialogsJsons.Length)
         {
             lastDialog = true;
+            Debug.Log($"{npcName} -> Hit last dialog!");
         }
+        else if(_currentNode == null || _currentDialog == null) InitiateDialogData(DialogIndex); // initiate the old one
     }
 
     public void PlayerChoose(Choice playerChoice) 
     {
-        foreach(Node node in _currentDialog.nodes) 
+        foreach(Node node in _currentDialog.nodes)
         {
             if(playerChoice.destination == node.name && AffectionForPlayer >= node.affectionRequired) 
             {
@@ -139,13 +143,13 @@ public class DialogNPC : MonoBehaviour
 
                 OnPlayerChooseAnswer?.Invoke();
 
-                // if the next node has a buff attached then
-                if(node.affectionRequired <= AffectionForPlayer) // maybe need anouther variable but it works for now
+                // if the next node has an effection required
+                if(node.affectionRequired <= AffectionForPlayer)
                 {
                     if(node.giveBlessing)
                     {
                         if(npcBlessings.Length <= 0) return;
-                            OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
+                        OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
                         if(CurrentBlessingIndex + 1 < npcBlessings.Length)
                         {
                             CurrentBlessingIndex++;
