@@ -88,7 +88,7 @@ public class DialogUIManager : MonoBehaviour
 
     private IEnumerator CreateChoicesButtons()
     {
-        yield return new WaitForSeconds(typingTime);
+        yield return new WaitForSeconds(1);
         foreach(Choice choice in DialogSystem.GetChoices(_currentNode))
         {
             GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
@@ -114,35 +114,45 @@ public class DialogUIManager : MonoBehaviour
     {
         ClearChoicesButtons();
         string additive = "...";
+        dialogNpcText.text = "";
+        yield return new WaitForSeconds(.5f);
         if(nodeContent.Length > 1)
         {
             additive = "";
             for(int i = 0; i < nodeContent.Length; i++)
             {
-                if(i == 0) 
+                if(i == 0)
                 {
                     additive = nodeContent[i];
                     continue;
                 }
-                if(i < nodeContent.Length )
+                if(i < nodeContent.Length)
                 {
                     additive += '\n' + "...";
-                    dialogNpcText.DOText(additive, typingTime);
+                    dialogNpcText.DOText(additive, typingTime * additive.Length);
                 }
                 while(!InputManager.AnyKey)
                 {
                     yield return new WaitForEndOfFrame(); // wait for input
                 }
-                additive += '\n' + nodeContent[i];
-                dialogNpcText.DOText(additive, typingTime);
-                yield return new WaitForSeconds(typingTime);
+                // additive += '\n' + nodeContent[i];
+                yield return new WaitForSeconds(.25f);
+                dialogNpcText.text = "";
+                yield return new WaitForSeconds(.25f);
+                additive = nodeContent[i];
+                dialogNpcText.DOText(additive, typingTime * additive.Length);
+                yield return new WaitForSeconds(.5f);
                 npcTextScrollRect.verticalNormalizedPosition = 0;
+                yield return new WaitForSeconds(typingTime * additive.Length - .5f);
             }            
         }
-        else if(nodeContent.Length > 0) 
+        else if(nodeContent.Length > 0)
         {
             additive = nodeContent[0];
-            dialogNpcText.DOText(additive, typingTime);
+            dialogNpcText.DOText(additive, typingTime * additive.Length);
+            yield return new WaitForSeconds(.5f);
+            npcTextScrollRect.verticalNormalizedPosition = 0;
+            yield return new WaitForSeconds(typingTime * additive.Length - .5f);
         }
         StartCoroutine(CreateChoicesButtons());
     }   
@@ -158,7 +168,7 @@ public class DialogUIManager : MonoBehaviour
             dialogNpcText.text = "...";
 
             string[] entireNodeContent = DialogSystem.GetNodeContent(_currentNode);
-            Debug.Log(entireNodeContent.Length);
+            // Debug.Log(entireNodeContent.Length);
             // if(entireNodeContent.Length > 0) dialogNpcText.DOText(entireNodeContent[0], typingTime);
 
             nameNpcText.text = _currentNpc.GetNpcName;

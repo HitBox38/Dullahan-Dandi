@@ -13,11 +13,12 @@ public class InputManager : MonoBehaviour
     private InputAction dashInputAction;
     private InputAction interactInputAction;
     private InputAction headUseInputAction;
-    // private InputAction lookingInputAction;
+    private InputAction lookingInputAction;
 
     private Vector2 moveInput2 = Vector2.zero;
     private Vector3 moveInput3 = Vector3.zero;
-    // private Vector2 lookInput2 = Vector2.zero;
+    private Vector2 mousePosition = Vector2.zero;
+    private Vector2 lookStickInput = Vector2.zero;
     private Vector3 lookInput3 = Vector3.zero;
     // private bool IsPressReleased = false; // false = pressed button; true = released button
 
@@ -42,14 +43,14 @@ public class InputManager : MonoBehaviour
         dashInputAction = playerInput.Player.Dash;
         interactInputAction = playerInput.Player.Interact;
         headUseInputAction = playerInput.Player.HeadUse;
-        // lookingInputAction = playerInput.Player.Looking;
+        lookingInputAction = playerInput.Player.Looking;
         // enabling all of them
         moveInputAction.Enable();
         attackInputAction.Enable();
         dashInputAction.Enable();
         interactInputAction.Enable();
         headUseInputAction.Enable();
-        // lookingInputAction.Enable();
+        lookingInputAction.Enable();
 
         StartCoroutine(LookInput());
 
@@ -72,34 +73,41 @@ public class InputManager : MonoBehaviour
         dashInputAction.Disable();
         interactInputAction.Disable();
         headUseInputAction.Disable();
-        // lookingInputAction.Disable();
+        lookingInputAction.Disable();
     }
 
     private void Update()
     {
+        if(SceneController.GamePaused) return;
         if(moveInput2 != moveInputAction.ReadValue<Vector2>())
         {
             moveInput2 = moveInputAction.ReadValue<Vector2>();
             moveInput3 = new(moveInput2.x, 0, moveInput2.y);
             OnMovementInput?.Invoke(moveInput3);
         }
+        lookStickInput = lookingInputAction.ReadValue<Vector2>();
+        if(lookStickInput != Vector2.zero)
+        {
+            lookInput3 = new Vector3(lookStickInput.x, 0, lookStickInput.y);
+            OnLookInput?.Invoke(lookInput3.ToIso());
+        }
         AnyKey = Keyboard.current.anyKey.wasPressedThisFrame;
     }
 
     private void Dash(InputAction.CallbackContext context)
     {
-        if(SceneController.GameUI) return;
+        if(SceneController.GameUI || SceneController.GamePaused) return;
         OnDashInput?.Invoke();
     }
 
     private void Interact(InputAction.CallbackContext context)
     {
-        if(SceneController.GameUI) return;
+        if(SceneController.GameUI || SceneController.GamePaused) return;
         OnInteractInput?.Invoke();
     }
     private void Attack(InputAction.CallbackContext context)
     {
-        if(SceneController.GameUI) return;
+        if(SceneController.GameUI || SceneController.GamePaused) return;
         OnAttackInput?.Invoke(attackInputAction.WasReleasedThisFrame());
     }
 
@@ -107,22 +115,18 @@ public class InputManager : MonoBehaviour
     {
         while(true)
         {
-            // lookInput2 = lookingInputAction.ReadValue<Vector2>();
-            // lookInput3 = new(lookInput2.x, lookInput2.y, Camera.main.nearClipPlane);
-            // if(!(lookInput2.x <= 1 && lookInput2.y <= 1 && lookInput2.x >= -1 && lookInput2.y >= -1))
-            // {
-            //     Ray ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            //     if (Physics.Raycast(ray, out RaycastHit hitInfo, 100))
-            //     {
-            //         lookInput3 = hitInfo.point;
-            //         Debug.DrawRay(ray.origin, hitInfo.normal, Color.red);
-            //     }
-            // }
-            // else // TODO add controller friendly
-            // {
-            //     lookInput3 = 
-            // }
+            if(SceneController.GameUI || SceneController.GamePaused)
+            {
+                yield return new WaitForEndOfFrame();
+                continue;
+            }
             Vector2 mousePos = Mouse.current.position.ReadValue();
+            if(mousePos == mousePosition) 
+            {
+                yield return new WaitForEndOfFrame();
+                continue;
+            }
+            mousePosition = mousePos;
             lookInput3 = new Vector3(mousePos.x / Screen.width - .5f, 0, mousePos.y / Screen.height - .5f);
             yield return new WaitForSeconds(0.05f);
             OnLookInput?.Invoke(lookInput3.ToIso());

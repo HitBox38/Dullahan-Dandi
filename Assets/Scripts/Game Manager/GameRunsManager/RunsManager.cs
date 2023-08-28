@@ -73,7 +73,7 @@ public class RunsManager : MonoBehaviour
         {
             yield return new WaitForEndOfFrame(); 
         }
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .1f);
         _currentBounty = sc.GetCurrentBounty;
         if(_currentBounty.bountyModifiers.Count <= 0) yield break;
         foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)

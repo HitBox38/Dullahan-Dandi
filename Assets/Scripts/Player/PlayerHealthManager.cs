@@ -25,13 +25,6 @@ public class PlayerHealthManager : MonoBehaviour
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
-        // foreach(PlayerStat stat in statsManager.AllPlayerStats)
-        // {
-        //     if(stat.statType == PlayerStatsType.Toughnesss)
-        //     {
-        //         PlayerMaxHealth = stat.statValue;
-        //     }
-        // }
         PlayerHealth = PlayerMaxHealth;
     }
 
@@ -40,6 +33,7 @@ public class PlayerHealthManager : MonoBehaviour
         PumkinHeadAbilites.OnGivePlayerHealth += AddHealth;
         statsManager.OnPlayerStatChange += PlayerStatChanged;
         Enemy.OnEnemyHit += RemoveHealth;
+        playerMovement.OnPlayerFallOutOfMap += RemoveHealth;
     }
 
     private void OnDisable()
@@ -47,6 +41,7 @@ public class PlayerHealthManager : MonoBehaviour
         PumkinHeadAbilites.OnGivePlayerHealth -= AddHealth;
         statsManager.OnPlayerStatChange -= PlayerStatChanged;
         Enemy.OnEnemyHit -= RemoveHealth;
+        playerMovement.OnPlayerFallOutOfMap -= RemoveHealth;
     }
 
     private void PlayerStatChanged(PlayerStat stat)

@@ -50,6 +50,7 @@ public class DialogSystem : MonoBehaviour
     public static List<Choice> GetChoices(Node currentNode) 
     {
         List<Choice> temp = new();
+        if(currentNode == null) return temp; // if we dont have any choices left then just dont generate
         foreach(Choice choice in currentNode.choices) 
         {
             temp.Add(choice);

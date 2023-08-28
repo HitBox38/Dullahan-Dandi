@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using System;
 
 public class PlayerMovement : MonoBehaviour
 {
+
+    public event Action<float, Vector3> OnPlayerFallOutOfMap;
 
     // [SerializeField] private float turnSpeed = 2600;
     [SerializeField] private float turnDuration = .05f;
@@ -18,6 +21,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask dashBlockedLayers;
     [Header("Ground Detection")]
     [SerializeField] private LayerMask groundLayer;
+    [SerializeField] private float minYFallingOutOfMap = -25;
+    [SerializeField] private float fallingOutOfMapDamage = 25;
     private Rigidbody rb;
     private Collider col;
     private PlayerStatsManager statsManager;
@@ -28,6 +33,7 @@ public class PlayerMovement : MonoBehaviour
     private bool isGrounded = false;
     public bool IsDashing {get; private set;} = false;
     private float speed = 5f;
+    private Vector3 positionBeforeFall = Vector3.zero;
 
     private void Awake()
     {
@@ -102,6 +108,19 @@ public class PlayerMovement : MonoBehaviour
         else if (Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.1f, groundLayer) && !isGrounded)
         {
             isGrounded = true;
+        }
+
+        if(!isGrounded)
+        {
+            if(transform.position.y < minYFallingOutOfMap)
+            {
+                transform.position = positionBeforeFall;
+                OnPlayerFallOutOfMap?.Invoke(fallingOutOfMapDamage, Vector3.up * 10);
+            }
+        }
+        else
+        {
+            positionBeforeFall = transform.position;
         }
     }
 

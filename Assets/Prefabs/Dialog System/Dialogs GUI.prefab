@@ -1449,4 +1449,4 @@ MonoBehaviour:
   dialogNpcText: {fileID: 5564867845997241305}
   nameNpcText: {fileID: 6868437260519679867}
   npcTextScrollRect: {fileID: 2311671850885568186}
-  typingTime: 1.5
+  typingTime: 0.05

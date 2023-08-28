@@ -13,6 +13,8 @@ public class SceneController : MonoBehaviour
     [SerializeField] private int gameRunsSceneIndex = 1;
 
     [SerializeField] private Image curtainImage;
+    [SerializeField] private Image loadingBarImage;
+    [SerializeField] private GameObject LoadingScreenParent;
     [SerializeField] private float curtainTime = 1;
 
     private int _currentSceneIndex = 0;
@@ -60,7 +62,37 @@ public class SceneController : MonoBehaviour
         curtainImage.DOColor(Color.black, time);
         yield return new WaitForSeconds(time);
         GameUI = false;
-        SceneManager.LoadScene(_currentSceneIndex);
+        // SceneManager.LoadScene(_currentSceneIndex);
+        StartCoroutine(LoadSceneAsync());
+    }
+
+    private IEnumerator LoadSceneAsync()
+    {
+        // Ensure the _currentSceneIndex is valid
+        if (_currentSceneIndex < 0 || _currentSceneIndex >= SceneManager.sceneCountInBuildSettings)
+        {
+            Debug.LogError("Invalid scene index: " + _currentSceneIndex);
+            yield break;
+        }
+
+        AsyncOperation operation = SceneManager.LoadSceneAsync(_currentSceneIndex);
+        operation.allowSceneActivation = false;  // Prevent the scene from activating until it's fully loaded
+        LoadingScreenParent.SetActive(true);
+        GamePaused = true;
+        while(!operation.isDone)
+        {
+            yield return new WaitForEndOfFrame();  // Wait for the end of the frame to ensure we're on the main thread
+            float progressAmount = Mathf.Clamp01(operation.progress / .9f);
+            // Update UI in the main thread
+            loadingBarImage.fillAmount = progressAmount;
+            if (operation.progress >= 0.9f)  // Scene has loaded, but is waiting for activation
+            {
+                operation.allowSceneActivation = true;  // Allow the scene to activate
+            }
+            yield return null;
+        }
+        GamePaused = false;
+        LoadingScreenParent.SetActive(false);
     }
 
     private void MoveToHamletScene()
