@@ -115,7 +115,7 @@ public class DialogNPC : MonoBehaviour
 
     private void CheckForLastDialog() 
     {
-        if(lastNode && DialogIndex <= dialogsDataHolder.dialogsJsons.Length - 1) 
+        if(lastNode && DialogIndex < dialogsDataHolder.dialogsJsons.Length - 1) 
         {
             DialogIndex += 1;
             Debug.Log($"{npcName} -> Started New Dialog!");

@@ -45,7 +45,7 @@ public class DeathCultistEnemy : Enemy
     private IEnumerator AttackRoutine()
     {
         // shoot knive
-        EnemyProjectile kniveProjectile = Instantiate(attackProjectilePrefab, transform.position + transform.forward * 1.25f, Quaternion.identity).GetComponent<EnemyProjectile>();
+        EnemyProjectile kniveProjectile = Instantiate(attackProjectilePrefab, transform.position, Quaternion.identity).GetComponent<EnemyProjectile>();
         kniveProjectile.transform.DOLookAt(target.position, 0);
         kniveProjectile.OnPlayerHit += ProjectileHitPlayer;
         kniveProjectile.OnProjectileHit += DestroyProjectile;

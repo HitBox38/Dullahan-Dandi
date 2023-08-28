@@ -1,5 +1,5 @@
 {
-  "start": "Hello2",
+  "start": "Hello",
   "title": "Burt02",
   "nodes": [
     {
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "name": "Hello2",
+      "name": "Hello",
       "affectionToAdd": 0,
       "affectionRequired": 0,
       "giveBlessing": false,

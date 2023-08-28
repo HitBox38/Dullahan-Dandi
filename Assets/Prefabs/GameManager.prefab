@@ -181,7 +181,7 @@ MonoBehaviour:
   hamletSceneIndex: 0
   gameRunsSceneIndex: 1
   curtainImage: {fileID: 6362415098566834644}
-  curtainTime: 2
+  curtainTime: 3
 --- !u!114 &4139538983382248873
 MonoBehaviour:
   m_ObjectHideFlags: 0

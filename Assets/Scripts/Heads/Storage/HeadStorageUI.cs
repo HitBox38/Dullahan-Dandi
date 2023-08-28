@@ -62,16 +62,19 @@ public class HeadStorageUI : MonoBehaviour
             Head currentHead = PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead;
             if(head.GetHeadName != currentHead.GetHeadName)
             {
-                currentHead.transform.SetParent(headStorage.transform, false);
-                currentHead.gameObject.SetActive(false);
+                currentHead.transform.SetParent(null);
+                currentHead.gameObject.SetActive(true);
+                Destroy(currentHead.gameObject);
                 OnHeadSelected?.Invoke(head.GetHeadName);
                 selectHeadButton.onClick.RemoveAllListeners();
+                InstantiateHeadButtons();
             }
         }
         else
         {
             OnHeadSelected?.Invoke(head.GetHeadName);
             selectHeadButton.onClick.RemoveAllListeners();
+            InstantiateHeadButtons();
         }
     }
 
@@ -113,13 +116,19 @@ public class HeadStorageUI : MonoBehaviour
     {
         if(activate)
         {
-            transform.GetChild(0).gameObject.SetActive(true);
-            SceneController.GameUI = true;
+            StartCoroutine(SetActiveDelayed());
         }
         else 
         {
-            transform.GetChild(0).gameObject.SetActive(false);
             SceneController.GameUI = false;
+            transform.GetChild(0).gameObject.SetActive(false);
         }
+    }
+
+    private IEnumerator SetActiveDelayed()
+    {
+        yield return new WaitForSeconds(.1f);
+        SceneController.GameUI = true;
+        transform.GetChild(0).gameObject.SetActive(true);
     }
 }

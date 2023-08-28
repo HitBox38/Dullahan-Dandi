@@ -292,7 +292,14 @@ public class PlayerStatsManager : MonoBehaviour
                     }
                 }
             }
-            stat.statValue = newStatValue;
+            if(newStatValue >= stat.statMaxValue)
+            {
+                stat.statValue = stat.statMaxValue;
+            }
+            else
+            {
+                stat.statValue = newStatValue;
+            }
             OnPlayerStatChange?.Invoke(stat);
         }
     }

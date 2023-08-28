@@ -25,21 +25,7 @@ public class HeadStorage : MonoBehaviour
         // if in hamlet load the heads
         if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex)
         {
-            foreach(string headName in collectedHeads)
-            {
-                foreach(GameObject headPrefab in collectedHeadsPrefabs)
-                {
-                    if(headPrefab.GetComponent<Head>().GetHeadName == headName)
-                    {
-                        // Instantiate(headPrefab, transform);
-                        CollectedHeadsSpawned.Add(Instantiate(headPrefab, transform).GetComponent<Head>());
-                    }
-                }
-            }
-            foreach(Head head in CollectedHeadsSpawned)
-            {
-                head.gameObject.SetActive(false);
-            }
+            UpdateHeadsList("");
         }
         #if UNITY_EDITOR
         if(giveAllHeads)
@@ -112,7 +98,35 @@ public class HeadStorage : MonoBehaviour
             {
                 // equip the head
                 OnHeadEquippedChange?.Invoke(head);
+                break;
             }
+        }
+        UpdateHeadsList(headName);
+    }
+
+    private void UpdateHeadsList(string equippedHead)
+    {
+        CollectedHeadsSpawned = new();
+        for(int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).gameObject.SetActive(true);
+            Destroy(transform.GetChild(i).gameObject);
+        }
+        foreach(string headName in collectedHeads)
+        {
+            foreach(GameObject headPrefab in collectedHeadsPrefabs)
+            {
+                if(headPrefab.GetComponent<Head>().GetHeadName == headName && headName != equippedHead)
+                {
+                    // Instantiate(headPrefab, transform);
+                    CollectedHeadsSpawned.Add(Instantiate(headPrefab, transform).GetComponent<Head>());
+                    continue;
+                }
+            }
+        }
+        foreach(Head head in CollectedHeadsSpawned)
+        {
+            head.gameObject.SetActive(false);
         }
     }
 }
