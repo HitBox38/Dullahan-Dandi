@@ -26,116 +26,42 @@ public class RunGenerator : MonoBehaviour
 
     private void GenerateDungeon()
     {
+        ShuffleRoomBag();
+
+        List<Room> instantiatedRooms = new List<Room>();
         int roomCount = Random.Range(minRoomCount, maxRoomCount + 1);
-        List<Room> placedRooms = new List<Room>();
 
         for (int i = 0; i < roomCount; i++)
         {
-            if (currentRoomIndex >= roomBag.Count)
+            if (roomBag.Count == 0)
             {
+                InitializeRoomBag();
                 ShuffleRoomBag();
-                currentRoomIndex = 0;
             }
 
-            Room roomPrefab = (i == roomCount - 1) ? bossRoomPrefab : roomBag[currentRoomIndex];
-            Room roomInstance = Instantiate(roomPrefab);
+            int roomIndex = Random.Range(0, roomBag.Count);
+            Room newRoom = Instantiate(roomBag[roomIndex]);
+            newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
 
-            // Position and rotate the room
-            if (i > 0)
+            foreach (Room room in instantiatedRooms)
             {
-                Vector3 entranceOffset = roomInstance.entrance.position - roomInstance.transform.position;
-                roomInstance.transform.position = lastRoomExit - entranceOffset;
-
-                // Debug log to check the rotation values
-                Vector3 targetDirection = lastRoomExit - roomInstance.entrance.position;
-                float angle = Vector3.SignedAngle(roomInstance.entrance.forward, targetDirection, Vector3.up);
-                Debug.Log(roomInstance.name + " " + angle);
-
-                // Adjust rotation using the suggested method
-                roomInstance.transform.eulerAngles = new Vector3(0f, angle, 0f);
-            }
-
-            // Check for overlaps and adjust position if necessary
-            foreach (Room placedRoom in placedRooms)
-            {
-                while (IsOverlapping(roomInstance, placedRoom))
+                if (IsOverlapping(newRoom, room))
                 {
-                    Vector3 direction = (roomInstance.exit.position - roomInstance.entrance.position).normalized;
-                    roomInstance.transform.position += direction;
+                    Destroy(newRoom.gameObject);
+                    return;
                 }
             }
 
-            placedRooms.Add(roomInstance);
-            lastRoomExit = roomInstance.exit.position;
+            instantiatedRooms.Add(newRoom);
+            lastRoomExit = newRoom.exitPoint.position;
 
-            currentRoomIndex++;
+            // Remove the instantiated room from the roomBag
+            roomBag.RemoveAt(roomIndex);
         }
+
+        Room bossRoom = Instantiate(bossRoomPrefab);
+        bossRoom.transform.position = lastRoomExit + bossRoom.enterPoint.localPosition;
     }
-
-    // private void GenerateDungeon()
-    // {
-    //     int roomCount = Random.Range(minRoomCount, maxRoomCount + 1);
-    //     List<Room> placedRooms = new List<Room>();
-
-    //     // Define grid size and room size
-    //     int gridSize = 5; // Adjust the grid size as needed
-    //     float roomSize = 10f; // Adjust the room size as needed
-
-    //     // Calculate the center position of the grid
-    //     Vector3 gridCenter = Vector3.zero;
-
-    //     // Calculate the starting position of the first room
-    //     Vector3 startPosition = gridCenter - new Vector3((gridSize - 1) * roomSize * 0.5f, 0f, (gridSize - 1) * roomSize * 0.5f);
-
-    //     for (int i = 0; i < roomCount; i++)
-    //     {
-    //         if (currentRoomIndex >= roomBag.Count)
-    //         {
-    //             ShuffleRoomBag();
-    //             currentRoomIndex = 0;
-    //         }
-
-    //         Room roomPrefab = (i == roomCount - 1) ? bossRoomPrefab : roomBag[currentRoomIndex];
-    //         Room roomInstance = Instantiate(roomPrefab);
-
-    //         // Calculate the grid coordinates for the current room
-    //         int xCoordinate = i % gridSize;
-    //         int zCoordinate = i / gridSize;
-
-    //         // Calculate the position of the current room based on the grid coordinates
-    //         Vector3 roomPosition = startPosition + new Vector3(xCoordinate * roomSize, 0f, zCoordinate * roomSize);
-
-    //         // Align the room based on the entrance and exit positions
-    //         if (i > 0)
-    //         {
-    //             Room previousRoom = placedRooms[i - 1];
-    //             Vector3 entranceOffset = roomInstance.entrance.position - roomInstance.transform.position;
-    //             Vector3 exitOffset = previousRoom.exit.position - previousRoom.transform.position;
-    //             roomPosition += exitOffset - entranceOffset;
-    //         }
-
-    //         roomInstance.transform.position = roomPosition;
-
-    //         // Check for overlaps and adjust position if necessary
-    //         foreach (Room placedRoom in placedRooms)
-    //         {
-    //             while (IsOverlapping(roomInstance, placedRoom))
-    //             {
-    //                 roomPosition += new Vector3(roomSize, 0f, 0f); // Adjust the direction of movement based on your grid layout
-    //                 roomInstance.transform.position = roomPosition;
-    //             }
-    //         }
-
-    //         placedRooms.Add(roomInstance);
-    //         lastRoomExit = roomInstance.exit.position;
-
-    //         currentRoomIndex++;
-    //     }
-    // }
-
-
-
-
 
     private bool IsOverlapping(Room room1, Room room2)
     {
@@ -164,7 +90,6 @@ public class RunGenerator : MonoBehaviour
 
         return false;
     }
-
 
     private void ShuffleRoomBag()
     {
