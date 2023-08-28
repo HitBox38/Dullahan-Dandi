@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using UnityEngine.AI;
 
 public class HeadStorage : MonoBehaviour
 {
@@ -14,6 +13,7 @@ public class HeadStorage : MonoBehaviour
 
     [SerializeField] private List<GameObject> collectedHeadsPrefabs = new();
     [SerializeField] private HeadStorageUI storageUI;
+    [SerializeField] private bool giveAllHeads = false;
 
     private SceneController sc;
     private List<string> collectedHeads = new();
@@ -31,7 +31,7 @@ public class HeadStorage : MonoBehaviour
                 {
                     if(headPrefab.GetComponent<Head>().GetHeadName == headName)
                     {
-                        Instantiate(headPrefab, transform);
+                        // Instantiate(headPrefab, transform);
                         CollectedHeadsSpawned.Add(Instantiate(headPrefab, transform).GetComponent<Head>());
                     }
                 }
@@ -41,7 +41,19 @@ public class HeadStorage : MonoBehaviour
                 head.gameObject.SetActive(false);
             }
         }
-        
+        #if UNITY_EDITOR
+        if(giveAllHeads)
+        {
+            foreach(GameObject headPrefab in collectedHeadsPrefabs)
+            {
+                if(CollectedHeadsSpawned.Contains(headPrefab.GetComponent<Head>())) yield break;
+                Head head = Instantiate(headPrefab, transform).GetComponent<Head>();
+                CollectedHeadsSpawned.Add(head);
+                collectedHeads.Add(head.GetHeadName);
+                OnHeadCollectionUpdated?.Invoke(collectedHeads);
+            }
+        }
+        #endif
     }
 
     private void OnEnable()
@@ -68,7 +80,7 @@ public class HeadStorage : MonoBehaviour
             {
                 Head h = Instantiate(headPrefab, transform).GetComponent<Head>();
                 CollectedHeadsSpawned.Add(h);
-            } 
+            }
         }
         Head head = headObject.GetComponent<Head>();
         collectedHeads.Add(head.GetHeadName);

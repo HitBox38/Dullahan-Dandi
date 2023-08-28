@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
+using System.Linq;
 
 [System.Serializable]
 public class DialogData
@@ -55,21 +57,19 @@ public class DialogSystem : MonoBehaviour
         return temp;
     }
 
-    public static string GetNodeContent(Node currentNode) 
+    public static string[] GetNodeContent(Node currentNode) 
     {
-        string toReturn = null;
-        foreach(string str in currentNode.content) 
+        List<string> currentContent = currentNode.content;
+        string stringToCut = "";
+        foreach(string str in currentContent)
         {
-            if(toReturn == null) 
-            {
-                toReturn = str;
-            }
-            else 
-            {
-                toReturn += '\n' + str;
-            }
+            stringToCut += '\n' + str;
         }
-        return toReturn;
+        // List<string> linesWithDupes = SplitIntoChunks(stringToCut, 3); // Your method to get the lines
+        // HashSet<string> seenLines = new();
+        // List<string> linesNoDupes = linesWithDupes.Where(x => seenLines.Add(x)).ToList();
+        // return linesNoDupes.ToArray();
+        return SplitIntoChunks(Helpers.RemoveEmptyLines(stringToCut), 3).ToArray();
     }
 
     public static Node GetNextNode(Choice choice, DialogData currentDialog)
@@ -83,5 +83,26 @@ public class DialogSystem : MonoBehaviour
             }
         }
         return toReturn;
+    }
+
+    private static List<string> SplitIntoChunks(string input, int chunkSize)
+    {
+        // Split the input into lines
+        string[] lines = input.Split(new[] { '\n' }, StringSplitOptions.None);
+
+        // Prepare a list to hold the chunks
+        List<string> chunks = new();
+
+        // Iterate over the lines and group them into chunks
+        for (int i = 0; i < lines.Length; i += chunkSize)
+        {
+            // Get the current chunk
+            string chunk = string.Join( '\n' , lines.Skip(i).Take(chunkSize));
+
+            // Add the chunk to the list
+            chunks.Add(chunk);
+        }
+
+        return chunks;
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
+using UnityEditor.SearchService;
 
 public class InputManager : MonoBehaviour
 {
@@ -26,6 +27,8 @@ public class InputManager : MonoBehaviour
     public static event Action<bool> OnAttackInput;
     public static event Action<bool> OnHeadUseInput;
     public static event Action<Vector3> OnLookInput;
+
+    public static bool AnyKey;
 
     private void Awake()
     {
@@ -80,19 +83,23 @@ public class InputManager : MonoBehaviour
             moveInput3 = new(moveInput2.x, 0, moveInput2.y);
             OnMovementInput?.Invoke(moveInput3);
         }
+        AnyKey = Keyboard.current.anyKey.wasPressedThisFrame;
     }
 
     private void Dash(InputAction.CallbackContext context)
     {
+        if(SceneController.GameUI) return;
         OnDashInput?.Invoke();
     }
 
     private void Interact(InputAction.CallbackContext context)
     {
+        if(SceneController.GameUI) return;
         OnInteractInput?.Invoke();
     }
     private void Attack(InputAction.CallbackContext context)
     {
+        if(SceneController.GameUI) return;
         OnAttackInput?.Invoke(attackInputAction.WasReleasedThisFrame());
     }
 

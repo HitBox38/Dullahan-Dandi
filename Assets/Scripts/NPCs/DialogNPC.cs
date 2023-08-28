@@ -19,6 +19,7 @@ public class DialogNPC : MonoBehaviour
     public int DialogIndex {get; private set;} = 0;
     public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
     public int CurrentBlessingIndex {get; private set;} = 0;
+    public bool GaveHead {get; private set;} = false;
     public string GetNpcName => npcName;
     public Node GetCurrentNode => _currentNode;
     public DialogData GetCurrentDialog => _currentDialog;
@@ -54,6 +55,7 @@ public class DialogNPC : MonoBehaviour
                     DialogIndex = choicesData.currentDialogIndex;
                     _currentNode = choicesData.currentNode;
                     lastNode = choicesData.lastNode;
+                    GaveHead = choicesData.gaveHead;
                     CurrentBlessingIndex = choicesData.blessingsRecieved;
                 }
             }
@@ -87,7 +89,7 @@ public class DialogNPC : MonoBehaviour
             }
         }
         
-        if(!DialogUIManager.IsTalking && !lastDialog && !lastNode && !npcTalkMark.activeInHierarchy)
+        if(!DialogUIManager.IsTalking && !lastNode && !npcTalkMark.activeInHierarchy)
         {
             npcTalkMark.SetActive(true);
         }
@@ -155,10 +157,11 @@ public class DialogNPC : MonoBehaviour
                             CurrentBlessingIndex++;
                         }
                     }
-                    if(node.giveHead && npcHeadToGivePrefab != null)
+                    if(node.giveHead && npcHeadToGivePrefab != null && !GaveHead)
                     {
                         OnNpcGiveHead?.Invoke(npcHeadToGivePrefab);
                         npcHeadToGivePrefab = null;
+                        GaveHead = true;
                     }
                 }
             }

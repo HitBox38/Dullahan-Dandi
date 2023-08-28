@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 
 public static class Helpers
@@ -19,5 +21,13 @@ public static class Helpers
     public static bool V3AlmostEqual(Vector3 a, Vector3 b, float comparisonNumber)
     {
         return Vector3.SqrMagnitude(a - b) < comparisonNumber;
+    }
+    public static string RemoveEmptyLines(string linesInput)
+    {
+        string[] lines = linesInput.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);
+        var nonEmptyLines = lines.Where(line => !string.IsNullOrWhiteSpace(line));
+        string result = string.Join("\n", nonEmptyLines);
+        return result;
+        // return Regex.Replace(lines, @"^\s*$\n|\r", string.Empty, RegexOptions.Multiline).TrimEnd();
     }
 }

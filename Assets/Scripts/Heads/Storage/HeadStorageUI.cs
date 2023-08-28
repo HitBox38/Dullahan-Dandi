@@ -59,8 +59,11 @@ public class HeadStorageUI : MonoBehaviour
         if(head == null) return;
         if(PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead != null)
         {
-            if(head.GetHeadName != PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead.GetHeadName)
+            Head currentHead = PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead;
+            if(head.GetHeadName != currentHead.GetHeadName)
             {
+                currentHead.transform.SetParent(headStorage.transform, false);
+                currentHead.gameObject.SetActive(false);
                 OnHeadSelected?.Invoke(head.GetHeadName);
                 selectHeadButton.onClick.RemoveAllListeners();
             }
@@ -85,6 +88,10 @@ public class HeadStorageUI : MonoBehaviour
 
     private void InstantiateHeadButtons()
     {
+        for(int i = 0; i < collectionParent.childCount; i++)
+        {
+            Destroy(collectionParent.GetChild(i).gameObject);
+        }
         foreach(Head head in headStorage.CollectedHeadsSpawned)
         {
             GameObject temp = Instantiate(headDisplayButtonPrefab, collectionParent);

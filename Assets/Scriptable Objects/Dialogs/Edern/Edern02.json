@@ -1,0 +1,451 @@
+{
+  "start": "Hello",
+  "title": "Edern02",
+  "nodes": [
+    {
+      "name": "About fairies",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"\"what's a Brownie?\"",
+          "destination": "brownies explained"
+        },
+        {
+          "text": "\"\"what can fairies do?\"",
+          "destination": "what fairy do"
+        },
+        {
+          "text": "\"Do you have special powers?\"",
+          "destination": "Ederns abilities"
+        }
+      ],
+      "content": [
+        "\"Most of the poeple in this Hamlet are Fairies of one type or another.",
+        "Some are like burt, giats. ",
+        "there are many of us. all from different kinds.",
+        "we are creatures of the Natural world with affinity to that wich lies beyond",
+        "but unlike the rest of the hamlet. i am a Brownie\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "About head",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"you really dont have t-\"",
+          "destination": "I insist"
+        },
+        {
+          "text": "\"Thank you very much. i feel better already\"",
+          "destination": "very good"
+        }
+      ],
+      "content": [
+        "#only enter if you dont have the pumpkin head",
+        "",
+        "\"I wanted to ask about this. But i was afraid to be rude.",
+        "You don't have a head. And it seem to be unkomortable for you.",
+        "Please allow me to help.\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Adult Brownies dont sleep, only kids do",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"This is good to know\"",
+          "destination": "How can i help"
+        },
+        {
+          "text": "\"I am glad to have you on my side\"",
+          "destination": "Ha ha thanks"
+        }
+      ],
+      "content": [
+        "\"We Brownies do not sleep.",
+        "We do things . its our life.",
+        "But when we are young, we do need to sleep for long peroids of time to grow.",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Before you go",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"I dont think i do. not notmally\"",
+          "destination": "Thank you and goodbye"
+        },
+        {
+          "text": "\"I dont know. but you know what?! i would love to try. will you help me?\"",
+          "destination": "Blessing and goodbye"
+        }
+      ],
+      "content": [
+        "\"Before you go i want to ask you something.",
+        "do you eat?",
+        "i want to bring snacks to my guests...",
+        "and... well...",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Blessing and goodbye",
+      "affectionToAdd": 0,
+      "affectionRequired": 1,
+      "giveBlessing": true,
+      "giveHead": false,
+      "choices": [],
+      "content": [
+        "",
+        "\"It would be my honor to help you learn about food may every meal you have be delicious. ",
+        "Good hunting Dullhan\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Ederns abilities",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"i'll be sure to come here if i need one.\"",
+          "destination": "How can i help"
+        },
+        {
+          "text": "\"Can all brownies make magical fruits?\"",
+          "destination": "brownies explained"
+        }
+      ],
+      "content": [
+        "\"Yes! ",
+        "I grow magical fruits and plants, that is my very own secialty.",
+        "I am also a brownie. therefore i am fast.",
+        "really fast.",
+        "that is how i can do all that i do.",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Ederns farm and life",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"When do you get to rest?\"",
+          "destination": "Adult Brownies dont sleep, only kids do"
+        },
+        {
+          "text": "\"How old are the kids?\"",
+          "destination": "Kids age"
+        },
+        {
+          "text": "\"what type of things do you grow here?\"",
+          "destination": "What grows here"
+        }
+      ],
+      "content": [
+        "\"Life here is pretty good.",
+        "I farm all evening untill the sun rises.",
+        "I then help the little ones learn about the world they live in untill noon.",
+        "then i help the other Good folk of the hamlet untill nightfall.",
+        "its an honest life. the kids love it here\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Ha ha thanks",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"HA HA HA\"",
+          "destination": "How can i help"
+        }
+      ],
+      "content": [
+        "\"HA HA thank you.\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Hello",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"Hello once again, dear friend\"",
+          "destination": "How can i help"
+        }
+      ],
+      "content": [
+        "\"Hello there Dullahan. ",
+        "What brings you here? \"",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "How can i help",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"I was wandering if you could tell me again about fairies\"",
+          "destination": "About fairies"
+        },
+        {
+          "text": "\"I am looking for my head and was wandering if you could help me\"",
+          "destination": "About head"
+        },
+        {
+          "text": "\"I just wated to hear about your life here on the farm.\"",
+          "destination": "Ederns farm and life"
+        },
+        {
+          "text": "\"I should get going soon\"",
+          "destination": "Before you go"
+        }
+      ],
+      "content": [
+        "\"How can i help\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "I insist",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": true,
+      "choices": [
+        {
+          "text": "*take head*",
+          "destination": "How can i help"
+        }
+      ],
+      "content": [
+        "\"No No No. ",
+        "I insist. ",
+        "It is no trouble and comes with no price.\"",
+        "Edern Hands you a pumpkin",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Indeed",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "*Nod*",
+          "destination": "How can i help"
+        }
+      ],
+      "content": [
+        "\"that is corret. we age slower but die later. ",
+        "the huamn life to us seems so fast. ",
+        "we barely understand it.",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Kids age",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"25 is enogh time to make a human an adult. i guess fairies age differently\"",
+          "destination": "Indeed"
+        },
+        {
+          "text": "\"why are they sleeping and you don't\"",
+          "destination": "Adult Brownies dont sleep, only kids do"
+        }
+      ],
+      "content": [
+        "\"They ar twins.",
+        "damn identical.",
+        "both are about the age of 25 ",
+        "Still at the age of playing pretend and having no care in the world.",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "Thank you and goodbye",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [],
+      "content": [
+        "\"thank you for saciating my curiosity. ",
+        "good hunting dullahan.",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "What grows here",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"next time i am here maybe i will have a look arround\"",
+          "destination": "How can i help"
+        },
+        {
+          "text": "\"how are the fruits enchanted?\"",
+          "destination": "Ederns abilities"
+        }
+      ],
+      "content": [
+        "\"I Farm magical fruits and veggies.",
+        "my specialty are the fun ones.",
+        "Like Some fairy fruit, lucky clovers, dancing pumpkins and the like.\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "brownies explained",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"How is that different from other fairy creatures\"",
+          "destination": "what fairy do"
+        },
+        {
+          "text": "\"thank you for sharing this with me\"",
+          "destination": "How can i help"
+        }
+      ],
+      "content": [
+        "\"Brownies are a spesific kind of Fairy that find themselves a HOME",
+        "we live in that home and help arround. even protect if necesary.",
+        "if we feel apreciated we stay pretty much forever.",
+        "we may be samll but we are good to keep arround.",
+        "We are small and fast, with a tendancy to pick up hobbies\"",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "very good",
+      "affectionToAdd": 1,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": true,
+      "choices": [
+        {
+          "text": "*Smile through the pumpkin* \"fits like a glove\"",
+          "destination": "How can i help"
+        },
+        {
+          "text": "\"Grows on you?\"",
+          "destination": "What grows here"
+        }
+      ],
+      "content": [
+        "smiling ear to ear",
+        "",
+        "\"This is very good! ",
+        "and may i say you look Dashing.",
+        "its not a normal pumpkin you know. ",
+        "it Grows on ya'.\"",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "what fairy do",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"I will keep that in mind\"",
+          "destination": "How can i help"
+        },
+        {
+          "text": "\"can you tell me moreof your plants?\"",
+          "destination": "What grows here"
+        }
+      ],
+      "content": [
+        "\"All sorts of tricks and magic.",
+        "Each one is different. ",
+        "There are certain things all fairies can do, and some things only specific types of fairies can do.",
+        "I can only speak for myslef and say:",
+        "i am fast because i am a Brownie but i can grow magical plants because i learned it.\"",
+        "",
+        ""
+      ]
+    }
+  ]
+}

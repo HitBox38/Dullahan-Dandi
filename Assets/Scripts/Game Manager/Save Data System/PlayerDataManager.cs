@@ -28,14 +28,16 @@ public class PlayerChoicesData
     public string NpcName;
     public Node currentNode;
     public bool lastNode;
+    public bool gaveHead;
     public int currentDialogIndex;
     public int blessingsRecieved;
 
-    public PlayerChoicesData(string name, Node node, bool last, int index, int numberOfBlessings)
+    public PlayerChoicesData(string name, Node node, bool last, bool head, int index, int numberOfBlessings)
     {
         NpcName = name;
         currentNode = node;
         lastNode = last;
+        gaveHead = head;
         currentDialogIndex = index;
         blessingsRecieved = numberOfBlessings;
     }
@@ -233,7 +235,7 @@ public class PlayerDataManager : MonoBehaviour
 
         foreach(DialogNPC npc in FindObjectsOfType<DialogNPC>())
         {
-            PlayerChoicesData choiceData = new(npc.GetNpcName, npc.GetCurrentNode, npc.GetIsInLastNode, npc.DialogIndex, npc.CurrentBlessingIndex);
+            PlayerChoicesData choiceData = new(npc.GetNpcName, npc.GetCurrentNode, npc.GetIsInLastNode, npc.GaveHead, npc.DialogIndex, npc.CurrentBlessingIndex);
             allChoices.Add(choiceData);
         }
         return allChoices;

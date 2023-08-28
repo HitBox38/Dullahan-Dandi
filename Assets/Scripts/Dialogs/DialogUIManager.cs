@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using DG.Tweening;
-using System.Text.RegularExpressions;
+using UnityEngine.UI;
 
 public class DialogUIManager : MonoBehaviour
 {
@@ -14,9 +14,9 @@ public class DialogUIManager : MonoBehaviour
     [SerializeField] private GameObject dialogChoisePrefab;
     [SerializeField] private TextMeshProUGUI dialogNpcText;
     [SerializeField] private TextMeshProUGUI nameNpcText;
+    [SerializeField] private ScrollRect npcTextScrollRect;
 
     [Header("Polish")]
-    [SerializeField] private float typingSpeedObsolete = 0.04f;
     [SerializeField] private float typingTime = 1.5f;
 
     public static bool IsTalking {get; private set;} = false;
@@ -86,14 +86,9 @@ public class DialogUIManager : MonoBehaviour
         }
     }
 
-    private void CreateChoicesButtons()
+    private IEnumerator CreateChoicesButtons()
     {
-        // clearing old choises will be moved to somewhere else
-        for(int i = 0; i < dialogChoisesParent.childCount; i++) 
-        {
-            Destroy(dialogChoisesParent.GetChild(i).gameObject);
-        }
-
+        yield return new WaitForSeconds(typingTime);
         foreach(Choice choice in DialogSystem.GetChoices(_currentNode))
         {
             GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
@@ -106,6 +101,52 @@ public class DialogUIManager : MonoBehaviour
         }
     }
 
+    private void ClearChoicesButtons()
+    {
+        // clearing old choises will be moved to somewhere else
+        for(int i = 0; i < dialogChoisesParent.childCount; i++) 
+        {
+            Destroy(dialogChoisesParent.GetChild(i).gameObject);
+        }
+    }
+
+    private IEnumerator WaitForPlayerInputToDisplayText(string[] nodeContent)
+    {
+        ClearChoicesButtons();
+        string additive = "...";
+        if(nodeContent.Length > 1)
+        {
+            additive = "";
+            for(int i = 0; i < nodeContent.Length; i++)
+            {
+                if(i == 0) 
+                {
+                    additive = nodeContent[i];
+                    continue;
+                }
+                if(i < nodeContent.Length )
+                {
+                    additive += '\n' + "...";
+                    dialogNpcText.DOText(additive, typingTime);
+                }
+                while(!InputManager.AnyKey)
+                {
+                    yield return new WaitForEndOfFrame(); // wait for input
+                }
+                additive += '\n' + nodeContent[i];
+                dialogNpcText.DOText(additive, typingTime);
+                yield return new WaitForSeconds(typingTime);
+                npcTextScrollRect.verticalNormalizedPosition = 0;
+            }            
+        }
+        else if(nodeContent.Length > 0) 
+        {
+            additive = nodeContent[0];
+            dialogNpcText.DOText(additive, typingTime);
+        }
+        StartCoroutine(CreateChoicesButtons());
+    }   
+
     public void RefreshUI()
     {
         if(_currentNpc != null)
@@ -114,36 +155,16 @@ public class DialogUIManager : MonoBehaviour
 
             // update ui
             // to be changed with a regulator that makes dialog appear on the go like in all text games nowdays
-            dialogNpcText.text = "";
-            // typingCoroutine ??= StartCoroutine(DisplayLine(DialogSystem.GetNodeContent(_currentNode)));----> obsolete thanks to DOTween
-            dialogNpcText.DOText(RemoveEmptyLines(DialogSystem.GetNodeContent(_currentNode)), typingTime);
+            dialogNpcText.text = "...";
 
-            // currentlyViewed = DialogSystem.GetNodeContent(_currentNode);
+            string[] entireNodeContent = DialogSystem.GetNodeContent(_currentNode);
+            Debug.Log(entireNodeContent.Length);
+            // if(entireNodeContent.Length > 0) dialogNpcText.DOText(entireNodeContent[0], typingTime);
 
             nameNpcText.text = _currentNpc.GetNpcName;
 
-            CreateChoicesButtons();
+            StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
         } 
     }
 
-    private string RemoveEmptyLines(string lines)
-    {
-        return Regex.Replace(lines, @"^\s*$\n|\r", string.Empty, RegexOptions.Multiline).TrimEnd();
-    }
-    private IEnumerator DisplayLine(string line)
-    {
-        dialogNpcText.text = "";
-        foreach(char letter in line.ToCharArray())
-        {
-            if(Input.anyKey)
-            {
-                dialogNpcText.text = line;
-                break;
-            }
-            dialogNpcText.text += letter;
-            yield return new WaitForSeconds(typingSpeedObsolete);
-        }
-
-        typingCoroutine = null;
-    }
 }
