@@ -185,6 +185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854cef1c909986f49bbb73bbe3353783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  persistent: 0
 --- !u!212 &170132627
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1700,6 +1701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854cef1c909986f49bbb73bbe3353783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  persistent: 0
 --- !u!212 &1284182752
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2299,6 +2301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854cef1c909986f49bbb73bbe3353783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  persistent: 0
 --- !u!212 &1645893580
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2772,6 +2775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 854cef1c909986f49bbb73bbe3353783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  persistent: 0
 --- !u!212 &2122340876
 SpriteRenderer:
   m_ObjectHideFlags: 0

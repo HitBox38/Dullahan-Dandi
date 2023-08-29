@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public enum EnemyStatType
 {
@@ -36,11 +37,13 @@ public class EnemyStatModifier
 [RequireComponent(typeof(NavMeshAgent)), RequireComponent(typeof(Rigidbody))]
 public class Enemy : MonoBehaviour
 {
-
+    public event Action<Enemy> OnEnemyDeath;
+    public event Action<Enemy, float, float> OnEnemyGotHit;
     public static event Action<float, Vector3> OnEnemyHit;
-
     protected virtual event Action<float, Vector3> OnChildEnemyHit;
 
+    [Header("Health Bar")]
+    [SerializeField] protected Image healthBarFill;
     [Header("Stats")]
     [SerializeField] protected EnemyStat healthStat;
     [SerializeField] protected EnemyStat speedStat;
@@ -77,6 +80,7 @@ public class Enemy : MonoBehaviour
         RunsManager.OnModifierForEnemy += GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit += PlayerAttacked;
         SkullHeadAbilities.OnActiveHit += PlayerSkullHead;
+        DeathPriestBoss.OnBossActiveBuff += BossBuff;
         OnChildEnemyHit += EnemyGiveDamage;
     }
 
@@ -86,6 +90,7 @@ public class Enemy : MonoBehaviour
         RunsManager.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit -= PlayerAttacked;
         SkullHeadAbilities.OnActiveHit -= PlayerSkullHead;
+        DeathPriestBoss.OnBossActiveBuff -= BossBuff;
         OnChildEnemyHit -= EnemyGiveDamage;
     }
 
@@ -141,7 +146,7 @@ public class Enemy : MonoBehaviour
 
     private void PlayerAttacked(Enemy enemy, float damage, Vector3 impactDirection, Transform playerTransform)
     {
-        if(enemy == this)
+        if(enemy == this && gameObject)
         {   
             StartCoroutine(RecieveDamage(damage, impactDirection));
             if(!target) target = playerTransform;
@@ -151,8 +156,11 @@ public class Enemy : MonoBehaviour
     private IEnumerator RecieveDamage(float damage, Vector3 impactDir)
     {
         healthStat.statValue -= damage;
+        healthBarFill.fillAmount = healthStat.statValue / healthStat.statMaxValue;
+        OnEnemyGotHit?.Invoke(this, healthStat.statValue, healthStat.statMaxValue);
         if(healthStat.statValue <= 0)
         {
+            OnEnemyDeath?.Invoke(this);
             // transform.position = new Vector3(0, -150, 0); // moving it from the scene
             // kill the enemy for now just destory it
             yield return new WaitForEndOfFrame();
@@ -198,8 +206,39 @@ public class Enemy : MonoBehaviour
             {
                 if(type == stat.statType)
                 {
-                    stat.statValue *= value;
-                    stat.activeModifiers.Add(new EnemyStatModifier(type, value));
+                    if(stat.statValue * value >= stat.statMaxValue)
+                    {
+                        stat.statValue = stat.statMaxValue;
+                    }
+                    else
+                    {
+                        stat.statValue *= value;
+                        stat.activeModifiers.Add(new EnemyStatModifier(type, value));
+                    }
+                }
+            }
+        }
+    }
+
+    private void BossBuff(Enemy enemy, List<EnemyStatType> types, float value)
+    {
+        if(enemy != this) return;
+        foreach(EnemyStatType type in types)
+        {
+            foreach(EnemyStat stat in AllEnemyStats)
+            {
+                if(type == stat.statType)
+                {
+                    if(stat.statValue + value >= stat.statMaxValue)
+                    {
+                        stat.statValue = stat.statMaxValue;
+                        stat.activeModifiers.Add(new EnemyStatModifier(type, value));
+                    }
+                    else
+                    {
+                        stat.statValue += value;
+                        stat.activeModifiers.Add(new EnemyStatModifier(type, value));
+                    }
                 }
             }
         }

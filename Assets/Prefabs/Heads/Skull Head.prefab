@@ -71,10 +71,10 @@ MonoBehaviour:
   passvieAbilityStartPower: 5
   activeAbilityDescription: creates a cone that scares all enemies in it, they can't
     move for a short time based on your wits stat and does some damage to them.
-  activeAbilityMaxPower: 10
+  activeAbilityMaxPower: 15
   activeAbilityStartPower: 5
   activeAbilityReloadTime: 2
-  activeStartTime: 2
+  activeStartTime: 3
   statsToEffect: 00000000
   activeDamageMultiplier: 0.25
   abilityCollider: {fileID: 904123393788011153}

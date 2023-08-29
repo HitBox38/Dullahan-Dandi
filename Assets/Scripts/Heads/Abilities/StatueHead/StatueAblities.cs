@@ -130,7 +130,7 @@ public class StatueAblities : HeadAbilityBase
         {
             // damage the enemy
             Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
-            OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat, impact.normalized * 5, playerTransform);
+            OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat * rb.velocity.magnitude / 2.5f, impact.normalized * 5, playerTransform);
         }
         else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
         {
