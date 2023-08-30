@@ -10,7 +10,7 @@ public class RunGenerator : MonoBehaviour
 
     private List<Room> roomBag;
     private int currentRoomIndex;
-    private Vector3 lastRoomExit;
+    private Room lastRoom;
 
     private void Start()
     {
@@ -39,28 +39,71 @@ public class RunGenerator : MonoBehaviour
                 ShuffleRoomBag();
             }
 
+            if(i == 0)
+            {
+                
+                int rInd = Random.Range(0, roomBag.Count);
+                Room firstRoom = Instantiate(roomBag[rInd]);
+                firstRoom.transform.position = Vector3.zero;
+                instantiatedRooms.Add(firstRoom);
+                lastRoom = firstRoom;
+                roomBag.RemoveAt(rInd);
+                continue;
+            }
+
             int roomIndex = Random.Range(0, roomBag.Count);
             Room newRoom = Instantiate(roomBag[roomIndex]);
-            newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
+            // newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
+
+            // Calculate the direction of the lastRoomExit
+            Vector3 direction = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
+
+            // Create a rotation that looks along the direction
+            Quaternion rotation = Quaternion.LookRotation(direction);
+
+            if(newRoom.isLong)
+            {
+                
+                // Apply the rotation to the newRoom's transform
+                // Move the entire new room so that the enter point of the new room aligns with the exit point of the last room
+                // Debug.Log(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position));
+                // if(lastRoom.isCorner)
+                // {
+                // }
+                // else
+                // {
+                //     newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
+                // }
+                newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
+            }
+            else
+            {
+                // newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.anchorPoint.localPosition, rotation);
+                newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position, rotation);
+            }
 
             foreach (Room room in instantiatedRooms)
             {
                 if (IsOverlapping(newRoom, room))
                 {
                     Destroy(newRoom.gameObject);
-                    return;
+                    i--;
+                    continue;
                 }
             }
 
             instantiatedRooms.Add(newRoom);
-            lastRoomExit = newRoom.exitPoint.position;
+            
+            // lastRoomExit = newRoom.exitPoint.position;
+            lastRoom = newRoom;
 
             // Remove the instantiated room from the roomBag
             roomBag.RemoveAt(roomIndex);
         }
-
         Room bossRoom = Instantiate(bossRoomPrefab);
-        bossRoom.transform.position = lastRoomExit + bossRoom.enterPoint.localPosition;
+        Vector3 dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
+        Quaternion rot = Quaternion.LookRotation(dir);
+        bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
     }
 
     private bool IsOverlapping(Room room1, Room room2)
@@ -75,18 +118,29 @@ public class RunGenerator : MonoBehaviour
         }
 
         Vector3 room1Center = room1Collider.bounds.center;
+        Vector3 room2Center = room2Collider.bounds.center;
         Vector3 room1Size = room1Collider.bounds.size;
-        Quaternion room1Rotation = room1.transform.rotation;
+        Vector3 room2Size = room2Collider.bounds.size;
+        // Quaternion room1Rotation = room1.transform.rotation;
+        // Quaternion room2Rotation = room2.transform.rotation;
 
-        Collider[] overlappingColliders = Physics.OverlapBox(room1Center, room1Size / 2, room1Rotation);
+        Bounds room1Bounds = new(room1Center, room1Size);
+        Bounds room2Bounds = new(room2Center, room2Size);
 
-        foreach (Collider collider in overlappingColliders)
+        if(room1Bounds.Intersects(room2Bounds))
         {
-            if (collider == room2Collider)
-            {
-                return true;
-            }
+            return true;
         }
+
+        //Collider[] overlappingColliders = Physics.OverlapBox(room1Center, room1Size / 2, room1Rotation);
+
+        // foreach (Collider collider in overlappingColliders)
+        // {
+        //     if (collider.gameObject == room2Collider.gameObject)
+        //     {
+        //         return true;
+        //     }
+        // }
 
         return false;
     }
