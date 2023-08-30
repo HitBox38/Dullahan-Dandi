@@ -19,6 +19,8 @@ public class StatueAblities : HeadAbilityBase
     [Header("Active Ability")]
     [SerializeField] private float throwBasePowerUpDirectionMultiplier = .5f;
     [SerializeField] private float thrownReturnSpeed = 1.5f;
+    [SerializeField] private float aimAssistRotationSpeed = 60;
+    [SerializeField] private Transform pointerArrowImageParent;
 
     private Rigidbody rb;
     private Collider col;
@@ -95,11 +97,24 @@ public class StatueAblities : HeadAbilityBase
         base.Update();
         if(drawAimAssist)
         {
-            Vector3 start = playerTransform.position;
+            if(!pointerArrowImageParent.gameObject.activeInHierarchy)
+            {
+                pointerArrowImageParent.gameObject.SetActive(true);
+            }
+
+            //Vector3 start = playerTransform.position;
             Vector3 dirToThrow = _lookingInput;
             dirToThrow.y = 0;
-            Debug.DrawLine(start, start + _lookingInput, Color.white);
-            // TODO: in the future we will have a pointer
+            // Debug.DrawLine(start, start + _lookingInput, Color.white);
+
+            // Calculate the rotation direction
+            Vector3 rotationDirection = Vector3.RotateTowards(pointerArrowImageParent.forward, dirToThrow, aimAssistRotationSpeed * Time.deltaTime, 0.0f);
+
+            pointerArrowImageParent.rotation = Quaternion.LookRotation(rotationDirection);
+        }
+        else if(pointerArrowImageParent.gameObject.activeInHierarchy)
+        {
+            pointerArrowImageParent.gameObject.SetActive(false);
         }
     }
 

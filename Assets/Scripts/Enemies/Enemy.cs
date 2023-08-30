@@ -38,7 +38,7 @@ public class EnemyStatModifier
 public class Enemy : MonoBehaviour
 {
     public event Action<Enemy> OnEnemyDeath;
-    public event Action<Enemy, float, float> OnEnemyGotHit;
+    // public event Action<Enemy, float, float> OnEnemyGotHit;
     public static event Action<float, Vector3> OnEnemyHit;
     protected virtual event Action<float, Vector3> OnChildEnemyHit;
 
@@ -51,7 +51,7 @@ public class Enemy : MonoBehaviour
     [Space(5)]
     [SerializeField] protected float attackStumbledTime = .5f;
     [SerializeField] protected float attackedPushBackMutliplier = 2;
-    [SerializeField] protected float headFazedTime = 2;
+    // [SerializeField] protected float headFazedTime = 2;
     [Space(5)]
     [SerializeField] private float playerScannerRadius = 5f;
     [SerializeField] protected LayerMask playerLayer;
@@ -157,7 +157,7 @@ public class Enemy : MonoBehaviour
     {
         healthStat.statValue -= damage;
         healthBarFill.fillAmount = healthStat.statValue / healthStat.statMaxValue;
-        OnEnemyGotHit?.Invoke(this, healthStat.statValue, healthStat.statMaxValue);
+        // OnEnemyGotHit?.Invoke(this, healthStat.statValue, healthStat.statMaxValue);
         if(healthStat.statValue <= 0)
         {
             OnEnemyDeath?.Invoke(this);
@@ -177,10 +177,13 @@ public class Enemy : MonoBehaviour
         if(!enemyFazed) CanMove = true;
     }
 
-    private void PlayerSkullHead(Enemy enemy, float damage, Transform playerTransform)
+    private void PlayerSkullHead(Enemy enemy, float damage, Transform playerTransform, float time)
     {
-        StartCoroutine(EnemyFazed());
-        StartCoroutine(RecieveDamage(damage, Vector3.zero));
+        if(enemy == this && gameObject && !enemyFazed)
+        {
+            StartCoroutine(EnemyFazed(time));
+            StartCoroutine(DamageEnemyOverTime(damage, .33f));
+        }
     }
 
     private void EnemyGiveDamage(float damage, Vector3 impactDirection)
@@ -188,13 +191,22 @@ public class Enemy : MonoBehaviour
         OnEnemyHit?.Invoke(damage, impactDirection);
     }
 
-    private IEnumerator EnemyFazed()
+    private IEnumerator EnemyFazed(float time)
     {
         CanMove = false;
         enemyFazed = true;
-        yield return new WaitForSeconds(headFazedTime);
+        yield return new WaitForSeconds(time);
         CanMove = true;
         enemyFazed = false;
+    }
+
+    private IEnumerator DamageEnemyOverTime(float damage, float delay)
+    {
+        while(enemyFazed)
+        {
+            yield return new WaitForSeconds(delay);
+            StartCoroutine(RecieveDamage(damage, Vector3.zero));
+        }
     }
 
     // to be replaced with the spawner doing this

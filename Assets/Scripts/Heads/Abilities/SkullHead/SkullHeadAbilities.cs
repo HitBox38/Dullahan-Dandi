@@ -8,7 +8,7 @@ public class SkullHeadAbilities : HeadAbilityBase
 {
     public static event Action<List<PlayerStatsType>, float> OnPassiveEffect;
     public static event Action OnPassiveRevoke;
-    public static event Action<Enemy, float, Transform> OnActiveHit;
+    public static event Action<Enemy, float, Transform, float> OnActiveHit;
     private event Action OnEnableHead;
     
     [Space(10)]
@@ -17,6 +17,7 @@ public class SkullHeadAbilities : HeadAbilityBase
     [SerializeField] private List<PlayerStatsType> statsToEffect;
     [Header("Active Ability")]
     [SerializeField] private float activeDamageMultiplier = 0.25f;
+    [SerializeField] private float activeEffectionTime = 1.5f;
     [SerializeField] private GameObject abilityCollider;
 
     private bool didActive = false;
@@ -64,7 +65,7 @@ public class SkullHeadAbilities : HeadAbilityBase
     {
         if(didActive)
         {
-            OnActiveHit?.Invoke(enemy, damageToGive, playerTransform);
+            OnActiveHit?.Invoke(enemy, damageToGive, playerTransform, activeEffectionTime);
         }
     }
 

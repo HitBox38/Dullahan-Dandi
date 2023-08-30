@@ -69,7 +69,7 @@ public class PlayerHealthManager : MonoBehaviour
         if(playerMovement.IsDashing) return; // TODO: miss effect
         if(PlayerHealth - healthToRemove <= 0)
         {
-            // TODO: player dies
+            // player dies
             OnPlayerDied?.Invoke();
         }
         else
