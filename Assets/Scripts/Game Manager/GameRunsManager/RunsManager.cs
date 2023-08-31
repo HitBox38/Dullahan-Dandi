@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using Unity.VisualScripting;
+using DG.Tweening;
 
 public class RunsManager : MonoBehaviour
 {
@@ -11,10 +11,13 @@ public class RunsManager : MonoBehaviour
     public static event Action<List<HeadAbilityModifier>> OnModifierForHead;
 
     public static event Action<int> OnPlayerWonRun;
+    public static event Action OnRunStart;
 
     private SceneController sc;
     private BountySO _currentBounty = null;
     private bool didPlayerLoadData = false;
+    private RunGenerator runGenerator;
+    private List<Room> roomsLeftForPlayer = null;
 
     public bool IsPlayerInRun {get; private set;} = false;
     public Head EquippedHead {get; private set;} = null;
@@ -23,6 +26,7 @@ public class RunsManager : MonoBehaviour
     private void Awake()
     {
         sc = GetComponent<SceneController>();
+        runGenerator = GetComponent<RunGenerator>();
     }
 
     private void OnEnable()
@@ -30,6 +34,7 @@ public class RunsManager : MonoBehaviour
         SceneController.OnSceneMove += SceneMoved;
         PlayerStatsManager.OnPlayerLoadedData += PlayerLoadedData;
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
+        runGenerator.OnRoomsGenerated += UpdateRoomsList;
     }
 
     private void OnDisable()
@@ -37,15 +42,36 @@ public class RunsManager : MonoBehaviour
         SceneController.OnSceneMove -= SceneMoved;
         PlayerStatsManager.OnPlayerLoadedData -= PlayerLoadedData;
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
+        runGenerator.OnRoomsGenerated -= UpdateRoomsList;
+    }
+
+    private void UpdateRoomsList(List<Room> rooms)
+    {
+        roomsLeftForPlayer = rooms;
+        foreach(Room room in roomsLeftForPlayer)
+        {
+            room.OnPlayerFinishedRoom += PlayerFinishedRoom;
+        }
+    }
+
+    private void PlayerFinishedRoom(Room room)
+    {
+        roomsLeftForPlayer.Remove(room);
+        roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+        room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
     }
 
     private void Update()
     {
-        if(FindObjectsOfType<Enemy>().Length <= 0 && IsPlayerInRun)
+        if(IsPlayerInRun)
         {
-            OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
-            IsPlayerInRun = false;
+            if(roomsLeftForPlayer.Count <= 0)
+            {
+                OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
+                IsPlayerInRun = false;
+            }
         }
+        
     }
 
     private void PlayerLoadedData()
@@ -59,6 +85,7 @@ public class RunsManager : MonoBehaviour
         if(index == sc.GetGameRunsSceneIndex)
         {
             StartCoroutine(StartMods());
+            OnRunStart?.Invoke();
             IsPlayerInRun = true;
         }
         else
@@ -73,7 +100,7 @@ public class RunsManager : MonoBehaviour
         {
             yield return new WaitForEndOfFrame(); 
         }
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .1f);
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + 1.5f);
         _currentBounty = sc.GetCurrentBounty;
         if(_currentBounty.bountyModifiers.Count <= 0) yield break;
         foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)

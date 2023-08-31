@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 991698602133936512}
   m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 37.4, y: 0, z: -0.33}
-  m_LocalScale: {x: 6.477, y: 5, z: 1}
+  m_LocalScale: {x: 6.467318, y: 4.992525, z: 0.9985051}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -96,7 +96,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 1, y: 5, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!208 &8606481707059166340
 NavMeshObstacle:

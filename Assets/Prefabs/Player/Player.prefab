@@ -226,6 +226,8 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 2048
+  minYFallingOutOfMap: -25
+  fallingOutOfMapDamage: 25
 --- !u!114 &9010648749065606452
 MonoBehaviour:
   m_ObjectHideFlags: 0

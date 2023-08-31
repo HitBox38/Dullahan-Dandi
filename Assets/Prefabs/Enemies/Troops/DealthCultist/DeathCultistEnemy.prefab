@@ -46,7 +46,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8198505210733459144}
   serializedVersion: 2
-  m_Mass: 1
+  m_Mass: 50
   m_Drag: 0
   m_AngularDrag: 0.05
   m_UseGravity: 0
@@ -116,8 +116,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthBarFill: {fileID: 4884951463454753935}
   healthStat:
-    statValue: 100
-    statMaxValue: 100
+    statValue: 35
+    statMaxValue: 35
     statType: 0
     activeModifiers: []
   speedStat:
@@ -132,7 +132,6 @@ MonoBehaviour:
     activeModifiers: []
   attackStumbledTime: 0.5
   attackedPushBackMutliplier: 2
-  headFazedTime: 2
   playerScannerRadius: 15
   playerLayer:
     serializedVersion: 2

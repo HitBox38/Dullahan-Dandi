@@ -1,18 +1,33 @@
+using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using System;
 
 public class RunGenerator : MonoBehaviour
 {
+    public event Action<List<Room>> OnRoomsGenerated;
     [SerializeField] private Room[] roomPrefabs;
     [SerializeField] private Room bossRoomPrefab;
     [SerializeField] private int minRoomCount = 10;
     [SerializeField] private int maxRoomCount = 15;
+    [SerializeField] private int generationTries = 3;
 
     private List<Room> roomBag;
-    private int currentRoomIndex;
     private Room lastRoom;
+    private Room nextRoom;
 
-    private void Start()
+    private void OnEnable()
+    {
+        RunsManager.OnRunStart += InitializeDungeon;
+    }
+
+    private void OnDisable()
+    {
+        RunsManager.OnRunStart -= InitializeDungeon;
+    }
+
+    private void InitializeDungeon()
     {
         InitializeRoomBag();
         GenerateDungeon();
@@ -21,15 +36,14 @@ public class RunGenerator : MonoBehaviour
     private void InitializeRoomBag()
     {
         roomBag = new List<Room>(roomPrefabs);
-        currentRoomIndex = 0;
     }
 
     private void GenerateDungeon()
     {
         ShuffleRoomBag();
 
-        List<Room> instantiatedRooms = new List<Room>();
-        int roomCount = Random.Range(minRoomCount, maxRoomCount + 1);
+        List<Room> instantiatedRooms = new();
+        int roomCount = UnityEngine.Random.Range(minRoomCount, maxRoomCount + 1);
 
         for (int i = 0; i < roomCount; i++)
         {
@@ -41,56 +55,83 @@ public class RunGenerator : MonoBehaviour
 
             if(i == 0)
             {
-                
-                int rInd = Random.Range(0, roomBag.Count);
+                int rInd = UnityEngine.Random.Range(0, roomBag.Count);
                 Room firstRoom = Instantiate(roomBag[rInd]);
                 firstRoom.transform.position = Vector3.zero;
+                firstRoom.isFirstRoom = true;
                 instantiatedRooms.Add(firstRoom);
                 lastRoom = firstRoom;
                 roomBag.RemoveAt(rInd);
                 continue;
             }
-
-            int roomIndex = Random.Range(0, roomBag.Count);
-            Room newRoom = Instantiate(roomBag[roomIndex]);
-            // newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
-
-            // Calculate the direction of the lastRoomExit
-            Vector3 direction = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
-
-            // Create a rotation that looks along the direction
-            Quaternion rotation = Quaternion.LookRotation(direction);
-
-            if(newRoom.isLong)
+            else if(i == roomCount - 1) // last room boss room
             {
+                Room bossRoom = Instantiate(bossRoomPrefab);
+                Vector3 dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
+                Quaternion rot = Quaternion.LookRotation(dir);
+                bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
                 
-                // Apply the rotation to the newRoom's transform
-                // Move the entire new room so that the enter point of the new room aligns with the exit point of the last room
-                // Debug.Log(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position));
-                // if(lastRoom.isCorner)
-                // {
-                // }
-                // else
-                // {
-                //     newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
-                // }
-                newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
-            }
-            else
-            {
-                // newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.anchorPoint.localPosition, rotation);
-                newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position, rotation);
+                foreach (Room room in instantiatedRooms)
+                {
+                    if (IsPointOverlapping(room, bossRoom.anchorPoint.position))
+                    {
+                        Destroy(bossRoom.gameObject);
+                        instantiatedRooms.Remove(lastRoom);
+                        Destroy(lastRoom.gameObject);
+                        Room previousLastRoom = instantiatedRooms[^1];
+                        instantiatedRooms.Remove(previousLastRoom);
+                        Destroy(previousLastRoom.gameObject); // destroying 3 newer rooms
+                        Room cornerRoom = Instantiate(roomPrefabs[2]); // corner // to be changed with something prettier
+                        instantiatedRooms.Add(cornerRoom);
+                        lastRoom = cornerRoom;
+                        bossRoom = Instantiate(bossRoomPrefab);
+                        dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
+                        rot = Quaternion.LookRotation(dir);
+                        bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
+
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+
+                instantiatedRooms.Add(bossRoom);
+                break;
             }
 
-            foreach (Room room in instantiatedRooms)
+            int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+            Room newRoom = PlaceRoom(roomIndex, lastRoom);
+            for(int j = 0; j < generationTries; j++)
             {
-                if (IsOverlapping(newRoom, room))
+                foreach (Room room in instantiatedRooms)
                 {
-                    Destroy(newRoom.gameObject);
-                    i--;
-                    continue;
+                    if (IsPointOverlapping(room, newRoom.anchorPoint.position))
+                    {
+                        Destroy(newRoom.gameObject);
+                        roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+                        newRoom = PlaceRoom(roomIndex, lastRoom);
+                    }
+                    else
+                    {
+                        int nextRoomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+                        nextRoom = PlaceRoom(nextRoomIndex, newRoom);
+                        if(IsPointOverlapping(room, nextRoom.anchorPoint.position))
+                        {
+                            Destroy(newRoom.gameObject);
+                            roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+                            newRoom = PlaceRoom(roomIndex, lastRoom);
+                            Destroy(nextRoom.gameObject);
+                        }
+                        else
+                        {
+                            Destroy(nextRoom.gameObject);
+                            break;
+                        }
+                    }
                 }
             }
+            
 
             instantiatedRooms.Add(newRoom);
             
@@ -100,10 +141,48 @@ public class RunGenerator : MonoBehaviour
             // Remove the instantiated room from the roomBag
             roomBag.RemoveAt(roomIndex);
         }
-        Room bossRoom = Instantiate(bossRoomPrefab);
-        Vector3 dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
-        Quaternion rot = Quaternion.LookRotation(dir);
-        bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
+        OnRoomsGenerated?.Invoke(instantiatedRooms);
+    }
+
+    private Room PlaceRoom(int roomIndex, Room previousRoom)
+    {
+        
+        Room newRoom = Instantiate(roomBag[roomIndex]);
+        // newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
+
+        // Calculate the direction of the lastRoomExit
+        Vector3 direction = previousRoom.exitPoint.position - previousRoom.anchorPoint.position;
+
+        // Create a rotation that looks along the direction
+        Quaternion rotation = Quaternion.LookRotation(direction);
+
+        if(newRoom.isLong)
+        {
+            
+            // Apply the rotation to the newRoom's transform
+            // Move the entire new room so that the enter point of the new room aligns with the exit point of the last room
+            // Debug.Log(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position));
+            // if(lastRoom.isCorner)
+            // {
+            // }
+            // else
+            // {
+            //     newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
+            // }
+            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position - rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
+        }
+        else
+        {
+            // newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.anchorPoint.localPosition, rotation);
+            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation);
+        }
+
+        return newRoom;
+    }
+
+    private bool IsPointOverlapping(Room room, Vector3 point)
+    {
+        return room.GetComponent<Collider>().bounds.Contains(point);
     }
 
     private bool IsOverlapping(Room room1, Room room2)
@@ -150,7 +229,7 @@ public class RunGenerator : MonoBehaviour
         for (int i = 0; i < roomBag.Count; i++)
         {
             Room temp = roomBag[i];
-            int randomIndex = Random.Range(i, roomBag.Count);
+            int randomIndex = UnityEngine.Random.Range(i, roomBag.Count);
             roomBag[i] = roomBag[randomIndex];
             roomBag[randomIndex] = temp;
         }

@@ -29,7 +29,7 @@ public class DeathPriestBoss : Enemy
     protected override void Awake()
     {
         base.Awake();
-        BossInitiatorTemp.OnPlayerEnterRoomTemp += StartBossBattle;
+        Room.OnPlayerEnterBossRoom += StartBossBattle;
     }
 
     protected override void OnDestroy()
@@ -93,7 +93,7 @@ public class DeathPriestBoss : Enemy
             StartCoroutine(SpawnTroops());
             yield break;
         } 
-        Vector3 randOffset = new(UnityEngine.Random.Range(1, 3), UnityEngine.Random.Range(1, 3), UnityEngine.Random.Range(1, 3)); // not so far away so no falling off map
+        Vector3 randOffset = new(UnityEngine.Random.Range(-3, 3), 0, UnityEngine.Random.Range(-3, 3)); // not so far away so no falling off map
         Enemy enemySpawned = Instantiate(enemyToSpawnPrefab, transform.position + randOffset, Quaternion.identity).GetComponent<Enemy>();
         troopsSpawned.Add(enemySpawned);
         enemySpawned.OnEnemyDeath += RemoveTroopFromList;

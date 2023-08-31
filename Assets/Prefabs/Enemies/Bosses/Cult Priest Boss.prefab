@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 6374580974529064011}
   - component: {fileID: 6374580974529064015}
   - component: {fileID: 4296963629134332556}
-  - component: {fileID: 6374580974529064013}
   - component: {fileID: 6374580974529064020}
   - component: {fileID: 6626978541335540777}
   m_Layer: 10
@@ -46,13 +45,13 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6374580974529064012}
   serializedVersion: 2
-  m_Mass: 1
+  m_Mass: 500
   m_Drag: 0
   m_AngularDrag: 0.05
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 126
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &4296963629134332556
 CapsuleCollider:
@@ -68,18 +67,6 @@ CapsuleCollider:
   m_Height: 4.2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &6374580974529064013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6374580974529064012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 034bc47afcbf5e141a58d5c20b7808e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!195 &6374580974529064020
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -87,7 +74,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6374580974529064012}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.875
   m_Speed: 3.5
@@ -132,7 +119,6 @@ MonoBehaviour:
     activeModifiers: []
   attackStumbledTime: 0
   attackedPushBackMutliplier: 0
-  headFazedTime: 0
   playerScannerRadius: 5
   playerLayer:
     serializedVersion: 2

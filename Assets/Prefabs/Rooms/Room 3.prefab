@@ -45,9 +45,9 @@ GameObject:
   - component: {fileID: 5311350241376984777}
   - component: {fileID: -7868500906145940681}
   - component: {fileID: 2367123554526568697}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Room 3
-  m_TagString: Untagged
+  m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -86,7 +86,15 @@ MonoBehaviour:
   enterPoint: {fileID: 2173342669670065627}
   anchorPoint: {fileID: 4519250760794775722}
   isLong: 0
-  isCorner: 1
+  isFirstRoom: 0
+  enemiesToSpawn:
+  - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+  - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+  minRandomPosition: -3
+  maxRandomPosition: 3
+  minEnemiesToSpawn: 2
+  maxEnemiesToSpawn: 4
+  isBossRoom: 0
 --- !u!65 &2367123554526568697
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -96,9 +104,9 @@ BoxCollider:
   m_GameObject: {fileID: 154341070825417759}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 25, y: 5.72, z: 25}
+  m_Size: {x: 23, y: 10, z: 23}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &843994852809940544
 GameObject:
@@ -149,7 +157,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 843994852809940544}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -437,6 +445,7 @@ GameObject:
   - component: {fileID: 4024759552048028860}
   - component: {fileID: 4024759552048028863}
   - component: {fileID: 4024759552048028862}
+  - component: {fileID: 662277207359662925}
   m_Layer: 11
   m_Name: Floor
   m_TagString: Untagged
@@ -523,6 +532,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &662277207359662925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4024759552048028857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AgentTypeID: 0
+  m_CollectObjects: 1
+  m_Size: {x: 22.5, y: 10, z: 22.5}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 3264
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: 2624f0203f635fb42871ac2ca02b9c26, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &4024759552664555824
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,7 +1181,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4797904231273433456}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -1239,7 +1278,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5432102355923073750}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1

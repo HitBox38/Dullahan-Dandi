@@ -77,7 +77,7 @@ public class Enemy : MonoBehaviour
         AllEnemyStats.Add(strengthStat);
 
         PlayerAttack.OnEnemyHit += PlayerAttacked;
-        RunsManager.OnModifierForEnemy += GameRunsModifierEffectEnemy;
+        Room.OnModifierForEnemy += GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit += PlayerAttacked;
         SkullHeadAbilities.OnActiveHit += PlayerSkullHead;
         DeathPriestBoss.OnBossActiveBuff += BossBuff;
@@ -87,7 +87,7 @@ public class Enemy : MonoBehaviour
     protected virtual void OnDestroy()
     {
         PlayerAttack.OnEnemyHit -= PlayerAttacked;
-        RunsManager.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
+        Room.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit -= PlayerAttacked;
         SkullHeadAbilities.OnActiveHit -= PlayerSkullHead;
         DeathPriestBoss.OnBossActiveBuff -= BossBuff;
@@ -210,8 +210,9 @@ public class Enemy : MonoBehaviour
     }
 
     // to be replaced with the spawner doing this
-    private void GameRunsModifierEffectEnemy(List<EnemyStatType> types, float value)
+    private void GameRunsModifierEffectEnemy(List<EnemyStatType> types, float value, Enemy enemy)
     {
+        if(enemy != this) return;
         foreach(EnemyStatType type in types)
         {
             foreach(EnemyStat stat in AllEnemyStats)

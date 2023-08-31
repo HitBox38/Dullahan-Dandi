@@ -238,7 +238,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3329827233313254975}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -335,7 +335,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5127639785203259237}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -546,7 +546,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6467279679074663960}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -719,9 +719,9 @@ GameObject:
   - component: {fileID: 8811264650722507977}
   - component: {fileID: 7750347360932482503}
   - component: {fileID: -2328985319015073027}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: Room 1
-  m_TagString: Untagged
+  m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -760,7 +760,15 @@ MonoBehaviour:
   enterPoint: {fileID: 240664375181534144}
   anchorPoint: {fileID: 5205695795160428531}
   isLong: 1
-  isCorner: 0
+  isFirstRoom: 0
+  enemiesToSpawn:
+  - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+  - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+  minRandomPosition: -5
+  maxRandomPosition: 5
+  minEnemiesToSpawn: 2
+  maxEnemiesToSpawn: 6
+  isBossRoom: 0
 --- !u!65 &-2328985319015073027
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -770,9 +778,9 @@ BoxCollider:
   m_GameObject: {fileID: 8811264650722507974}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 50, y: 5.72, z: 25}
+  m_Size: {x: 23, y: 10, z: 45}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8811264650874777992
 GameObject:
@@ -786,6 +794,7 @@ GameObject:
   - component: {fileID: 8811264650874777997}
   - component: {fileID: 8811264650874777994}
   - component: {fileID: 8811264650874777995}
+  - component: {fileID: 1583534030187161034}
   m_Layer: 11
   m_Name: Floor (1)
   m_TagString: Untagged
@@ -872,6 +881,36 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1583534030187161034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8811264650874777992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AgentTypeID: 0
+  m_CollectObjects: 1
+  m_Size: {x: 47.5, y: 10, z: 22.5}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 3264
+  m_UseGeometry: 1
+  m_DefaultArea: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: e57b06c1ed796ee4c92597b2df58ee3d, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &8811264652390735921
 GameObject:
   m_ObjectHideFlags: 0
@@ -1300,18 +1339,6 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4403688770021929930, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 6.467318
-      objectReference: {fileID: 0}
-    - target: {fileID: 4403688770021929930, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 4.992525
-      objectReference: {fileID: 0}
-    - target: {fileID: 4403688770021929930, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.9985051
-      objectReference: {fileID: 0}
-    - target: {fileID: 4403688770021929930, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -24.82
       objectReference: {fileID: 0}
@@ -1350,10 +1377,6 @@ PrefabInstance:
     - target: {fileID: 4403688770021929930, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5877852665540933593, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
-      propertyPath: m_Size.y
-      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 00ce328aed713d04e83bcc4d70e95e1a, type: 3}
