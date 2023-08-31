@@ -168,6 +168,7 @@ public class Enemy : MonoBehaviour
             // kill the enemy for now just destory it
             yield return new WaitForEndOfFrame();
             Destroy(gameObject);
+            yield break;
         }
         // add pushback to enemy
         while(enemyFazed)

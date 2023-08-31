@@ -9,12 +9,13 @@ public class EnemyProjectile : MonoBehaviour
     public event Action<GameObject> OnProjectileHit;
 
     [SerializeField] private float projectileSpeed = 5;
-
+    [SerializeField] private float lifeTime = 5;
     private Rigidbody rb;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        Destroy(gameObject, lifeTime);
     }
 
     private void Update()

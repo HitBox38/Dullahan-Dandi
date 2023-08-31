@@ -29,6 +29,7 @@ public class GameRunStatistics : MonoBehaviour
         Enemy.OnEnemyHit += EnemyGaveDamage;
         Enemy.OnEnemyDied += EnemyDied;
         HeadAbilityBase.OnHeadUsed += HeadUsed;
+        Reward.OnRewardGiveGold += PlayerGetCoinsFromRunsRewards;
     }
     private void OnDisable()
     {
@@ -38,6 +39,7 @@ public class GameRunStatistics : MonoBehaviour
         Enemy.OnEnemyHit -= EnemyGaveDamage;
         Enemy.OnEnemyDied -= EnemyDied;
         HeadAbilityBase.OnHeadUsed -= HeadUsed;
+        Reward.OnRewardGiveGold -= PlayerGetCoinsFromRunsRewards;
     }
     private void StartTimer()
     {
@@ -50,7 +52,7 @@ public class GameRunStatistics : MonoBehaviour
         collectData = false;
         statistics.timeTakenToFinish = timer.Elapsed.TotalSeconds;
         statistics.bountyName = bountySO.bountyName;
-        statistics.coinsGained = bountySO.coinsReward;
+        statistics.coinsGained += bountySO.coinsReward;
         OnShowStatistics?.Invoke(statistics);
     }
     private void PlayerGaveDamage(Enemy _, float damage, Vector3 __, Transform ___)
@@ -72,5 +74,9 @@ public class GameRunStatistics : MonoBehaviour
     {
         if(!collectData) return;
         statistics.activeUsedAmount++;
+    }
+    private void PlayerGetCoinsFromRunsRewards(int amount)
+    {
+        statistics.coinsGained += amount;
     }
 }

@@ -36,6 +36,7 @@ public class RunsManager : MonoBehaviour
         PlayerStatsManager.OnPlayerLoadedData += PlayerLoadedData;
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
         RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
+        Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated += UpdateRoomsList;
     }
 
@@ -45,6 +46,7 @@ public class RunsManager : MonoBehaviour
         PlayerStatsManager.OnPlayerLoadedData -= PlayerLoadedData;
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
         RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
+        Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated -= UpdateRoomsList;
     }
     private void UpdateRoomsList(List<Room> rooms)
@@ -58,8 +60,8 @@ public class RunsManager : MonoBehaviour
 
     private void PlayerFinishedRoom(Room room)
     {
-        roomsLeftForPlayer.Remove(room);
         if(room.GetIsBossRoom) OnPlayerWonRun?.Invoke(_currentBounty);
+        roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
         roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
@@ -107,7 +109,7 @@ public class RunsManager : MonoBehaviour
         {
             yield return new WaitForEndOfFrame(); 
         }
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + 1.5f);
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .5f);
         _currentBounty = sc.GetCurrentBounty;
         if(_currentBounty.bountyModifiers.Count <= 0) yield break;
         foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)

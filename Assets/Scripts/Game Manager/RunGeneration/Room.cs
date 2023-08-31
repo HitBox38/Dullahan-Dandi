@@ -10,6 +10,7 @@ public class Room : MonoBehaviour
     public static event Action<List<EnemyStatType>, float, Enemy> OnModifierForEnemy;
 
     public static event Action<Transform> OnPlayerEnterBossRoom;
+    public static event Action<Room> OnPlayerDeafetBossRoom;
 
     public event Action<Room> OnPlayerFinishedRoom;
 
@@ -105,6 +106,7 @@ public class Room : MonoBehaviour
         if(isBossRoom && didPlayerEnter && didRoomStart)
         {
             OnPlayerFinishedRoom?.Invoke(this);
+            OnPlayerDeafetBossRoom?.Invoke(this);
             bossEnemy.OnEnemyDeath -= BossDead;
         }
     }
