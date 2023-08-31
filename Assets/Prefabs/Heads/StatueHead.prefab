@@ -160,7 +160,7 @@ MonoBehaviour:
   activeAbilityStartPower: 80
   activeAbilityReloadTime: 2
   activeStartTime: 2
-  statsToEffect: 03000000
+  statsToEffect: 0300000000000000
   throwBasePowerUpDirectionMultiplier: -10
   thrownReturnSpeed: 10
   aimAssistRotationSpeed: 120

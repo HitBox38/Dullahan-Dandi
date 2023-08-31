@@ -31,6 +31,7 @@ public class PlayerHealthManager : MonoBehaviour
     private void OnEnable()
     {
         PumkinHeadAbilites.OnGivePlayerHealth += AddHealth;
+        Reward.OnRewardHeal += AddHealth;
         statsManager.OnPlayerStatChange += PlayerStatChanged;
         Enemy.OnEnemyHit += RemoveHealth;
         playerMovement.OnPlayerFallOutOfMap += RemoveHealth;
@@ -39,6 +40,7 @@ public class PlayerHealthManager : MonoBehaviour
     private void OnDisable()
     {
         PumkinHeadAbilites.OnGivePlayerHealth -= AddHealth;
+        Reward.OnRewardHeal -= AddHealth;
         statsManager.OnPlayerStatChange -= PlayerStatChanged;
         Enemy.OnEnemyHit -= RemoveHealth;
         playerMovement.OnPlayerFallOutOfMap -= RemoveHealth;
@@ -46,7 +48,7 @@ public class PlayerHealthManager : MonoBehaviour
 
     private void PlayerStatChanged(PlayerStat stat)
     {
-        if(stat.statType == PlayerStatsType.Toughnesss)
+        if(stat.statType == PlayerStatsType.Toughness)
         {
             PlayerMaxHealth = stat.statValue;
         }

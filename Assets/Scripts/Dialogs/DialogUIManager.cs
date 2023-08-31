@@ -9,7 +9,6 @@ public class DialogUIManager : MonoBehaviour
 {
     [Header("UI Elements")]
     [SerializeField] private GameObject dialogUIParent;
-    [SerializeField] private GameObject dialogHud;
     [SerializeField] private Transform dialogChoisesParent;
     [SerializeField] private GameObject dialogChoisePrefab;
     [SerializeField] private TextMeshProUGUI dialogNpcText;
@@ -29,14 +28,14 @@ public class DialogUIManager : MonoBehaviour
     private void OnEnable() 
     {
         PlayerDialog.OnPlayerNPCInteract += ToggleDialogUI;
-        PlayerInteraction.OnPlayerNearInteraction += ToggleDialogHUD;
+        // PlayerInteraction.OnPlayerNearInteraction += ToggleDialogHUD;
         DialogChoise.OnPlayerChooseAnswer += SendChoice;
     }
 
     private void  OnDisable()
     {
         PlayerDialog.OnPlayerNPCInteract -= ToggleDialogUI;
-        PlayerInteraction.OnPlayerNearInteraction -= ToggleDialogHUD;
+        // PlayerInteraction.OnPlayerNearInteraction -= ToggleDialogHUD;
         DialogChoise.OnPlayerChooseAnswer -= SendChoice;
     }
     
@@ -66,24 +65,7 @@ public class DialogUIManager : MonoBehaviour
         IsTalking = true;
         dialogUIParent.SetActive(true);
         SceneController.GameUI = true;
-        dialogHud.SetActive(false);
         RefreshUI();
-    }
-
-    private void ToggleDialogHUD(bool activated)
-    {
-        if(!dialogHud.activeInHierarchy && activated && !dialogUIParent.activeInHierarchy)
-        {
-            dialogHud.SetActive(true);
-        }
-        else if (dialogHud.activeInHierarchy && !activated)
-        {
-            dialogHud.SetActive(false);
-            dialogUIParent.SetActive(false);
-            SceneController.GameUI = false;
-            _currentNpc = null;
-            _currentNode = null;
-        }
     }
 
     private IEnumerator CreateChoicesButtons()

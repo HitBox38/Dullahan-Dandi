@@ -12,21 +12,29 @@ public class PlayerCoinsPocket : MonoBehaviour
     private void Awake()
     {
         // TODO add an event to add or remove coins
-        RunsManager.OnPlayerWonRun += CoinsGain;
+        RunsManager.OnPlayerWonRun += CoinsGainFromRun;
         PlayerDataManager.OnGameLoadedNewScene += LoadCoinsData;
         PlayerDataManager.OnGameLoadedPlayerData += LoadCoinsData;
+        Reward.OnRewardGiveGold += CoinsGainFromRoomRewards;
     }
 
     private void OnDestroy()
     {
-        RunsManager.OnPlayerWonRun -= CoinsGain;
+        RunsManager.OnPlayerWonRun -= CoinsGainFromRun;
         PlayerDataManager.OnGameLoadedNewScene -= LoadCoinsData;
         PlayerDataManager.OnGameLoadedPlayerData -= LoadCoinsData;
+        Reward.OnRewardGiveGold -= CoinsGainFromRoomRewards;
     }
 
-    private void CoinsGain(int gainValue)
+    private void CoinsGainFromRun(BountySO bounty)
     {
-        PlayerCoinsCounter += gainValue;
+        PlayerCoinsCounter += bounty.coinsReward;
+        OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
+    }
+
+    private void CoinsGainFromRoomRewards(int amount)
+    {
+        PlayerCoinsCounter += amount;
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
     }
 

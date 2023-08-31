@@ -37,6 +37,7 @@ public class EnemyStatModifier
 [RequireComponent(typeof(NavMeshAgent)), RequireComponent(typeof(Rigidbody))]
 public class Enemy : MonoBehaviour
 {
+    public static event Action OnEnemyDied;
     public event Action<Enemy> OnEnemyDeath;
     // public event Action<Enemy, float, float> OnEnemyGotHit;
     public static event Action<float, Vector3> OnEnemyHit;
@@ -155,12 +156,14 @@ public class Enemy : MonoBehaviour
 
     private IEnumerator RecieveDamage(float damage, Vector3 impactDir)
     {
+        if(!gameObject) yield break;
         healthStat.statValue -= damage;
         healthBarFill.fillAmount = healthStat.statValue / healthStat.statMaxValue;
         // OnEnemyGotHit?.Invoke(this, healthStat.statValue, healthStat.statMaxValue);
         if(healthStat.statValue <= 0)
         {
             OnEnemyDeath?.Invoke(this);
+            OnEnemyDied?.Invoke();
             // transform.position = new Vector3(0, -150, 0); // moving it from the scene
             // kill the enemy for now just destory it
             yield return new WaitForEndOfFrame();

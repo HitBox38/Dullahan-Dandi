@@ -21,6 +21,8 @@ public class HeadAbilityModifier
 [RequireComponent(typeof(Head))]
 public class HeadAbilityBase : MonoBehaviour
 {
+    public static event Action OnHeadUsed;
+
     [Header("Ablity Properties")]
     [SerializeField] protected int upgradeCost;
     [SerializeField] protected float upgradeCostMultiplier;
@@ -112,6 +114,7 @@ public class HeadAbilityBase : MonoBehaviour
         { 
             ActiveAbility(releasedButton);
             StartCoroutine(ReloadActiveAbility(releasedButton));
+            OnHeadUsed?.Invoke();
         }
     }
 

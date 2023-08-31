@@ -269,6 +269,7 @@ GameObject:
   - component: {fileID: 2041540783931613914}
   - component: {fileID: 2041540783931613913}
   - component: {fileID: 4139538983382248873}
+  - component: {fileID: 4501064637145715322}
   - component: {fileID: 5006787760945361267}
   m_Layer: 0
   m_Name: GameManager
@@ -352,6 +353,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75ef5144403413d448f7e0885b9ed325, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4501064637145715322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0630da47ba53106498d1dd6963a3fb5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5006787760945361267
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,8 +382,8 @@ MonoBehaviour:
   - {fileID: 6883983298195531344, guid: 70d0bba54a8dbff4cac00649e5cbb186, type: 3}
   - {fileID: -7868500906145940681, guid: 591467d1acf585a40ba24a4a48a8a222, type: 3}
   bossRoomPrefab: {fileID: 6883983298195531344, guid: 2070bb46b0e1d7c4f83559af4003335a, type: 3}
-  minRoomCount: 2
-  maxRoomCount: 4
+  minRoomCount: 4
+  maxRoomCount: 7
   generationTries: 3
 --- !u!1 &3955079454858992395
 GameObject:

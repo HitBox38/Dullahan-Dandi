@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
+[System.Serializable]
 public enum PlayerStatsType
 {
     Power,
     Nimbleness,
     Wits,
-    Toughnesss
+    Toughness
 }
 
 [System.Serializable]
@@ -35,7 +36,7 @@ public enum StatModifierType
 {
     buffModifiers,
     BountyModifiers,
-    HeadsModifiers
+    HeadsModifiers,
 }
 
 [System.Serializable]
@@ -85,6 +86,8 @@ public class PlayerStatsManager : MonoBehaviour
         RunsManager.OnModifierForPlayer += GameRunsModifierEffectPlayer;
         StatueAblities.OnPassiveEffect += HeadPassiveEffectPlayer;
         StatueAblities.OnPassiveRevoke += HeadPassiveRevoked;
+        Reward.OnRewardGiveEssence += PlayerUsedEssence;
+        Reward.OnRewardGiveRandomBuff += PlayerGotRandomBuff;
     }
 
     private void OnDestroy()
@@ -95,6 +98,8 @@ public class PlayerStatsManager : MonoBehaviour
         RunsManager.OnModifierForPlayer -= GameRunsModifierEffectPlayer;
         StatueAblities.OnPassiveEffect -= HeadPassiveEffectPlayer;
         StatueAblities.OnPassiveRevoke -= HeadPassiveRevoked;
+        Reward.OnRewardGiveEssence -= PlayerUsedEssence;
+        Reward.OnRewardGiveRandomBuff -= PlayerGotRandomBuff;
     }
 
     private void LoadStats(PlayerData data)
@@ -117,7 +122,7 @@ public class PlayerStatsManager : MonoBehaviour
                 case PlayerStatsType.Wits:
                     witsStatData = stat;
                     break;
-                case PlayerStatsType.Toughnesss:
+                case PlayerStatsType.Toughness:
                     toughnessStatData = stat;
                     break;
             }
@@ -199,6 +204,64 @@ public class PlayerStatsManager : MonoBehaviour
         didLoadData = true;
     }
 
+    private void PlayerUsedEssence(PlayerStatsType type)
+    {
+        float value = 0;
+        switch(type)
+        {
+            case PlayerStatsType.Power:
+                value = 5;
+                break;
+            case PlayerStatsType.Nimbleness:
+                value = 1;
+                break;
+            case PlayerStatsType.Wits:
+                value = 5;
+                break;
+            case PlayerStatsType.Toughness:
+                value = 10;
+                break;
+        }
+        foreach(PlayerStat stat in AllPlayerStats)
+        {
+            if(stat.statType == type)
+            {
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 1, sc.GetCurrentSceneCounter));
+            }
+        }
+        StatsValueCalculator();
+        OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
+    }
+
+    private void PlayerGotRandomBuff(PlayerStatsType type)
+    {
+        float value = 0;
+        switch(type)
+        {
+            case PlayerStatsType.Power:
+                value = 15;
+                break;
+            case PlayerStatsType.Nimbleness:
+                value = 3;
+                break;
+            case PlayerStatsType.Wits:
+                value = 15;
+                break;
+            case PlayerStatsType.Toughness:
+                value = 25;
+                break;
+        }
+        foreach(PlayerStat stat in AllPlayerStats)
+        {
+            if(stat.statType == type)
+            {
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 1, sc.GetCurrentSceneCounter));
+            }
+        }
+        StatsValueCalculator();
+        OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
+    }
+
     private void PlayerRecieveBuff(PlayerStatBuffSO buffRecieved)
     {
         foreach(PlayerStatModifier statBuff in buffRecieved.buffStats)
@@ -266,6 +329,8 @@ public class PlayerStatsManager : MonoBehaviour
             }
             stat.activeModifiers = currentStatModifiers;
         }
+        StatsValueCalculator();
+        OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
     private void StatsValueCalculator()

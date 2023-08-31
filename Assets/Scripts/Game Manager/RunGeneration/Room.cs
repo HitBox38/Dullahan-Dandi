@@ -21,17 +21,22 @@ public class Room : MonoBehaviour
     public bool isLong;
     public bool isFirstRoom;
 
+    public bool GetIsBossRoom => isBossRoom;
+
     [SerializeField] private GameObject[] enemiesToSpawn;
     [SerializeField] private float minRandomPosition;
     [SerializeField] private float maxRandomPosition;
     [SerializeField, Min(1)] private int minEnemiesToSpawn;
     [SerializeField] private int maxEnemiesToSpawn;
+    [SerializeField] private BoxCollider spawnAreaCollider;
     [SerializeField] private bool isBossRoom = false;
+    [SerializeField] private LayerMask wallsLayers;
     private Enemy bossEnemy;
     private bool didPlayerEnter = false;
     private bool didRoomStart = false;
+    private bool didRoomEnded = false;
     private List<Enemy> enemiesSpawned = new();
-    private Collider col;
+    private BoxCollider col;
     private List<EnemyStatType> enemyStatModifiers = new();
     private float enemyModifierValue = new();
 
@@ -55,7 +60,7 @@ public class Room : MonoBehaviour
 
     private IEnumerator Start()
     {
-        col = GetComponent<Collider>();
+        col = GetComponent<BoxCollider>();
         groundSurface = GetComponentInChildren<NavMeshSurface>();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         // if(isBossRoom)
@@ -81,7 +86,11 @@ public class Room : MonoBehaviour
             if(enemiesSpawned.Count <= 0)
             {
                 // finished room
-                OnPlayerFinishedRoom?.Invoke(this);
+                if(!didRoomEnded)
+                {
+                    OnPlayerFinishedRoom?.Invoke(this);
+                    didRoomEnded = true;
+                }
             }
         }
         else if(isBossRoom && didPlayerEnter && !didRoomStart)
@@ -113,8 +122,7 @@ public class Room : MonoBehaviour
     {
         if(!didPlayerEnter && other.CompareTag("Player"))
         {
-            entrance.DOMoveY(0, 0);
-            groundSurface.BuildNavMesh();
+            StartCoroutine(BuildNavMeshDelayed());
             didPlayerEnter = true;
             if(!isBossRoom && !isFirstRoom)
             {
@@ -127,6 +135,14 @@ public class Room : MonoBehaviour
                 OnPlayerEnterBossRoom?.Invoke(other.transform);
             }
         }
+    }
+
+    private IEnumerator BuildNavMeshDelayed()
+    {
+        yield return new WaitForSeconds(1);
+        entrance.DOMoveY(0, 1);
+        yield return new WaitForSeconds(1);
+        groundSurface.BuildNavMesh();
     }
 
     // private void OnTriggerExit(Collider other)
@@ -145,7 +161,15 @@ public class Room : MonoBehaviour
         for(int i = 0; i < amount; i++)
         {
             int index = UnityEngine.Random.Range(0, enemiesToSpawn.Length);
-            Vector3 pos = PositionInBounds();
+            // Vector3 pos = PositionInBounds(); old method
+            Vector3 pos = spawnAreaCollider.GetRandomPointInsideCollider();
+            Debug.Log($"{gameObject} -> {pos}");
+            pos.y = 1.5f;
+            while(Physics.SphereCast(pos, .33f, Vector3.up, out RaycastHit hitInfo, wallsLayers))
+            {
+                pos = spawnAreaCollider.GetRandomPointInsideCollider();
+                yield return null;
+            }
             Enemy enemy = Instantiate(enemiesToSpawn[index], pos, Quaternion.identity).GetComponent<Enemy>();
             enemiesSpawned.Add(enemy);
             enemy.OnEnemyDeath += EnemyDead;
@@ -157,11 +181,13 @@ public class Room : MonoBehaviour
     {
         Bounds bounds = col.bounds;
         Vector3 randomPosition = new(
-            UnityEngine.Random.Range(bounds.min.x + 1, bounds.max.x - 1),
+            UnityEngine.Random.Range(bounds.min.x, bounds.max.x),
             1.5f,
-            UnityEngine.Random.Range(bounds.min.z + 1, bounds.max.z - 1)
+            UnityEngine.Random.Range(bounds.min.z, bounds.max.z)
         );
-        Vector3 closestPoint = col.ClosestPoint(randomPosition);
-        return closestPoint;
+        
+        // Vector3 closestPoint = col.ClosestPoint(randomPosition);
+        // return closestPoint;
+        return randomPosition;
     }
 }

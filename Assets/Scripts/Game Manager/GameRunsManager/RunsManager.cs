@@ -10,7 +10,7 @@ public class RunsManager : MonoBehaviour
     public static event Action<List<EnemyStatType>, float> OnModifierForEnemy;
     public static event Action<List<HeadAbilityModifier>> OnModifierForHead;
 
-    public static event Action<int> OnPlayerWonRun;
+    public static event Action<BountySO> OnPlayerWonRun;
     public static event Action OnRunStart;
 
     private SceneController sc;
@@ -19,6 +19,7 @@ public class RunsManager : MonoBehaviour
     private RunGenerator runGenerator;
     private List<Room> roomsLeftForPlayer = null;
 
+    // public PlayerStatistics Statistics {get; private set;} = null;
     public bool IsPlayerInRun {get; private set;} = false;
     public Head EquippedHead {get; private set;} = null;
 
@@ -34,6 +35,7 @@ public class RunsManager : MonoBehaviour
         SceneController.OnSceneMove += SceneMoved;
         PlayerStatsManager.OnPlayerLoadedData += PlayerLoadedData;
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
+        RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated += UpdateRoomsList;
     }
 
@@ -42,23 +44,25 @@ public class RunsManager : MonoBehaviour
         SceneController.OnSceneMove -= SceneMoved;
         PlayerStatsManager.OnPlayerLoadedData -= PlayerLoadedData;
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
+        RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated -= UpdateRoomsList;
     }
-
     private void UpdateRoomsList(List<Room> rooms)
     {
         roomsLeftForPlayer = rooms;
-        foreach(Room room in roomsLeftForPlayer)
-        {
-            room.OnPlayerFinishedRoom += PlayerFinishedRoom;
-        }
+        // foreach(Room room in roomsLeftForPlayer)
+        // {
+        //     room.OnPlayerFinishedRoom += PlayerFinishedRoom;
+        // }
     }
 
     private void PlayerFinishedRoom(Room room)
     {
         roomsLeftForPlayer.Remove(room);
+        if(room.GetIsBossRoom) OnPlayerWonRun?.Invoke(_currentBounty);
+        // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
+        if(roomsLeftForPlayer.Count <= 0) return;
         roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
-        room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
     }
 
     private void Update()
@@ -67,7 +71,8 @@ public class RunsManager : MonoBehaviour
         {
             if(roomsLeftForPlayer.Count <= 0)
             {
-                OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
+                //OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
+                OnPlayerWonRun?.Invoke(_currentBounty);
                 IsPlayerInRun = false;
             }
         }
@@ -87,10 +92,12 @@ public class RunsManager : MonoBehaviour
             StartCoroutine(StartMods());
             OnRunStart?.Invoke();
             IsPlayerInRun = true;
+            // Statistics = new();
         }
         else
         {
             IsPlayerInRun = false;
+            // Statistics = null;
         }
     }
 

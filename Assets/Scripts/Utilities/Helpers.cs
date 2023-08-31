@@ -30,4 +30,15 @@ public static class Helpers
         return result;
         // return Regex.Replace(lines, @"^\s*$\n|\r", string.Empty, RegexOptions.Multiline).TrimEnd();
     }
+
+    public static Vector3 GetRandomPointInsideCollider( this BoxCollider boxCollider )
+    {
+        Vector3 extents = boxCollider.size / 2f;
+        Vector3 point = new Vector3(
+            UnityEngine.Random.Range( -extents.x, extents.x ),
+            UnityEngine.Random.Range( -extents.y, extents.y ),
+            UnityEngine.Random.Range( -extents.z, extents.z )
+        ) + boxCollider.center;
+        return boxCollider.transform.TransformPoint( point );
+    }
 }
