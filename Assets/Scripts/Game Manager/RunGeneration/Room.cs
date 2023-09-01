@@ -5,6 +5,14 @@ using DG.Tweening;
 using System;
 using Unity.AI.Navigation;
 
+public enum RoomType
+{
+    CornerTurnLeft,
+    CornerTurnRight,
+    LongRoom,
+    NormalRoom
+}
+
 public class Room : MonoBehaviour
 {
     public static event Action<List<EnemyStatType>, float, Enemy> OnModifierForEnemy;
@@ -19,14 +27,12 @@ public class Room : MonoBehaviour
     public Transform exitPoint;
     public Transform enterPoint;
     public Transform anchorPoint;
-    public bool isLong;
+    public RoomType roomType;
     public bool isFirstRoom;
 
     public bool GetIsBossRoom => isBossRoom;
 
     [SerializeField] private GameObject[] enemiesToSpawn;
-    [SerializeField] private float minRandomPosition;
-    [SerializeField] private float maxRandomPosition;
     [SerializeField, Min(1)] private int minEnemiesToSpawn;
     [SerializeField] private int maxEnemiesToSpawn;
     [SerializeField] private BoxCollider spawnAreaCollider;

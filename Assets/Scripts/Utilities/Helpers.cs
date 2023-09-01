@@ -1,9 +1,7 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEngine;
+using UnityEngine.UI;
 
 public static class Helpers
 {
@@ -40,5 +38,17 @@ public static class Helpers
             UnityEngine.Random.Range( -extents.z, extents.z )
         ) + boxCollider.center;
         return boxCollider.transform.TransformPoint( point );
+    }
+
+    public static Vector2 GetRandomPositionInRectTransform(this RectTransform parent)
+    {
+        float rectWidth = (parent.anchorMax.x - parent.anchorMin.x)*Screen.width;
+        float rectHeight =(parent.anchorMax.y - parent.anchorMin.y)*Screen.height;
+        Vector2 extents = new Vector2(rectWidth, rectHeight) / 2;
+        Vector2 point = new(
+            UnityEngine.Random.Range( -extents.x, extents.x ),
+            UnityEngine.Random.Range( -extents.y, extents.y )
+        );
+        return point;
     }
 }

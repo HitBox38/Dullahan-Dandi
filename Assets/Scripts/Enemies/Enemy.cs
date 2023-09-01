@@ -174,6 +174,7 @@ public class Enemy : MonoBehaviour
         while(enemyFazed)
         {
             yield return new WaitForEndOfFrame();
+            if(!gameObject) yield break;
         }
         if(!enemyFazed) CanMove = false;
         rb.velocity = impactDir * attackedPushBackMutliplier;

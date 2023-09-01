@@ -73,7 +73,7 @@ public class RunGenerator : MonoBehaviour
                 
                 foreach (Room room in instantiatedRooms)
                 {
-                    if (IsPointOverlapping(room, bossRoom.anchorPoint.position))
+                    if (IsPointOverlapping(room, bossRoom.anchorPoint.position) || IsPointOverlapping(room, bossRoom.enterPoint.position))
                     {
                         Destroy(bossRoom.gameObject);
                         instantiatedRooms.Remove(lastRoom);
@@ -81,7 +81,7 @@ public class RunGenerator : MonoBehaviour
                         Room previousLastRoom = instantiatedRooms[^1];
                         instantiatedRooms.Remove(previousLastRoom);
                         Destroy(previousLastRoom.gameObject); // destroying 3 newer rooms
-                        Room cornerRoom = Instantiate(roomPrefabs[2]); // corner // to be changed with something prettier
+                        Room cornerRoom = Instantiate(roomPrefabs[2]); // corner // to be changed with something prettier``````
                         instantiatedRooms.Add(cornerRoom);
                         lastRoom = cornerRoom;
                         bossRoom = Instantiate(bossRoomPrefab);
@@ -106,7 +106,7 @@ public class RunGenerator : MonoBehaviour
             {
                 foreach (Room room in instantiatedRooms)
                 {
-                    if (IsPointOverlapping(room, newRoom.anchorPoint.position))
+                    if (IsPointOverlapping(room, newRoom.anchorPoint.position) || IsPointOverlapping(room, newRoom.enterPoint.position))
                     {
                         Destroy(newRoom.gameObject);
                         roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
@@ -146,7 +146,6 @@ public class RunGenerator : MonoBehaviour
 
     private Room PlaceRoom(int roomIndex, Room previousRoom)
     {
-        
         Room newRoom = Instantiate(roomBag[roomIndex]);
         // newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
 
@@ -156,27 +155,31 @@ public class RunGenerator : MonoBehaviour
         // Create a rotation that looks along the direction
         Quaternion rotation = Quaternion.LookRotation(direction);
 
-        if(newRoom.isLong)
+        if(newRoom.roomType == RoomType.LongRoom)
         {
-            
             // Apply the rotation to the newRoom's transform
             // Move the entire new room so that the enter point of the new room aligns with the exit point of the last room
-            // Debug.Log(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position));
-            // if(lastRoom.isCorner)
-            // {
-            // }
-            // else
-            // {
-            //     newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
-            // }
             newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position - rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
+        }
+        else if(newRoom.roomType == RoomType.CornerTurnRight)
+        {
+            rotation = Quaternion.Inverse(rotation);
+            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation);
+        }
+        else if(newRoom.roomType == RoomType.CornerTurnLeft)
+        {
+            Quaternion q = Quaternion.identity;
+            if(previousRoom.roomType == RoomType.CornerTurnRight)
+            {
+                q = Quaternion.Inverse(rotation);
+            }
+            // newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.anchorPoint.localPosition, rotation);
+            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation * q);
         }
         else
         {
-            // newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.anchorPoint.localPosition, rotation);
             newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation);
         }
-
         return newRoom;
     }
 

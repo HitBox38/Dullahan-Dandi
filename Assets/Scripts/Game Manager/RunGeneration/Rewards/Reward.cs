@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.UI;
 
 public enum TypeOfReward
 {
@@ -22,6 +23,8 @@ public class Reward : MonoBehaviour
 
     [SerializeField] private Transform essenceShardMenuTransform;
     [SerializeField] private Transform trappedFairiesMenuTransform;
+    [SerializeField] private Transform goldCacheMenuTransform;
+    [SerializeField] private RectTransform goldCacheButton;
     [SerializeField] private int maxGoldToGive = 100;
     [SerializeField] private int minGoldToGive = 25;
 
@@ -68,11 +71,8 @@ public class Reward : MonoBehaviour
                     trappedFairiesMenuTransform.gameObject.SetActive(true);
                     break;
                 case TypeOfReward.GoldCache:
-                    // add gold to player
-                    int goldToGive = UnityEngine.Random.Range(minGoldToGive, maxGoldToGive + 1);
-                    OnRewardGiveGold?.Invoke(goldToGive);
-                    OnRewardGiven?.Invoke();
-                    Destroy(gameObject);
+                    goldCacheMenuTransform.gameObject.SetActive(true);
+                    goldCacheButton.anchoredPosition = goldCacheMenuTransform.GetComponent<RectTransform>().GetRandomPositionInRectTransform();
                     break;
             }
         }
@@ -82,6 +82,15 @@ public class Reward : MonoBehaviour
             trappedFairiesMenuTransform.gameObject.SetActive(false);
             SceneController.GameUI = false;
         }
+    }
+
+    public void TakeGold()
+    {
+        // add gold to player
+        int goldToGive = UnityEngine.Random.Range(minGoldToGive, maxGoldToGive + 1);
+        OnRewardGiveGold?.Invoke(goldToGive);
+        OnRewardGiven?.Invoke();
+        Destroy(gameObject);
     }
 
     public void UseEssence(int typeIndex)

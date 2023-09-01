@@ -87,13 +87,11 @@ MonoBehaviour:
   exitPoint: {fileID: 87757338651957644}
   enterPoint: {fileID: 2173342669670065627}
   anchorPoint: {fileID: 4519250760794775722}
-  isLong: 0
+  roomType: 0
   isFirstRoom: 0
   enemiesToSpawn:
   - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
   - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
-  minRandomPosition: -3
-  maxRandomPosition: 3
   minEnemiesToSpawn: 2
   maxEnemiesToSpawn: 4
   spawnAreaCollider: {fileID: 9091029107909903263}
