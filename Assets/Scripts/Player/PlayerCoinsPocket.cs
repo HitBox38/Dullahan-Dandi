@@ -11,7 +11,7 @@ public class PlayerCoinsPocket : MonoBehaviour
 
     private void Awake()
     {
-        // TODO add an event to add or remove coins
+        // TODO add an event to remove coins
         RunsManager.OnPlayerWonRun += CoinsGainFromRun;
         PlayerDataManager.OnGameLoadedNewScene += LoadCoinsData;
         PlayerDataManager.OnGameLoadedPlayerData += LoadCoinsData;

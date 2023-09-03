@@ -120,7 +120,6 @@ public class RunsManager : MonoBehaviour
                 OnModifierForEnemy?.Invoke(modifier.modifierEffects.enemyModifierStatTypes, modifier.modifierVariable);
             if(modifier.modifierEffects.headAbilityModifiers.Count > 0)
                 OnModifierForHead?.Invoke(modifier.modifierEffects.headAbilityModifiers);
-            // TODO: stats apply to the enemies spawner manager which Norman said he will do will be added later
         }
     }
 

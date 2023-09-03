@@ -15,6 +15,7 @@ public class RunGenerator : MonoBehaviour
 
     private List<Room> roomBag;
     private Room lastRoom;
+    private Room previousLastRoom;
     private Room nextRoom;
 
     private void OnEnable()
@@ -66,42 +67,44 @@ public class RunGenerator : MonoBehaviour
             }
             else if(i == roomCount - 1) // last room boss room
             {
-                Room bossRoom = Instantiate(bossRoomPrefab);
-                Vector3 dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
-                Quaternion rot = Quaternion.LookRotation(dir);
-                bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
+                // Room bossRoom = Instantiate(bossRoomPrefab);
+                // Vector3 dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
+                // Quaternion rot = Quaternion.LookRotation(dir);
+                // bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
                 
-                foreach (Room room in instantiatedRooms)
-                {
-                    if (IsPointOverlapping(room, bossRoom.anchorPoint.position) || IsPointOverlapping(room, bossRoom.enterPoint.position))
-                    {
-                        Destroy(bossRoom.gameObject);
-                        instantiatedRooms.Remove(lastRoom);
-                        Destroy(lastRoom.gameObject);
-                        Room previousLastRoom = instantiatedRooms[^1];
-                        instantiatedRooms.Remove(previousLastRoom);
-                        Destroy(previousLastRoom.gameObject); // destroying 3 newer rooms
-                        Room cornerRoom = Instantiate(roomPrefabs[2]); // corner // to be changed with something prettier``````
-                        instantiatedRooms.Add(cornerRoom);
-                        lastRoom = cornerRoom;
-                        bossRoom = Instantiate(bossRoomPrefab);
-                        dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
-                        rot = Quaternion.LookRotation(dir);
-                        bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
+                // instantiate boss room
+                Room bossRoom = PlaceRoom(bossRoomPrefab, instantiatedRooms[^1]);
 
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
+                // foreach (Room room in instantiatedRooms)
+                // {
+                //     if (IsPointOverlapping(room, bossRoom.anchorPoint.position) || IsPointOverlapping(room, bossRoom.enterPoint.position))
+                //     {
+                //         Destroy(bossRoom.gameObject);
+                //         instantiatedRooms.Remove(lastRoom);
+                //         Destroy(lastRoom.gameObject);
+                //         Room previousLastRoom = instantiatedRooms[^1];
+                //         instantiatedRooms.Remove(previousLastRoom);
+                //         Destroy(previousLastRoom.gameObject); // destroying 3 newer rooms
+                //         Room cornerRoom = Instantiate(roomPrefabs[2]); // corner // to be changed with something prettier``````
+                //         instantiatedRooms.Add(cornerRoom);
+                //         lastRoom = cornerRoom;
+                //         bossRoom = Instantiate(bossRoomPrefab);
+                //         dir = lastRoom.exitPoint.position - lastRoom.anchorPoint.position;
+                //         rot = Quaternion.LookRotation(dir);
+                //         bossRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - rot * bossRoom.transform.InverseTransformPoint(bossRoom.anchorPoint.position), rot);
 
+                //     }
+                //     else
+                //     {
+                //         break;
+                //     }
+                // }
                 instantiatedRooms.Add(bossRoom);
                 break;
             }
 
             int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-            Room newRoom = PlaceRoom(roomIndex, lastRoom);
+            Room newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
             for(int j = 0; j < generationTries; j++)
             {
                 foreach (Room room in instantiatedRooms)
@@ -110,17 +113,17 @@ public class RunGenerator : MonoBehaviour
                     {
                         Destroy(newRoom.gameObject);
                         roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-                        newRoom = PlaceRoom(roomIndex, lastRoom);
+                        newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
                     }
                     else
                     {
                         int nextRoomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-                        nextRoom = PlaceRoom(nextRoomIndex, newRoom);
+                        nextRoom = PlaceRoom(roomBag[nextRoomIndex], newRoom);
                         if(IsPointOverlapping(room, nextRoom.anchorPoint.position))
                         {
                             Destroy(newRoom.gameObject);
                             roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-                            newRoom = PlaceRoom(roomIndex, lastRoom);
+                            newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
                             Destroy(nextRoom.gameObject);
                         }
                         else
@@ -131,11 +134,12 @@ public class RunGenerator : MonoBehaviour
                     }
                 }
             }
-            
 
             instantiatedRooms.Add(newRoom);
             
             // lastRoomExit = newRoom.exitPoint.position;
+            previousLastRoom = lastRoom;
+
             lastRoom = newRoom;
 
             // Remove the instantiated room from the roomBag
@@ -144,42 +148,84 @@ public class RunGenerator : MonoBehaviour
         OnRoomsGenerated?.Invoke(instantiatedRooms);
     }
 
-    private Room PlaceRoom(int roomIndex, Room previousRoom)
+    private Room PlaceRoom(Room roomPrefab, Room previousRoom)
     {
-        Room newRoom = Instantiate(roomBag[roomIndex]);
-        // newRoom.transform.position = lastRoomExit + newRoom.anchorPoint.localPosition;
+        Room newRoom = Instantiate(roomPrefab);
+        newRoom.transform.position = previousRoom.exitPoint.position;
+        newRoom.transform.LookAt(previousRoom.anchorPoint.position);
 
-        // Calculate the direction of the lastRoomExit
-        Vector3 direction = previousRoom.exitPoint.position - previousRoom.anchorPoint.position;
-
-        // Create a rotation that looks along the direction
-        Quaternion rotation = Quaternion.LookRotation(direction);
-
-        if(newRoom.roomType == RoomType.LongRoom)
+        if(newRoom.roomType == RoomType.CornerTurnRight)
         {
-            // Apply the rotation to the newRoom's transform
-            // Move the entire new room so that the enter point of the new room aligns with the exit point of the last room
-            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position - rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
-        }
-        else if(newRoom.roomType == RoomType.CornerTurnRight)
-        {
-            rotation = Quaternion.Inverse(rotation);
-            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation);
+            newRoom.transform.Rotate(new Vector3(0, -90, 0));
         }
         else if(newRoom.roomType == RoomType.CornerTurnLeft)
         {
-            Quaternion q = Quaternion.identity;
-            if(previousRoom.roomType == RoomType.CornerTurnRight)
-            {
-                q = Quaternion.Inverse(rotation);
-            }
-            // newRoom.transform.SetPositionAndRotation(lastRoom.exitPoint.position - newRoom.anchorPoint.localPosition, rotation);
-            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation * q);
+            newRoom.transform.Rotate(new Vector3(0, 90, 0));
         }
-        else
+        else if(newRoom.roomType == RoomType.LongRoom || newRoom.roomType == RoomType.NormalRoom)
         {
-            newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position, rotation);
+            newRoom.transform.Rotate(new Vector3(0, 180, 0));
         }
+
+        /*
+        // Vector3 direction = previousRoom.exitPoint.position - previousRoom.anchorPoint.position;
+        // Vector3 direction = newRoom.anchorPoint.position - previousRoom.exitPoint.position;
+        Vector3 direction = previousRoom.transform.forward;
+        // Create a rotation that looks along the direction
+        Quaternion rotation = Quaternion.LookRotation(direction);
+        rotation = Quaternion.Euler(0, NearestValidAngle(rotation.eulerAngles.y), 0);
+        newRoom.transform.rotation = rotation;
+
+        if(newRoom.roomType == RoomType.CornerTurnRight) // previousRoom.roomType == RoomType.CornerTurnRight 
+        {
+            if(previousRoom.roomType != RoomType.CornerTurnLeft)
+            {
+                rotation *= Quaternion.Euler(0, 90, 0);
+            }
+            else
+            {
+                rotation *= Quaternion.Euler(0, 180, 0);
+            }
+        }
+        else if(newRoom.roomType == RoomType.CornerTurnLeft)
+        {
+            if(previousRoom.roomType != RoomType.CornerTurnRight)
+            {
+                rotation *= Quaternion.Euler(0, -90, 0);
+            }
+            else
+            {
+                rotation *= Quaternion.Euler(0, 180, 0);
+            }
+        } 
+        else if(newRoom.roomType == RoomType.LongRoom || newRoom.roomType == RoomType.NormalRoom)
+        {
+            if(previousRoom.roomType == RoomType.CornerTurnLeft)
+            {
+                // rotation *= Quaternion.Euler(0, 180, 0);Uni
+            }
+            else if(previousRoom.roomType == RoomType.CornerTurnRight)
+            {
+                // rotation *= Quaternion.Euler(0, 180, 0);
+            }
+        }
+
+        Vector3 offset = rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position);
+        newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position - offset, rotation);
+
+        // if(newRoom.roomType == RoomType.LongRoom)
+        // {
+        //     // Apply the rotation to the newRoom's transform
+        //     // Move the entire new room so that the enter point of the new room aligns with the exit point of the last room
+        //     // newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position - rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position), rotation);
+        //     Vector3 offset = rotation * newRoom.transform.InverseTransformPoint(newRoom.anchorPoint.position);
+        //     newRoom.transform.SetPositionAndRotation(previousRoom.exitPoint.position - offset, rotation);
+        // }
+        // else
+        // {
+        //     newRoom.transform.position = previousRoom.exitPoint.position;
+        // }
+        */
         return newRoom;
     }
 
@@ -187,6 +233,35 @@ public class RunGenerator : MonoBehaviour
     {
         return room.GetComponent<Collider>().bounds.Contains(point);
     }
+
+    private float NearestValidAngle(float angle)
+    {
+        // Find the difference between the angle and each valid angle
+        float diff0 = Mathf.Abs(angle);
+        float diff90 = Mathf.Abs(angle - 90);
+        float diffNeg90 = Mathf.Abs(angle + 90);
+        float diff180 = Mathf.Abs(angle - 180);
+
+        // Return the valid angle with the smallest difference
+        if (diff0 < diff90 && diff0 < diffNeg90 && diff0 < diff180)
+        {
+            return 0;
+        }
+        else if (diff90 < diff0 && diff90 < diffNeg90 && diff90 < diff180)
+        {
+            return 90;
+        }
+        else if (diffNeg90 < diff0 && diffNeg90 < diff90 && diffNeg90 < diff180)
+        {
+            return -90;
+        }
+        else
+        {
+            return 180;
+        }
+    }
+
+
 
     private bool IsOverlapping(Room room1, Room room2)
     {

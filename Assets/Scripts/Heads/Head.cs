@@ -45,7 +45,6 @@ public class Head : MonoBehaviour
             {
                 IsHeadEquipped = true;
             }
-            // TODO: maybe something that says already equipped head..
         }
     }
 

@@ -88,13 +88,12 @@ public class DeathPriestBoss : Enemy
     {
         if(healthStat.statValue <= 0) yield break;
         yield return new WaitForSeconds(enemySpawnRateTime);
-        // TODO: replace position with room bounds checker
         if(troopsSpawned.Count >= enemysMaxSpawned)
         {
             StartCoroutine(SpawnTroops());
             yield break;
         } 
-        Vector3 randOffset = new(UnityEngine.Random.Range(-enemySpawnRadius, enemySpawnRadius), 0, UnityEngine.Random.Range(-enemySpawnRadius, enemySpawnRadius)); // not so far away so no falling off map
+        Vector3 randOffset = new(UnityEngine.Random.Range(-enemySpawnRadius, enemySpawnRadius + 1), 0, UnityEngine.Random.Range(-enemySpawnRadius, enemySpawnRadius + 1)); // not so far away so no falling off map
         Enemy enemySpawned = Instantiate(enemyToSpawnPrefab, transform.position + randOffset, Quaternion.identity).GetComponent<Enemy>();
         troopsSpawned.Add(enemySpawned);
         enemySpawned.OnEnemyDeath += RemoveTroopFromList;
