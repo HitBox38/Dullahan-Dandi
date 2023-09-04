@@ -383,8 +383,8 @@ MonoBehaviour:
   - {fileID: -7868500906145940681, guid: 591467d1acf585a40ba24a4a48a8a222, type: 3}
   - {fileID: -7868500906145940681, guid: cd5b03c25b56ec54eace8cbe3ab31b1a, type: 3}
   bossRoomPrefab: {fileID: 6883983298195531344, guid: 2070bb46b0e1d7c4f83559af4003335a, type: 3}
-  minRoomCount: 4
-  maxRoomCount: 7
+  minRoomCount: 6
+  maxRoomCount: 10
   generationTries: 3
 --- !u!1 &3955079454858992395
 GameObject:

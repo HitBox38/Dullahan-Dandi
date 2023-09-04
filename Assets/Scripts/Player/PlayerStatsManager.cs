@@ -226,7 +226,7 @@ public class PlayerStatsManager : MonoBehaviour
         {
             if(stat.statType == type)
             {
-                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 1, sc.GetCurrentSceneCounter));
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 0, sc.GetCurrentSceneCounter));
             }
         }
         StatsValueCalculator();
@@ -255,7 +255,7 @@ public class PlayerStatsManager : MonoBehaviour
         {
             if(stat.statType == type)
             {
-                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 1, sc.GetCurrentSceneCounter));
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 0, sc.GetCurrentSceneCounter));
             }
         }
         StatsValueCalculator();

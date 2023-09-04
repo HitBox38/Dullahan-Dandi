@@ -10,12 +10,13 @@ public class RoomRewards : MonoBehaviour
     [SerializeField] private GameObject rewardsToSpawn;
 
     private Room room;
-
     private Reward reward;
+    private Transform playerTransform;
 
     private void Awake()
     {
         room = GetComponent<Room>();
+        playerTransform = FindObjectOfType<PlayerMovement>().transform;
     }
 
     private void OnEnable()
@@ -30,8 +31,10 @@ public class RoomRewards : MonoBehaviour
 
     private void PlayerFinishedRoom(Room _)
     {
-        if(reward) return;
-        reward = Instantiate(rewardsToSpawn, room.anchorPoint.position + Vector3.up * 1.5f, Quaternion.identity).GetComponent<Reward>();
+        if(reward || !playerTransform) return;
+        Vector3 ranPosNearPlayer = playerTransform.position + (room.transform.position - playerTransform.position).normalized * 3;
+        ranPosNearPlayer.y = 1.5f;
+        reward = Instantiate(rewardsToSpawn, ranPosNearPlayer, Quaternion.identity).GetComponent<Reward>();
         reward.OnRewardGiven += RewardTaken;
     }
 

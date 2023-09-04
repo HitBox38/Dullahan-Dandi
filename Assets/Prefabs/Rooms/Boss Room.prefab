@@ -139,7 +139,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2701783851184821454}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -466,7 +466,7 @@ MonoBehaviour:
   isFirstRoom: 0
   enemiesToSpawn:
   - {fileID: 6374580974529064012, guid: 5762300edb052934d828238bed10de51, type: 3}
-  minEnemiesToSpawn: 0
+  enemiesToSpawnMultiplier: 0
   maxEnemiesToSpawn: 0
   spawnAreaCollider: {fileID: 4479455851962908210}
   isBossRoom: 1
@@ -484,8 +484,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 23, y: 10, z: 48}
-  m_Center: {x: 0, y: 0, z: 12.5}
+  m_Size: {x: 20, y: 10, z: 45}
+  m_Center: {x: 0, y: 5, z: 12.5}
 --- !u!1 &5639059851162556959
 GameObject:
   m_ObjectHideFlags: 0

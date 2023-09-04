@@ -33,7 +33,7 @@ public class Room : MonoBehaviour
     public bool GetIsBossRoom => isBossRoom;
 
     [SerializeField] private GameObject[] enemiesToSpawn;
-    [SerializeField, Min(1)] private int minEnemiesToSpawn;
+    [SerializeField, Min(1)] private float enemiesToSpawnMultiplier;
     [SerializeField] private int maxEnemiesToSpawn;
     [SerializeField] private BoxCollider spawnAreaCollider;
     [SerializeField] private bool isBossRoom = false;
@@ -42,11 +42,12 @@ public class Room : MonoBehaviour
     private bool didPlayerEnter = false;
     private bool didRoomStart = false;
     private bool didRoomEnded = false;
+    private bool didSpawnEnemies = false;
     private List<Enemy> enemiesSpawned = new();
     private BoxCollider col;
     private List<EnemyStatType> enemyStatModifiers = new();
     private float enemyModifierValue = new();
-
+    private int roomIndex = 1;
     private NavMeshSurface groundSurface;
 
     private void OnEnable()
@@ -63,6 +64,11 @@ public class Room : MonoBehaviour
     {
         enemyStatModifiers = statModifiers;
         enemyModifierValue = modifierValue;
+    }
+
+    public void SetRoomIndex(int index)
+    {
+        if(index > 1) roomIndex = index;
     }
 
     private IEnumerator Start()
@@ -88,7 +94,7 @@ public class Room : MonoBehaviour
 
     private void Update()
     {
-        if (didPlayerEnter && !isBossRoom && didRoomStart)
+        if (didPlayerEnter && !isBossRoom && didRoomStart && didSpawnEnemies)
         {
             if(enemiesSpawned.Count <= 0)
             {
@@ -136,15 +142,20 @@ public class Room : MonoBehaviour
             {
                 StartCoroutine(SpawnEnemies());
             }
-            else if(isBossRoom && !isFirstRoom)
+            else if(isBossRoom)
             {
-                bossEnemy = Instantiate(enemiesToSpawn[0], transform.position + Vector3.up * .2f, Quaternion.identity).GetComponent<Enemy>();
-                bossEnemy.OnEnemyDeath += BossDead;
-                OnPlayerEnterBossRoom?.Invoke(other.transform);
+                StartCoroutine(SpawnBoss(other.transform));
             }
         }
     }
 
+    private IEnumerator SpawnBoss(Transform transform)
+    {
+        bossEnemy = Instantiate(enemiesToSpawn[0], anchorPoint.position + Vector3.up * .2f, Quaternion.identity).GetComponent<Enemy>();
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
+        bossEnemy.OnEnemyDeath += BossDead;
+        OnPlayerEnterBossRoom?.Invoke(transform);
+    }
     private IEnumerator BuildNavMeshDelayed()
     {
         yield return new WaitForSeconds(1);
@@ -164,7 +175,8 @@ public class Room : MonoBehaviour
     private IEnumerator SpawnEnemies()
     {
         yield return new WaitForSeconds(2f);
-        int amount = UnityEngine.Random.Range(minEnemiesToSpawn, maxEnemiesToSpawn);
+        int amount = Mathf.RoundToInt(enemiesToSpawnMultiplier * roomIndex);
+        if(amount >= maxEnemiesToSpawn) amount = maxEnemiesToSpawn;
         didRoomStart = true;
         for(int i = 0; i < amount; i++)
         {
@@ -173,7 +185,7 @@ public class Room : MonoBehaviour
             Vector3 pos = spawnAreaCollider.GetRandomPointInsideCollider();
             Debug.Log($"{gameObject} -> {pos}");
             pos.y = 1.5f;
-            while(Physics.SphereCast(pos, .33f, Vector3.up, out RaycastHit hitInfo, wallsLayers))
+            while(Physics.SphereCast(pos, 1f, Vector3.up, out RaycastHit hitInfo, wallsLayers))
             {
                 pos = spawnAreaCollider.GetRandomPointInsideCollider();
                 yield return null;
@@ -183,6 +195,7 @@ public class Room : MonoBehaviour
             enemy.OnEnemyDeath += EnemyDead;
             OnModifierForEnemy?.Invoke(enemyStatModifiers, enemyModifierValue, enemy);
         }
+        didSpawnEnemies = true;
     }
 
     private Vector3 PositionInBounds()

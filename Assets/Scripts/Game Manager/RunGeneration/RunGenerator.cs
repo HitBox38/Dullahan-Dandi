@@ -74,7 +74,7 @@ public class RunGenerator : MonoBehaviour
                 
                 // instantiate boss room
                 Room bossRoom = PlaceRoom(bossRoomPrefab, instantiatedRooms[^1]);
-
+                bossRoom.SetRoomIndex(i + 1);
                 // foreach (Room room in instantiatedRooms)
                 // {
                 //     if (IsPointOverlapping(room, bossRoom.anchorPoint.position) || IsPointOverlapping(room, bossRoom.enterPoint.position))
@@ -105,6 +105,8 @@ public class RunGenerator : MonoBehaviour
 
             int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
             Room newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
+            newRoom.SetRoomIndex(i + 1);
+
             for(int j = 0; j < generationTries; j++)
             {
                 foreach (Room room in instantiatedRooms)
@@ -114,6 +116,7 @@ public class RunGenerator : MonoBehaviour
                         Destroy(newRoom.gameObject);
                         roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
                         newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
+                        newRoom.SetRoomIndex(i + 1);
                     }
                     else
                     {
@@ -124,6 +127,7 @@ public class RunGenerator : MonoBehaviour
                             Destroy(newRoom.gameObject);
                             roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
                             newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
+                            newRoom.SetRoomIndex(i + 1);
                             Destroy(nextRoom.gameObject);
                         }
                         else
@@ -234,34 +238,32 @@ public class RunGenerator : MonoBehaviour
         return room.GetComponent<Collider>().bounds.Contains(point);
     }
 
-    private float NearestValidAngle(float angle)
-    {
-        // Find the difference between the angle and each valid angle
-        float diff0 = Mathf.Abs(angle);
-        float diff90 = Mathf.Abs(angle - 90);
-        float diffNeg90 = Mathf.Abs(angle + 90);
-        float diff180 = Mathf.Abs(angle - 180);
+    // private float NearestValidAngle(float angle)
+    // {
+    //     // Find the difference between the angle and each valid angle
+    //     float diff0 = Mathf.Abs(angle);
+    //     float diff90 = Mathf.Abs(angle - 90);
+    //     float diffNeg90 = Mathf.Abs(angle + 90);
+    //     float diff180 = Mathf.Abs(angle - 180);
 
-        // Return the valid angle with the smallest difference
-        if (diff0 < diff90 && diff0 < diffNeg90 && diff0 < diff180)
-        {
-            return 0;
-        }
-        else if (diff90 < diff0 && diff90 < diffNeg90 && diff90 < diff180)
-        {
-            return 90;
-        }
-        else if (diffNeg90 < diff0 && diffNeg90 < diff90 && diffNeg90 < diff180)
-        {
-            return -90;
-        }
-        else
-        {
-            return 180;
-        }
-    }
-
-
+    //     // Return the valid angle with the smallest difference
+    //     if (diff0 < diff90 && diff0 < diffNeg90 && diff0 < diff180)
+    //     {
+    //         return 0;
+    //     }
+    //     else if (diff90 < diff0 && diff90 < diffNeg90 && diff90 < diff180)
+    //     {
+    //         return 90;
+    //     }
+    //     else if (diffNeg90 < diff0 && diffNeg90 < diff90 && diffNeg90 < diff180)
+    //     {
+    //         return -90;
+    //     }
+    //     else
+    //     {
+    //         return 180;
+    //     }
+    // }
 
     private bool IsOverlapping(Room room1, Room room2)
     {
