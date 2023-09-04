@@ -33,11 +33,11 @@ public class PlayerDialog : MonoBehaviour
     {
         if(npc)
         {
-            if(_currentNpc)
-            {
-                _currentNpc = null;
-                OnPlayerNPCInteract?.Invoke(null, false);
-            }
+            // if(_currentNpc)
+            // {
+            //     _currentNpc = null;
+            //     OnPlayerNPCInteract?.Invoke(null, false);
+            // }
             _currentNpc = npc;
             OnPlayerNPCInteract?.Invoke(npc, true);
         }

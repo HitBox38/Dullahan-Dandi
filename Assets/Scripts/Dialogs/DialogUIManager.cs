@@ -4,6 +4,7 @@ using UnityEngine;
 using TMPro;
 using DG.Tweening;
 using UnityEngine.UI;
+using Unity.VisualScripting;
 
 public class DialogUIManager : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class DialogUIManager : MonoBehaviour
     private DialogNPC _currentNpc = null;
     private Coroutine typingCoroutine;
     //private string currentlyViewed = "";
-
+    private Tweener textTweener = null;
     private void OnEnable() 
     {
         PlayerDialog.OnPlayerNPCInteract += ToggleDialogUI;
@@ -38,10 +39,10 @@ public class DialogUIManager : MonoBehaviour
         // PlayerInteraction.OnPlayerNearInteraction -= ToggleDialogHUD;
         DialogChoise.OnPlayerChooseAnswer -= SendChoice;
     }
-    
+
     private void SendChoice(Choice choice)
     {
-        if(_currentNpc != null && typingCoroutine == null)
+        if(_currentNpc != null && !textTweener.IsPlaying())
         {
             _currentNpc.PlayerChoose(choice);
             RefreshUI();
@@ -58,10 +59,10 @@ public class DialogUIManager : MonoBehaviour
             _currentNode = null;
             IsTalking = false;
             return; 
-        } 
+        }
+        if(dialogUIParent.activeInHierarchy || _currentNpc != null) return;
         _currentNpc = npc;
         _currentNode = _currentNpc.GetCurrentNode;
-        // _currentNpc.ApproachNpc(); - shouldnt be here??
         IsTalking = true;
         dialogUIParent.SetActive(true);
         SceneController.GameUI = true;
@@ -95,12 +96,13 @@ public class DialogUIManager : MonoBehaviour
     private IEnumerator WaitForPlayerInputToDisplayText(string[] nodeContent)
     {
         ClearChoicesButtons();
-        string additive = "...";
-        dialogNpcText.text = "";
+        string additive = "";
+        dialogNpcText.text = "...";
         yield return new WaitForSeconds(.5f);
         if(nodeContent.Length > 1)
         {
             additive = "";
+            dialogNpcText.text = "";
             for(int i = 0; i < nodeContent.Length; i++)
             {
                 if(i == 0)
@@ -111,35 +113,46 @@ public class DialogUIManager : MonoBehaviour
                 if(i < nodeContent.Length)
                 {
                     additive += '\n' + "...";
-                    dialogNpcText.DOText(additive, typingTime * additive.Length);
+                    textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
+                    bool skipped2 = false;
+                    textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped2) { textTweener.Complete(); skipped2 = true; }});
+                    while(!skipped2)
+                    {
+                        if(!textTweener.IsActive()) break;
+                        npcTextScrollRect.verticalNormalizedPosition = 0;
+                        yield return new WaitForSeconds(.1f);
+                    }
                 }
-                while(!InputManager.AnyKey)
-                {
-                    yield return new WaitForEndOfFrame(); // wait for input
-                }
-                // additive += '\n' + nodeContent[i];
-                yield return new WaitForSeconds(.25f);
                 dialogNpcText.text = "";
-                yield return new WaitForSeconds(.25f);
                 additive = nodeContent[i];
-                dialogNpcText.DOText(additive, typingTime * additive.Length);
-                yield return new WaitForSeconds(.5f);
-                npcTextScrollRect.verticalNormalizedPosition = 0;
-                yield return new WaitForSeconds(typingTime * additive.Length - .5f);
+                textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
+                bool skipped = false;
+                textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped) { textTweener.Complete(); skipped = true; }});
+                while(!skipped)
+                {
+                    if(!textTweener.IsActive()) break;
+                    npcTextScrollRect.verticalNormalizedPosition = 0;
+                    yield return new WaitForSeconds(.1f);
+                }
             }            
         }
-        else if(nodeContent.Length > 0)
+        else if(nodeContent.Length == 1)
         {
             additive = nodeContent[0];
-            dialogNpcText.DOText(additive, typingTime * additive.Length);
-            yield return new WaitForSeconds(.5f);
-            npcTextScrollRect.verticalNormalizedPosition = 0;
-            yield return new WaitForSeconds(typingTime * additive.Length - .5f);
+            textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
+            bool skipped = false;
+            textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped) { textTweener.Complete(); skipped = true; }});
+            while(!skipped)
+            {
+                if(!textTweener.IsActive()) break;
+                npcTextScrollRect.verticalNormalizedPosition = 0;
+                yield return new WaitForSeconds(.1f); // wait for input
+            }
         }
-        StartCoroutine(CreateChoicesButtons());
+        if(dialogChoisesParent.childCount <= 0) StartCoroutine(CreateChoicesButtons());
     }   
 
-    public void RefreshUI()
+    private void RefreshUI()
     {
         if(_currentNpc != null)
         {
@@ -155,8 +168,8 @@ public class DialogUIManager : MonoBehaviour
 
             nameNpcText.text = _currentNpc.GetNpcName;
 
-            StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
+            if(textTweener == null) StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
+            if(textTweener != null && !textTweener.IsActive()) StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
         } 
     }
-
 }
