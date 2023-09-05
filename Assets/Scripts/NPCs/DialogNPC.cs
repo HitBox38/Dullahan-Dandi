@@ -33,17 +33,17 @@ public class DialogNPC : MonoBehaviour
 
     private void Awake()
     {
-        PlayerDataManager.OnGameLoadedPlayerData += LoadDataToNPC;
-        PlayerDataManager.OnGameLoadedNewScene += LoadDataToNPC;
+        PlayerDataManager.OnGameLoadedDialogsData += LoadDataToNPC;
+        PlayerDataManager.OnGameLoadedNewSceneDialogs += LoadDataToNPC;
     }
 
     private void OnDestroy()
     {
-        PlayerDataManager.OnGameLoadedPlayerData -= LoadDataToNPC;
-        PlayerDataManager.OnGameLoadedNewScene -= LoadDataToNPC;
+        PlayerDataManager.OnGameLoadedDialogsData -= LoadDataToNPC;
+        PlayerDataManager.OnGameLoadedNewSceneDialogs -= LoadDataToNPC;
     }
 
-    private void LoadDataToNPC(PlayerData data)
+    private void LoadDataToNPC(DialogsData data)
     {
         if(_currentNode != null) return;
         if(data.allPlayerChoices != null)
@@ -105,6 +105,7 @@ public class DialogNPC : MonoBehaviour
         _dialogJson = dialogsDataHolder.dialogsJsons[index];
         _currentDialog = GetDialogData(_dialogJson.text);
         _currentNode ??= DialogSystem.GetFirstNode(_currentDialog);
+        lastNode = false;
     }
 
     private DialogData GetDialogData(string json)

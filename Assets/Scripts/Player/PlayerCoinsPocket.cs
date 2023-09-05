@@ -13,7 +13,7 @@ public class PlayerCoinsPocket : MonoBehaviour
     {
         // TODO add an event to remove coins
         RunsManager.OnPlayerWonRun += CoinsGainFromRun;
-        PlayerDataManager.OnGameLoadedNewScene += LoadCoinsData;
+        PlayerDataManager.OnGameLoadedNewSceneData += LoadCoinsData;
         PlayerDataManager.OnGameLoadedPlayerData += LoadCoinsData;
         Reward.OnRewardGiveGold += CoinsGainFromRoomRewards;
     }
@@ -21,7 +21,7 @@ public class PlayerCoinsPocket : MonoBehaviour
     private void OnDestroy()
     {
         RunsManager.OnPlayerWonRun -= CoinsGainFromRun;
-        PlayerDataManager.OnGameLoadedNewScene -= LoadCoinsData;
+        PlayerDataManager.OnGameLoadedNewSceneData -= LoadCoinsData;
         PlayerDataManager.OnGameLoadedPlayerData -= LoadCoinsData;
         Reward.OnRewardGiveGold -= CoinsGainFromRoomRewards;
     }

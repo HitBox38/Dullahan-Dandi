@@ -45,7 +45,7 @@ public class HeadStorage : MonoBehaviour
     private void OnEnable()
     {
         PlayerDataManager.OnGameLoadedPlayerData += AddHeadsFromData;
-        PlayerDataManager.OnGameLoadedNewScene += AddHeadsFromData;
+        PlayerDataManager.OnGameLoadedNewSceneData += AddHeadsFromData;
         DialogNPC.OnNpcGiveHead += AddHeadToCollection;
         storageUI.OnHeadSelected += EquipHead;
     }
@@ -53,7 +53,7 @@ public class HeadStorage : MonoBehaviour
     private void OnDisable()
     {
         PlayerDataManager.OnGameLoadedPlayerData -= AddHeadsFromData;
-        PlayerDataManager.OnGameLoadedNewScene -= AddHeadsFromData;
+        PlayerDataManager.OnGameLoadedNewSceneData -= AddHeadsFromData;
         DialogNPC.OnNpcGiveHead -= AddHeadToCollection;
         storageUI.OnHeadSelected -= EquipHead;
     }

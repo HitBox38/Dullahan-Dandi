@@ -14,6 +14,7 @@ public class InputManager : MonoBehaviour
     private InputAction interactInputAction;
     private InputAction headUseInputAction;
     private InputAction lookingInputAction;
+    private InputAction pauseGameInputAction;
 
     private Vector2 moveInput2 = Vector2.zero;
     private Vector3 moveInput3 = Vector3.zero;
@@ -28,6 +29,7 @@ public class InputManager : MonoBehaviour
     public static event Action<bool> OnAttackInput;
     public static event Action<bool> OnHeadUseInput;
     public static event Action<Vector3> OnLookInput;
+    public static event Action OnPauseGameInput;
 
     public static bool AnyKey;
 
@@ -44,6 +46,7 @@ public class InputManager : MonoBehaviour
         interactInputAction = playerInput.Player.Interact;
         headUseInputAction = playerInput.Player.HeadUse;
         lookingInputAction = playerInput.Player.Looking;
+        pauseGameInputAction = playerInput.Player.PauseGame;
         // enabling all of them
         moveInputAction.Enable();
         attackInputAction.Enable();
@@ -51,6 +54,7 @@ public class InputManager : MonoBehaviour
         interactInputAction.Enable();
         headUseInputAction.Enable();
         lookingInputAction.Enable();
+        pauseGameInputAction.Enable();
 
         StartCoroutine(LookInput());
 
@@ -58,6 +62,7 @@ public class InputManager : MonoBehaviour
         dashInputAction.performed += Dash;
         attackInputAction.performed += Attack;
         headUseInputAction.performed += HeadUse;
+        pauseGameInputAction.performed += PauseGame;
     }
 
     private void OnDisable()
@@ -66,6 +71,7 @@ public class InputManager : MonoBehaviour
         dashInputAction.performed -= Dash;
         attackInputAction.performed -= Attack;
         headUseInputAction.performed -= HeadUse;
+        pauseGameInputAction.performed -= PauseGame;
 
         // disable every inputAction
         moveInputAction.Disable();
@@ -74,6 +80,7 @@ public class InputManager : MonoBehaviour
         interactInputAction.Disable();
         headUseInputAction.Disable();
         lookingInputAction.Disable();
+        pauseGameInputAction.Disable();
     }
 
     private void Update()
@@ -136,5 +143,10 @@ public class InputManager : MonoBehaviour
     private void HeadUse(InputAction.CallbackContext context)
     {
         OnHeadUseInput?.Invoke(headUseInputAction.WasReleasedThisFrame());
+    }
+
+    private void PauseGame(InputAction.CallbackContext context)
+    {
+        OnPauseGameInput?.Invoke();
     }
 }

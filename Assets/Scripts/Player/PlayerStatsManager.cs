@@ -81,7 +81,7 @@ public class PlayerStatsManager : MonoBehaviour
     {
         // events
         PlayerDataManager.OnGameLoadedPlayerData += LoadStats;
-        PlayerDataManager.OnGameLoadedNewScene += LoadStats;
+        PlayerDataManager.OnGameLoadedNewSceneData += LoadStats;
         DialogNPC.OnNpcGiveBlessing += PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer += GameRunsModifierEffectPlayer;
         StatueAblities.OnPassiveEffect += HeadPassiveEffectPlayer;
@@ -93,7 +93,7 @@ public class PlayerStatsManager : MonoBehaviour
     private void OnDestroy()
     {
         PlayerDataManager.OnGameLoadedPlayerData -= LoadStats;
-        PlayerDataManager.OnGameLoadedNewScene -= LoadStats;
+        PlayerDataManager.OnGameLoadedNewSceneData -= LoadStats;
         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer -= GameRunsModifierEffectPlayer;
         StatueAblities.OnPassiveEffect -= HeadPassiveEffectPlayer;

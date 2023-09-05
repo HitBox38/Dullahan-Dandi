@@ -37,6 +37,7 @@ public class SceneController : MonoBehaviour
         BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
+        PauseMenu.OnGameRestart += MoveToHamletScene;
     }
 
     private void OnDisable()
@@ -45,6 +46,7 @@ public class SceneController : MonoBehaviour
         BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet -= MoveToHamletScene;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
+        PauseMenu.OnGameRestart -= MoveToHamletScene;
     }
 
     private void MoveToBattleScene(BountySO bounty)

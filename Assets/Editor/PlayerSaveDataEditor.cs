@@ -11,13 +11,15 @@ public class PlayerSaveDataEditor : Editor
     #if UNITY_EDITOR
 
     private SerializedProperty folderProperty;
-    private SerializedProperty fileProperty;
+    private SerializedProperty dataFileProperty;
+    private SerializedProperty dialogsFileProperty;
     
     private void OnEnable()
     {
         // Initialize the SerializedProperty
         folderProperty = serializedObject.FindProperty("saveDataFolder");
-        fileProperty = serializedObject.FindProperty("saveDataFile");
+        dataFileProperty = serializedObject.FindProperty("saveDataFile");
+        dialogsFileProperty = serializedObject.FindProperty("saveDialogsFile");
     }
 
     public override void OnInspectorGUI()
@@ -30,14 +32,22 @@ public class PlayerSaveDataEditor : Editor
         {
             // Update the serialized object
             string saveDataFolder = folderProperty.stringValue;
-            string saveDataFile = fileProperty.stringValue;
-            string path = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;// the path to the save file
-            if(File.Exists(path)) 
+            string saveDataFile = dataFileProperty.stringValue;
+            string saveDialogsFile = dialogsFileProperty.stringValue;
+            string pathToData = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;// the path to the save file
+            string pathToDialogs = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDialogsFile;// the path to the save file
+            if(File.Exists(pathToData)) 
             {
-                File.Delete(path); // delete the save file
-                Debug.Log($"Deleted file in -> {path}");
+                File.Delete(pathToData); // delete the save file
+                Debug.Log($"Deleted file in -> {pathToData}");
             }
-            else Debug.LogWarning("No save file was found!");
+            else Debug.LogWarning("No saved Data file was found!");
+            if(File.Exists(pathToDialogs)) 
+            {
+                File.Delete(pathToDialogs); // delete the save file
+                Debug.Log($"Deleted file in -> {pathToDialogs}");
+            }
+            else Debug.LogWarning("No saved Dialogs file was found!");
         }
     }
 

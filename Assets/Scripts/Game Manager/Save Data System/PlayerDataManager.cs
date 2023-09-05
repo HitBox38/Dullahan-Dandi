@@ -6,19 +6,28 @@ using UnityEngine;
 using System;
 
 [System.Serializable]
+public class DialogsData
+{
+    public List<PlayerChoicesData> allPlayerChoices;
+    public DialogsData(List<PlayerChoicesData> allChoices)
+    {
+        allPlayerChoices = allChoices;
+    }
+}
+
+[System.Serializable]
 public class PlayerData
 {
     // can have more depending on coinage and battle stuff
-    public List<PlayerChoicesData> allPlayerChoices;
+    //public List<PlayerChoicesData> allPlayerChoices;
     public List<PlayerStat> allPlayerStats;
     public int loginCount;
     public int playerCoins;
     public List<string> collectedHeads;
     public string equippedHead;
 
-    public PlayerData(List<PlayerChoicesData> allChoices, int count)
+    public PlayerData(int count) // (List<PlayerChoicesData> allChoices, int count)
     {
-        allPlayerChoices = allChoices;
         loginCount = count;
     }
 }
@@ -49,20 +58,25 @@ public class PlayerDataManager : MonoBehaviour
     [SerializeField] private string password = "ENTER RANDOM";
     [SerializeField] private string saveDataFolder = "Saved_Data";
     [SerializeField] private string saveDataFile = "save_l01.sav";
+    [SerializeField] private string saveDialogsFile = "save_l02.sav";
     [SerializeField] private float recieverLoadDelay = .2f;
     
     public float GetRecieverLoadDelay => recieverLoadDelay;
 
     public SceneController GetSceneController => sc;
 
-    private string path;
+    private string pathToDataFile;
+    private string pathToDialogsFile;
     private int loginCounter = 0;
     private bool firstLogin = true;
     private SceneController sc;
     private PlayerData savedPlayerData = null;
+    private DialogsData savedDialogsData = null;
 
     public static event Action<PlayerData> OnGameLoadedPlayerData;
-    public static event Action<PlayerData> OnGameLoadedNewScene;
+    public static event Action<DialogsData> OnGameLoadedDialogsData;
+    public static event Action<PlayerData> OnGameLoadedNewSceneData;
+    public static event Action<DialogsData> OnGameLoadedNewSceneDialogs;
 
     public static PlayerDataManager Instance;
 
@@ -128,7 +142,8 @@ public class PlayerDataManager : MonoBehaviour
     {
         yield return new WaitForSeconds(.05f);
         Debug.Log("Loading Data between scenes");
-        OnGameLoadedNewScene?.Invoke(savedPlayerData);
+        OnGameLoadedNewSceneData?.Invoke(savedPlayerData);
+        OnGameLoadedNewSceneDialogs?.Invoke(savedDialogsData);
     }
 
     private void PlayerStatSaveData(List<PlayerStat> stats)
@@ -145,10 +160,12 @@ public class PlayerDataManager : MonoBehaviour
         SaveData();
     }
 
-    private void DeleteSaveFile()
+    public void DeleteSaveFile()
     {
-        if(File.Exists(path)) File.Delete(path);
-        else Debug.LogWarning("No save file was found!");
+        if(File.Exists(pathToDataFile)) File.Delete(pathToDataFile);
+        else Debug.LogWarning("No save Data file was found!");
+        if(File.Exists(pathToDialogsFile)) File.Delete(pathToDialogsFile);
+        else Debug.LogWarning("No save Dialogs file was found!");
     }
 
     private void Start()
@@ -158,48 +175,78 @@ public class PlayerDataManager : MonoBehaviour
 
     private void InitializeData()
     {
-        path = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;
+        pathToDataFile = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDataFile;
+        pathToDialogsFile = Application.persistentDataPath + "/" + saveDataFolder + "/" + saveDialogsFile;
 
-        Debug.Log("Save Data Location -> " + path);
+        Debug.Log("Save Data Location -> " + pathToDataFile);
+        Debug.Log("Save Dialogs Location -> " + pathToDialogsFile);
 
-        if(File.Exists(path))
+        if(File.Exists(pathToDataFile) && File.Exists(pathToDialogsFile))
         {
             LoadData();
+            LoadDialogsData();
             loginCounter = savedPlayerData.loginCount + 1;
             savedPlayerData.loginCount = loginCounter;
             Debug.Log($"You have started the game {loginCounter} times" );
         }
         else 
         {
-            if(!Directory.Exists(Path.GetDirectoryName(path))) Directory.CreateDirectory(Path.GetDirectoryName(path));
+            if(!Directory.Exists(Path.GetDirectoryName(pathToDataFile))) Directory.CreateDirectory(Path.GetDirectoryName(pathToDataFile));
             InitializeSaveDataFile();
+            InitializeSaveDialogsFile();
         }
     }
 
     private void InitializeSaveDataFile()
     {
-        savedPlayerData = new(new(), loginCounter);
+        savedPlayerData = new(loginCounter);
         string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
-        File.WriteAllText(path, dataToSave);
+        File.WriteAllText(pathToDataFile, dataToSave);
         Debug.Log("SAVED DATA");
+    }
+
+    private void InitializeSaveDialogsFile()
+    {
+        savedDialogsData = new(new());
+        string dialogsToSave = JsonConvert.SerializeObject(savedDialogsData);
+        dialogsToSave = DecryptionConverterData(dialogsToSave);
+        File.WriteAllText(pathToDialogsFile, dialogsToSave);
+        Debug.Log("SAVED DIALOGS");
     }
 
     private void LoadData()
     {
-        string dataToLoad = File.ReadAllText(path);
+        string dataToLoad = File.ReadAllText(pathToDataFile);
         dataToLoad = DecryptionConverterData(dataToLoad);
         savedPlayerData = JsonConvert.DeserializeObject<PlayerData>(dataToLoad);
         Debug.Log("LOADED DATA");
         OnGameLoadedPlayerData?.Invoke(savedPlayerData);
     }
 
+    private void LoadDialogsData()
+    {
+        string dataToLoad = File.ReadAllText(pathToDialogsFile);
+        dataToLoad = DecryptionConverterData(dataToLoad);
+        savedDialogsData = JsonConvert.DeserializeObject<DialogsData>(dataToLoad);
+        Debug.Log("LOADED DIALOGS");
+        OnGameLoadedDialogsData?.Invoke(savedDialogsData);
+    }
+
     private void SaveData()
     {
         string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
-        File.WriteAllText(path, dataToSave);
+        File.WriteAllText(pathToDataFile, dataToSave);
         Debug.Log("ADDED DATA TO SAVE");    
+    }
+
+    private void SaveDialogs()
+    {
+        string dialogsToSave = JsonConvert.SerializeObject(savedDialogsData);
+        dialogsToSave = DecryptionConverterData(dialogsToSave);
+        File.WriteAllText(pathToDialogsFile, dialogsToSave);
+        Debug.Log("ADDED DIALOGS TO SAVE");
     }
 
     private void AddNpcDataToSave()
@@ -208,25 +255,24 @@ public class PlayerDataManager : MonoBehaviour
         for(int i = 0; i < toAdd.Count; i++)
         {
             PlayerChoicesData newChoiceData = toAdd[i];
-            for (int j = 0; j < savedPlayerData.allPlayerChoices.Count; j++)
+            for (int j = 0; j < savedDialogsData.allPlayerChoices.Count; j++)
             {
-                PlayerChoicesData oldChoiceData = savedPlayerData.allPlayerChoices[j];
+                PlayerChoicesData oldChoiceData = savedDialogsData.allPlayerChoices[j];
                 if(newChoiceData.NpcName == oldChoiceData.NpcName)
                 {
                     if(newChoiceData != oldChoiceData)
                     {
-                        savedPlayerData.allPlayerChoices[j] = newChoiceData;
+                        savedDialogsData.allPlayerChoices[j] = newChoiceData;
                     }
                 }
             }
-            if(savedPlayerData.allPlayerChoices.Contains(newChoiceData))
+            if(savedDialogsData.allPlayerChoices.Contains(newChoiceData))
             {
                 toAdd.Remove(newChoiceData);
             }
         }
-        savedPlayerData.allPlayerChoices.AddRange(toAdd);
-        Debug.Log("Dialogs saved!");
-        SaveData();
+        savedDialogsData.allPlayerChoices.AddRange(toAdd);
+        SaveDialogs();
     }
 
     private List<PlayerChoicesData> GetAllChoices() // to be changed with npc manager getter

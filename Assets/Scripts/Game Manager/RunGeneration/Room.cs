@@ -181,13 +181,12 @@ public class Room : MonoBehaviour
         for(int i = 0; i < amount; i++)
         {
             int index = UnityEngine.Random.Range(0, enemiesToSpawn.Length);
-            // Vector3 pos = PositionInBounds(); old method
             Vector3 pos = spawnAreaCollider.GetRandomPointInsideCollider();
-            Debug.Log($"{gameObject} -> {pos}");
             pos.y = 1.5f;
-            while(Physics.SphereCast(pos, 1f, Vector3.up, out RaycastHit hitInfo, wallsLayers))
+            while(Physics.OverlapSphere(pos, 1, wallsLayers).Length > 0)
             {
                 pos = spawnAreaCollider.GetRandomPointInsideCollider();
+                pos.y = 1.5f;
                 yield return null;
             }
             Enemy enemy = Instantiate(enemiesToSpawn[index], pos, Quaternion.identity).GetComponent<Enemy>();
