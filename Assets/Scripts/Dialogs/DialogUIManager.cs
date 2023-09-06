@@ -1,10 +1,8 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using DG.Tweening;
 using UnityEngine.UI;
-using Unity.VisualScripting;
 
 public class DialogUIManager : MonoBehaviour
 {
@@ -97,7 +95,7 @@ public class DialogUIManager : MonoBehaviour
     {
         ClearChoicesButtons();
         string additive = "";
-        dialogNpcText.text = "...";
+        dialogNpcText.text = "";
         yield return new WaitForSeconds(.5f);
         if(nodeContent.Length > 1)
         {
@@ -108,7 +106,7 @@ public class DialogUIManager : MonoBehaviour
                 if(i == 0)
                 {
                     additive = nodeContent[i];
-                    continue;
+                    // continue;
                 }
                 if(i < nodeContent.Length)
                 {
@@ -118,11 +116,12 @@ public class DialogUIManager : MonoBehaviour
                     textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped2) { textTweener.Complete(); skipped2 = true; }});
                     while(!skipped2)
                     {
-                        if(!textTweener.IsActive()) break;
+                        // if(!textTweener.IsActive()) break;
                         npcTextScrollRect.verticalNormalizedPosition = 0;
                         yield return new WaitForSeconds(.1f);
                     }
                 }
+                yield return StartCoroutine(WaitForAnyKey());
                 dialogNpcText.text = "";
                 additive = nodeContent[i];
                 textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
@@ -130,7 +129,7 @@ public class DialogUIManager : MonoBehaviour
                 textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped) { textTweener.Complete(); skipped = true; }});
                 while(!skipped)
                 {
-                    if(!textTweener.IsActive()) break;
+                    // if(!textTweener.IsActive()) break;
                     npcTextScrollRect.verticalNormalizedPosition = 0;
                     yield return new WaitForSeconds(.1f);
                 }
@@ -144,13 +143,24 @@ public class DialogUIManager : MonoBehaviour
             textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped) { textTweener.Complete(); skipped = true; }});
             while(!skipped)
             {
-                if(!textTweener.IsActive()) break;
+                // if(!textTweener.IsActive()) break;
                 npcTextScrollRect.verticalNormalizedPosition = 0;
                 yield return new WaitForSeconds(.1f); // wait for input
             }
         }
         if(dialogChoisesParent.childCount <= 0) StartCoroutine(CreateChoicesButtons());
     }   
+
+    private IEnumerator WaitForAnyKey()
+    {
+        bool pressed = false;
+        yield return new WaitForSeconds(.66f);
+        while(!pressed)
+        {
+            if(InputManager.AnyKey) pressed = true;
+            yield return new WaitForEndOfFrame();
+        }
+    }
 
     private void RefreshUI()
     {

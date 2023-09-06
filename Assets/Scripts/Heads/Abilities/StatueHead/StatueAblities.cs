@@ -18,6 +18,7 @@ public class StatueAblities : HeadAbilityBase
     [SerializeField] private List<PlayerStatsType> statsToEffect;
     [Header("Active Ability")]
     [SerializeField] private float throwBasePowerUpDirectionMultiplier = .5f;
+    [SerializeField] private float minThowingPowerMagnitude = 4;
     [SerializeField] private float thrownReturnSpeed = 1.5f;
     [SerializeField] private float aimAssistRotationSpeed = 60;
     [SerializeField] private Transform pointerArrowImageParent;
@@ -81,6 +82,7 @@ public class StatueAblities : HeadAbilityBase
             col.isTrigger = false;
             Vector3 dirToThrow = _lookingInput;
             dirToThrow.y = 0;
+            if(dirToThrow.magnitude < minThowingPowerMagnitude) dirToThrow *= 5;
             rb.velocity = dirToThrow * activeAbilityPower + Vector3.up * throwBasePowerUpDirectionMultiplier;
             drawAimAssist = false;
             isThrown = true;
@@ -108,9 +110,9 @@ public class StatueAblities : HeadAbilityBase
             // Debug.DrawLine(start, start + _lookingInput, Color.white);
 
             // Calculate the rotation direction
-            Vector3 rotationDirection = Vector3.RotateTowards(pointerArrowImageParent.forward, dirToThrow, aimAssistRotationSpeed * Time.deltaTime, 0.0f);
-
-            pointerArrowImageParent.rotation = Quaternion.LookRotation(rotationDirection);
+            Vector3 rotationDirectionForward = Vector3.RotateTowards(pointerArrowImageParent.forward, dirToThrow, aimAssistRotationSpeed * Time.deltaTime, 0.0f);
+            Vector3 rotationDirectionUpward = Vector3.RotateTowards(pointerArrowImageParent.up, -Camera.main.transform.forward, aimAssistRotationSpeed * Time.deltaTime, 0.0f);
+            pointerArrowImageParent.rotation = Quaternion.LookRotation(rotationDirectionForward, rotationDirectionUpward);
         }
         else if(pointerArrowImageParent.gameObject.activeInHierarchy)
         {

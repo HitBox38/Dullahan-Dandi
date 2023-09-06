@@ -162,6 +162,7 @@ MonoBehaviour:
   activeStartTime: 2
   statsToEffect: 0300000000000000
   throwBasePowerUpDirectionMultiplier: -10
+  minThowingPowerMagnitude: 0.2
   thrownReturnSpeed: 10
   aimAssistRotationSpeed: 120
   pointerArrowImageParent: {fileID: 446266855566964615}

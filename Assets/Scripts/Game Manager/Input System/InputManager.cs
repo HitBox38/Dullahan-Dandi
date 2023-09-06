@@ -1,9 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
-using UnityEditor.SearchService;
 
 public class InputManager : MonoBehaviour
 {
@@ -36,6 +34,7 @@ public class InputManager : MonoBehaviour
     private void Awake()
     {
         playerInput = new InputSystemActions();
+        Cursor.lockState = CursorLockMode.Confined;
     }
 
     private void OnEnable()
