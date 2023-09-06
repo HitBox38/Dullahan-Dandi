@@ -96,6 +96,7 @@ public class DialogUIManager : MonoBehaviour
         ClearChoicesButtons();
         string additive = "";
         dialogNpcText.text = "";
+
         yield return new WaitForSeconds(.5f);
         if(nodeContent.Length > 1)
         {
@@ -114,7 +115,7 @@ public class DialogUIManager : MonoBehaviour
                     textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
                     bool skipped2 = false;
                     textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped2) { textTweener.Complete(); skipped2 = true; }});
-                    while(!skipped2)
+                    while(textTweener.IsActive())
                     {
                         // if(!textTweener.IsActive()) break;
                         npcTextScrollRect.verticalNormalizedPosition = 0;
@@ -127,7 +128,7 @@ public class DialogUIManager : MonoBehaviour
                 textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
                 bool skipped = false;
                 textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped) { textTweener.Complete(); skipped = true; }});
-                while(!skipped)
+                while(textTweener.IsActive())
                 {
                     // if(!textTweener.IsActive()) break;
                     npcTextScrollRect.verticalNormalizedPosition = 0;
@@ -141,7 +142,7 @@ public class DialogUIManager : MonoBehaviour
             textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
             bool skipped = false;
             textTweener.OnUpdate(() => { if(InputManager.AnyKey && !skipped) { textTweener.Complete(); skipped = true; }});
-            while(!skipped)
+            while(textTweener.IsActive())
             {
                 // if(!textTweener.IsActive()) break;
                 npcTextScrollRect.verticalNormalizedPosition = 0;
@@ -178,8 +179,8 @@ public class DialogUIManager : MonoBehaviour
 
             nameNpcText.text = _currentNpc.GetNpcName;
 
-            if(textTweener == null) StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
-            if(textTweener != null && !textTweener.IsActive()) StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
+            if(textTweener == null || !textTweener.IsActive()) StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
+            //if(textTweener != null && !textTweener.IsActive()) StartCoroutine(WaitForPlayerInputToDisplayText(entireNodeContent));
         } 
     }
 }
