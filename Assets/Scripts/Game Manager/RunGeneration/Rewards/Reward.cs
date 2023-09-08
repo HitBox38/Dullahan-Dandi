@@ -62,14 +62,13 @@ public class Reward : MonoBehaviour
             {
                 case TypeOfReward.EssenceShard:
                     essenceShardMenuTransform.gameObject.SetActive(true);
-                    SceneController.GameUI = true;
                     break;
                 case TypeOfReward.TrappedFairies:
                     trappedFairiesMenuTransform.gameObject.SetActive(true);
                     break;
                 case TypeOfReward.GoldCache:
                     goldCacheMenuTransform.gameObject.SetActive(true);
-                    goldCacheButton.anchoredPosition = goldCacheMenuTransform.GetComponent<RectTransform>().GetRandomPositionInRectTransform();
+                    goldCacheButton.anchoredPosition = goldCacheMenuTransform.GetComponent<RectTransform>().GetRandomPositionInRectTransform(4);
                     break;
             }
         }
@@ -77,7 +76,6 @@ public class Reward : MonoBehaviour
         {
             essenceShardMenuTransform.gameObject.SetActive(false);
             trappedFairiesMenuTransform.gameObject.SetActive(false);
-            SceneController.GameUI = false;
         }
     }
 

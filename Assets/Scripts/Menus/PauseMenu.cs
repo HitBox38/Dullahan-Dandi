@@ -22,6 +22,7 @@ public class PauseMenu : MonoBehaviour
 
     private void TogglePauseMenu()
     {
+        if(SceneController.GameUI) return;
         if(isMenuActive)
         {
             isMenuActive = false;

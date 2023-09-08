@@ -39,11 +39,11 @@ public static class Helpers
         return boxCollider.transform.TransformPoint( point );
     }
 
-    public static Vector2 GetRandomPositionInRectTransform(this RectTransform parent)
+    public static Vector2 GetRandomPositionInRectTransform(this RectTransform parent, int multiplier)
     {
         float rectWidth = (parent.anchorMax.x - parent.anchorMin.x)*Screen.width;
         float rectHeight =(parent.anchorMax.y - parent.anchorMin.y)*Screen.height;
-        Vector2 extents = new Vector2(rectWidth, rectHeight) / 2;
+        Vector2 extents = new Vector2(rectWidth, rectHeight) / multiplier;
         Vector2 point = new(
             UnityEngine.Random.Range( -extents.x, extents.x ),
             UnityEngine.Random.Range( -extents.y, extents.y )

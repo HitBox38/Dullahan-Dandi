@@ -171,6 +171,7 @@ public class PlayerAttack : MonoBehaviour
         }
         DidQuickAttack = false;
         DidStrongAttack = false;
+        attackAnimator.gameObject.SetActive(false);
     }
 
     private IEnumerator StrongAttackCounter()
@@ -180,7 +181,7 @@ public class PlayerAttack : MonoBehaviour
             yield return new WaitForFixedUpdate();
             _strongAttackCounter += Time.fixedDeltaTime;
         }
-        
+        attackAnimator.gameObject.SetActive(false);
     }
 
     private IEnumerator StopAttackCombo()
@@ -189,6 +190,7 @@ public class PlayerAttack : MonoBehaviour
         _currentAttackCombo = 0;
         OnAttackNeedColliderChange?.Invoke(false); // combo stops shrink to normal
         attackComboStopCoroutine = null;
+        
     }
 
     private IEnumerator AttackReload()
@@ -203,13 +205,13 @@ public class PlayerAttack : MonoBehaviour
         attackAnimator.gameObject.SetActive(true);
         switch(id)
         {
-            case 0:
+            case 1:
                 attackAnimator.Play("WhipAttack1", 0);
                 break;
-            case 1:
+            case 2:
                 attackAnimator.Play("WhipAttack2", 0);
                 break;
-            case 2:
+            case 3:
                 attackAnimator.Play("WhipAttack3", 0);
                 break;
         }
@@ -217,7 +219,6 @@ public class PlayerAttack : MonoBehaviour
         {
             yield return new WaitForEndOfFrame();
         }
-        attackAnimator.gameObject.SetActive(false);
     }
 
     private bool AnimationHasFinished()

@@ -21,17 +21,20 @@ public class PlayerInteraction : MonoBehaviour
     private void Awake()
     {
         InputManager.OnInteractInput += InteractInput;
+        InputManager.OnPauseGameInput += ExitAllMenus;
     }
 
     private void OnDestroy()
     {
         InputManager.OnInteractInput -= InteractInput;
+        InputManager.OnPauseGameInput -= ExitAllMenus;
     }
 
     private void InteractInput()
     {
         if (NearInteraction) 
             {
+                SceneController.GameUI = true;
                 if (interactScanner[0].gameObject.TryGetComponent<DialogNPC>(out DialogNPC npc))
                 {
                     OnPlayerInteractWithNPC?.Invoke(npc);
@@ -67,7 +70,6 @@ public class PlayerInteraction : MonoBehaviour
         else if (interactionHud.activeInHierarchy && !activated)
         {
             interactionHud.SetActive(false);
-            SceneController.GameUI = false;
         }
     }
 
@@ -95,7 +97,23 @@ public class PlayerInteraction : MonoBehaviour
                 OnPlayerInteractWithBountyBoard?.Invoke(false);
                 OnPlayerInteractWithHeadStorage?.Invoke(false);
                 OnPlayerInteractWithRoomReward?.Invoke(false);
+                SceneController.GameUI = false;
             }
+        }
+    }
+
+    private void ExitAllMenus()
+    {
+        if(NearInteraction)
+        {
+            NearInteraction = false;
+            // OnPlayerNearInteraction?.Invoke(NearInteraction);
+            ToggleDialogHUD(false);
+            OnPlayerInteractWithNPC?.Invoke(null);
+            OnPlayerInteractWithBountyBoard?.Invoke(false);
+            OnPlayerInteractWithHeadStorage?.Invoke(false);
+            OnPlayerInteractWithRoomReward?.Invoke(false);
+            SceneController.GameUI = false;
         }
     }
 }

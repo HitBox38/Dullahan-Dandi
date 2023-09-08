@@ -7,7 +7,9 @@ public class PumkinHeadAbilites : HeadAbilityBase
 {
     private event Action OnEnableHead;
 
-    public static Action<float> OnGivePlayerHealth;
+    public static event Action<float> OnGivePlayerHealth;
+
+    public static event Action<Enemy, Vector3> OnPumkinHit;
 
     [Space(10)]
     [Header("Skull Head Properties")]
@@ -17,6 +19,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
     [SerializeField] private float maxColliderRadius = 2;
     [SerializeField] private float startColliderRadius = .1f;
     [SerializeField] private GameObject abilityCollider;
+    [SerializeField] private LayerMask enemiesLayer;
 
     private Coroutine activeCoroutine = null;
     private float vinesActiveTime = 0;
@@ -70,6 +73,15 @@ public class PumkinHeadAbilites : HeadAbilityBase
         abilityCollider.SetActive(true);
         abilityCollider.transform.DOScaleX(maxColliderRadius, vinesActiveTime); // only scaling sidewards not upwards
         abilityCollider.transform.DOScaleZ(maxColliderRadius, vinesActiveTime);
+        Collider[] enemiesCollided = Physics.OverlapSphere(abilityCollider.transform.position, abilityCollider.transform.lossyScale.z, enemiesLayer);
+        if(enemiesCollided.Length > 0)
+        {
+            foreach(Collider c in enemiesCollided)
+            {
+                Vector3 impactDir = c.transform.position - abilityCollider.transform.position;
+                OnPumkinHit?.Invoke(c.GetComponent<Enemy>(), impactDir.normalized * 5);
+            }
+        }
         yield return new WaitForSeconds(activeTime);
         abilityCollider.transform.DOScaleX(startColliderRadius, 0);
         abilityCollider.transform.DOScaleZ(startColliderRadius, 0);

@@ -120,7 +120,6 @@ public class HeadStorageUI : MonoBehaviour
         }
         else 
         {
-            SceneController.GameUI = false;
             transform.GetChild(0).gameObject.SetActive(false);
         }
     }
@@ -128,7 +127,6 @@ public class HeadStorageUI : MonoBehaviour
     private IEnumerator SetActiveDelayed()
     {
         yield return new WaitForSeconds(.1f);
-        SceneController.GameUI = true;
         transform.GetChild(0).gameObject.SetActive(true);
     }
 }

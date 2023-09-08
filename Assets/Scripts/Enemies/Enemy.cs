@@ -81,6 +81,7 @@ public class Enemy : MonoBehaviour
         Room.OnModifierForEnemy += GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit += PlayerAttacked;
         SkullHeadAbilities.OnActiveHit += PlayerSkullHead;
+        PumkinHeadAbilites.OnPumkinHit += PlayerPumkinHead;
         DeathPriestBoss.OnBossActiveBuff += BossBuff;
         OnChildEnemyHit += EnemyGiveDamage;
     }
@@ -91,6 +92,7 @@ public class Enemy : MonoBehaviour
         Room.OnModifierForEnemy -= GameRunsModifierEffectEnemy;
         StatueAblities.OnActiveHit -= PlayerAttacked;
         SkullHeadAbilities.OnActiveHit -= PlayerSkullHead;
+        PumkinHeadAbilites.OnPumkinHit -= PlayerPumkinHead;
         DeathPriestBoss.OnBossActiveBuff -= BossBuff;
         OnChildEnemyHit -= EnemyGiveDamage;
     }
@@ -171,15 +173,7 @@ public class Enemy : MonoBehaviour
             yield break;
         }
         // add pushback to enemy
-        while(enemyFazed)
-        {
-            yield return new WaitForEndOfFrame();
-            if(!gameObject) yield break;
-        }
-        if(!enemyFazed) CanMove = false;
-        rb.velocity = impactDir * attackedPushBackMutliplier;
-        yield return new WaitForSeconds(attackStumbledTime);
-        if(!enemyFazed) CanMove = true;
+        StartCoroutine(PushEnemy(impactDir));
     }
 
     private void PlayerSkullHead(Enemy enemy, float damage, Transform playerTransform, float time)
@@ -189,6 +183,28 @@ public class Enemy : MonoBehaviour
             StartCoroutine(EnemyFazed(time));
             StartCoroutine(DamageEnemyOverTime(damage, .33f));
         }
+    }
+
+    private void PlayerPumkinHead(Enemy enemy, Vector3 impactDir)
+    {
+        if(enemy == this && gameObject)
+        {
+            // add pushback to enemy
+            StartCoroutine(PushEnemy(impactDir));
+        }
+    }
+
+    private IEnumerator PushEnemy(Vector3 impactDir)
+    {
+        while(enemyFazed)
+        {
+            yield return new WaitForEndOfFrame();
+            if(!gameObject) yield break;
+        }
+        if(!enemyFazed) CanMove = false;
+        rb.velocity = impactDir * attackedPushBackMutliplier;
+        yield return new WaitForSeconds(attackStumbledTime);
+        if(!enemyFazed) CanMove = true;
     }
 
     private void EnemyGiveDamage(float damage, Vector3 impactDirection)

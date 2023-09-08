@@ -60,13 +60,11 @@ public class BountyBoardUI : MonoBehaviour
         if(activated)
         {
             boardParent.SetActive(true);
-            SceneController.GameUI = true;
         }
         else 
         {
             // deactivate
             boardParent.SetActive(false);
-            SceneController.GameUI = false;
         }
     }
 
