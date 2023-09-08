@@ -186,7 +186,7 @@ MonoBehaviour:
   activeAbilityMaxPower: 2
   activeAbilityStartPower: 2
   activeAbilityReloadTime: 3
-  activeStartTime: 1.5
+  activeGrowTimeMultiplier: 0.05
   activeStayTime: 2
   maxColliderRadius: 5
   startColliderRadius: 0.1

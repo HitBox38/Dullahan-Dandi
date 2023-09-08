@@ -93,7 +93,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
             {
                 if(stat.statType == PlayerStatsType.Wits)
                 {
-                    vinesActiveTime = activeStartTime + stat.statValue / 5;
+                    vinesActiveTime = stat.statValue * activeGrowTimeMultiplier;
                     activeTime = vinesActiveTime + activeStayTime;
                 }
             }

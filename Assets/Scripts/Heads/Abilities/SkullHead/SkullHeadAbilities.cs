@@ -105,7 +105,7 @@ public class SkullHeadAbilities : HeadAbilityBase
                 }
                 if(stat.statType == PlayerStatsType.Wits)
                 {
-                    activeTime = activeStartTime + stat.statValue / 5;
+                    activeTime = activeGrowTimeMultiplier + stat.statValue / 5;
                 }
             }
         }

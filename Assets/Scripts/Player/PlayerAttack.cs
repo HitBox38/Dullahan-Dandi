@@ -17,6 +17,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private CustomAttackCollider attackCollider;
     [SerializeField] private float maxAttackColliderRadius = 5;
     [SerializeField] private float minAttackColliderRadius = 5;
+    [SerializeField] private Animator attackAnimator;
 
     private PlayerStatsManager statsManager;
     private float attackSpeed = 0; // -> nimbleness stat
@@ -94,7 +95,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void StartAttack(bool isReleaseButton)
     {
-        if(_currentAttackCombo < _maxAttacks && !_attackReloading && !SceneController.GameUI)
+        if(_currentAttackCombo < _maxAttacks && !_attackReloading && !SceneController.GameUI && !attackAnimator.gameObject.activeInHierarchy)
         {
             if(isReleaseButton)
             {
@@ -112,12 +113,14 @@ public class PlayerAttack : MonoBehaviour
                     DidStrongAttack = true;
                     OnAttackNeedColliderChange?.Invoke(true);
                     StartCoroutine(AttackReload());
+                    StartCoroutine(StartAnimation(2));
                 }
                 else
                 {
                     DidQuickAttack = true;
                     OnAttackNeedColliderChange?.Invoke(true);
                     if(strongAttackCoroutine != null) StopCoroutine(strongAttackCoroutine);
+                    StartCoroutine(StartAnimation(_currentAttackCombo));
                 }
                 _strongAttackCounter = 0;
                 StartCoroutine(DisableAttackCollider());
@@ -161,7 +164,11 @@ public class PlayerAttack : MonoBehaviour
     
     private IEnumerator DisableAttackCollider()
     {
-        yield return new WaitForSeconds(.15f);
+        //yield return new WaitForSeconds(.15f);
+        while (!AnimationHasFinished())
+        {
+            yield return new WaitForEndOfFrame();
+        }
         DidQuickAttack = false;
         DidStrongAttack = false;
     }
@@ -189,5 +196,32 @@ public class PlayerAttack : MonoBehaviour
         _attackReloading = true;
         yield return new WaitForSeconds(_strongAttackReloadTime);
         _attackReloading = false;
+    }
+
+    private IEnumerator StartAnimation(int id)
+    {
+        attackAnimator.gameObject.SetActive(true);
+        switch(id)
+        {
+            case 0:
+                attackAnimator.Play("WhipAttack1", 0);
+                break;
+            case 1:
+                attackAnimator.Play("WhipAttack2", 0);
+                break;
+            case 2:
+                attackAnimator.Play("WhipAttack3", 0);
+                break;
+        }
+        while(!AnimationHasFinished())
+        {
+            yield return new WaitForEndOfFrame();
+        }
+        attackAnimator.gameObject.SetActive(false);
+    }
+
+    private bool AnimationHasFinished()
+    {
+        return (attackAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1.0f) && (attackAnimator.GetCurrentAnimatorStateInfo(0).IsName("WhipAttack1") || attackAnimator.GetCurrentAnimatorStateInfo(0).IsName("WhipAttack2") || attackAnimator.GetCurrentAnimatorStateInfo(0).IsName("WhipAttack3"));
     }
 }

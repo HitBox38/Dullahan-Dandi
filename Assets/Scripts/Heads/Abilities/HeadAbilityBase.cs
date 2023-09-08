@@ -36,7 +36,7 @@ public class HeadAbilityBase : MonoBehaviour
     [SerializeField] protected float activeAbilityMaxPower = 2;
     [SerializeField] protected float activeAbilityStartPower = 2;
     [SerializeField] protected float activeAbilityReloadTime = 2;
-    [SerializeField] protected float activeStartTime = 2f;
+    [SerializeField] protected float activeGrowTimeMultiplier = 2f;
 
     public int AbilityLevel {get; protected set;} = 1;
 
