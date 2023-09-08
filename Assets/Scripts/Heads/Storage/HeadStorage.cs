@@ -27,7 +27,7 @@ public class HeadStorage : MonoBehaviour
         {
             UpdateHeadsList("");
         }
-        #if UNITY_EDITOR
+        //#if UNITY_EDITOR
         if(giveAllHeads)
         {
             foreach(GameObject headPrefab in collectedHeadsPrefabs)
@@ -39,7 +39,7 @@ public class HeadStorage : MonoBehaviour
                 OnHeadCollectionUpdated?.Invoke(collectedHeads);
             }
         }
-        #endif
+        //#endif
     }
 
     private void OnEnable()
