@@ -51,7 +51,7 @@ Rigidbody:
   m_UseGravity: 0
   m_IsKinematic: 1
   m_Interpolate: 0
-  m_Constraints: 112
+  m_Constraints: 116
   m_CollisionDetection: 0
 --- !u!136 &4296963629134332556
 CapsuleCollider:
@@ -127,6 +127,7 @@ MonoBehaviour:
   attackPushBackMulitplier: 0
   attackReloadTime: 1.25
   attackProjectilePrefab: {fileID: 6274782008849270136, guid: bc5a10d8c6c297648a068bc9f6946bb7, type: 3}
+  bossBarParent: {fileID: 333447488399787689}
   enemyToSpawnPrefab: {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
   enemySpawnRateTime: 3
   enemySpawnRadius: 6
@@ -134,7 +135,7 @@ MonoBehaviour:
   enemyBuffReloadTime: 5
   typesOfBuff: 0100000002000000
   enemyBuffAmount: 10
-  bossBarParent: {fileID: 333447488399787689}
+  timeBetweenMoving: 5
 --- !u!1001 &1763645390236959780
 PrefabInstance:
   m_ObjectHideFlags: 0

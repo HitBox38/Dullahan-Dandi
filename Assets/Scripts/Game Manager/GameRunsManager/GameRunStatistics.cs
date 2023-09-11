@@ -53,7 +53,7 @@ public class GameRunStatistics : MonoBehaviour
         collectData = false;
         statistics.timeTakenToFinish = timer.Elapsed.TotalSeconds;
         statistics.bountyName = bountySO.bountyName;
-        statistics.coinsGained += bountySO.coinsReward;
+        if(wonRun) statistics.coinsGained += bountySO.coinsReward;
         statistics.didWonRun = wonRun;
         OnShowStatistics?.Invoke(statistics);
         SceneController.GamePaused = true;
