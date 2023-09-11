@@ -640,7 +640,7 @@ MonoBehaviour:
   dashForceMultiplier: 4.5
   dashMaxAmount: 2
   dashReloadTime: 0.5
-  attackWalkRecoveryTime: 0.33
+  attackWalkRecoveryTime: 0.15
   dashBlockedLayers:
     serializedVersion: 2
     m_Bits: 128
@@ -731,10 +731,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxAttacksCombo: 3
-  attackComboRecoverMinTime: 1.5
+  attackComboRecoverMinTime: 1.25
   strongAttackPowerMultiplier: 3
-  strongAttackMinRequiredLoadTime: 1.1
-  strongAttackReloadCombatMinTime: 1.75
+  strongAttackMinRequiredLoadTime: 0.4
+  strongAttackReloadCombatMinTime: 1.1
   attackSpeedDividerSubtracted: 2.5
   attackSpeedFinalDivider: 2
   attackCollider: {fileID: 9010648748110383524}

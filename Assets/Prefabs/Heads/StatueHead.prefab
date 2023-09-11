@@ -134,7 +134,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   headName: Stone Age
-  headDescription: Its a head made of stone..
+  headDescription: "A sturdy stone headpiece taken directly from a statue in a graveyard.
+    It is tough and with the dullahan\u2019s powers it is also lethal (hold right
+    click to aim and release to fire)"
   abilities: {fileID: 379574393526535018}
 --- !u!114 &379574393526535018
 MonoBehaviour:
@@ -159,7 +161,7 @@ MonoBehaviour:
   activeAbilityMaxPower: 250
   activeAbilityStartPower: 80
   activeAbilityReloadTime: 2
-  activeStartTime: 2
+  activeGrowTimeMultiplier: 2
   statsToEffect: 0300000000000000
   throwBasePowerUpDirectionMultiplier: -10
   minThowingPowerMagnitude: 0.2

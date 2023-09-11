@@ -19,3 +19,4 @@ MonoBehaviour:
   maxModifierAmount: 2
   coinsReward: 50
   bountyModifiers: []
+  bountyPredefinedModifiers: []

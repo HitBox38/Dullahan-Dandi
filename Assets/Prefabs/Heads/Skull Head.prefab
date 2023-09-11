@@ -48,8 +48,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d3df9efca3b6d41beead83f097279b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  headName: Skullzies
-  headDescription: Its a skull?
+  headName: Old Skull
+  headDescription: Given to the Dullahan by the Guardian of the Hamlet. Was taken
+    from a once powerful opponent, rumoured to be a king. With the Dullahans power
+    it can halt opponents with just a stare
   abilities: {fileID: 6176812874585104877}
 --- !u!114 &6176812874585104877
 MonoBehaviour:
@@ -74,9 +76,10 @@ MonoBehaviour:
   activeAbilityMaxPower: 15
   activeAbilityStartPower: 5
   activeAbilityReloadTime: 2
-  activeStartTime: 3
+  activeGrowTimeMultiplier: 2
   statsToEffect: 00000000
   activeDamageMultiplier: 0.25
+  activeEffectionTime: 1.5
   abilityCollider: {fileID: 904123393788011153}
 --- !u!114 &7254703340881916334
 MonoBehaviour:

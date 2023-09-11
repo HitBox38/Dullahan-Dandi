@@ -18,5 +18,6 @@ MonoBehaviour:
   minModifierAmount: 0
   maxModifierAmount: 0
   coinsReward: 50
-  bountyModifiers:
+  bountyModifiers: []
+  bountyPredefinedModifiers:
   - {fileID: 11400000, guid: 862a24c36a430f74d94817a1b3a5e1e4, type: 2}

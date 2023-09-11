@@ -15,9 +15,10 @@ MonoBehaviour:
   bountyName: Extreme
   bountyDescription: this is supposed to be harder
   bountyChancesToAppear: 30.1
-  minModifierAmount: 0
-  maxModifierAmount: 0
+  minModifierAmount: 1
+  maxModifierAmount: 1
   coinsReward: 100
-  bountyModifiers:
-  - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
+  bountyModifiers: []
+  bountyPredefinedModifiers:
   - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
+  - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}

@@ -11,6 +11,7 @@ public class BountySO : ScriptableObject
     public int maxModifierAmount;
     public int coinsReward;
     public List<BountyModifierSO> bountyModifiers = new();
+    public List<BountyModifierSO> bountyPredefinedModifiers = new();
 
     public void SetModifiers(List<BountyModifierSO> modifiers)
     {

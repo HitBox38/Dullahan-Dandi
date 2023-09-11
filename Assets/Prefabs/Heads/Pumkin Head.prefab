@@ -159,8 +159,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73d3df9efca3b6d41beead83f097279b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  headName: Jack oww Lantren
-  headDescription: everything nowdays a head huh.
+  headName: Jack ow' Lantren
+  headDescription: "Given to the Dullahan by a friendly Brownie this Dancing Pumpkin
+    is capable of unleashing vines to push back opponents and with the Dullahan\u2019s
+    power able to drain their blood"
   abilities: {fileID: 797440414147732757}
 --- !u!114 &797440414147732757
 MonoBehaviour:

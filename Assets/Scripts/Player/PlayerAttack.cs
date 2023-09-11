@@ -92,7 +92,7 @@ public class PlayerAttack : MonoBehaviour
             // diving it to be even less so that the recovery time will be in the matter of milliseconds
             _attackComboRecoverTime = attackComboRecoverMinTime - attackSpeed / attackSpeedFinalDivider;
             if(_attackComboRecoverTime < 0) _attackComboRecoverTime = 0;
-            _strongAttackRequiredLoadTime = strongAttackMinRequiredLoadTime - attackSpeed / attackSpeedFinalDivider;
+            _strongAttackRequiredLoadTime = strongAttackMinRequiredLoadTime;// - attackSpeed / attackSpeedFinalDivider;
             if(_strongAttackRequiredLoadTime < 0) _strongAttackRequiredLoadTime = 0;
         }
     }
