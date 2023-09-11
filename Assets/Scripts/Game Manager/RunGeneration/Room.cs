@@ -33,7 +33,7 @@ public class Room : MonoBehaviour
     public bool GetIsBossRoom => isBossRoom;
 
     [SerializeField] private GameObject[] enemiesToSpawn;
-    [SerializeField, Min(1)] private float enemiesToSpawnMultiplier;
+    [SerializeField, Min(1)] private float enemiesToSpawnMultiplierBase;
     [SerializeField] private int maxEnemiesToSpawn;
     [SerializeField] private BoxCollider spawnAreaCollider;
     [SerializeField] private bool isBossRoom = false;
@@ -49,15 +49,18 @@ public class Room : MonoBehaviour
     private float enemyModifierValue = new();
     private int roomIndex = 1;
     private NavMeshSurface groundSurface;
+    private float enemiesToSpawnMultiplier = 1;
 
     private void OnEnable()
     {
         RunsManager.OnModifierForEnemy += EnemyModifiersGetter;
+        RunsManager.OnModifierForRoom += SetEnemiesCountMultiplier;
     }
 
     private void OnDisable()
     {
         RunsManager.OnModifierForEnemy -= EnemyModifiersGetter;
+        RunsManager.OnModifierForRoom -= SetEnemiesCountMultiplier;
     }
 
     private void EnemyModifiersGetter(List<EnemyStatType> statModifiers, float modifierValue)
@@ -69,6 +72,11 @@ public class Room : MonoBehaviour
     public void SetRoomIndex(int index)
     {
         if(index > 1) roomIndex = index;
+    }
+
+    private void SetEnemiesCountMultiplier(float multiplier)
+    {
+        enemiesToSpawnMultiplier = enemiesToSpawnMultiplierBase * multiplier;
     }
 
     private IEnumerator Start()

@@ -16,5 +16,10 @@ MonoBehaviour:
   modifierDescription: Makes things unclear to see as though there is no moon this
     night
   modifierVariable: 0
-  modifierTypes: 
-  modifierChancesToAppear: 33.9
+  modifierEffects:
+    playerModifierStatTypes: 
+    enemyModifierStatTypes: 
+    headAbilityModifiers: []
+    enemiesSpawnerModifier: 0
+    runsLengthModifier: 0
+  modifierChancesToAppear: 0

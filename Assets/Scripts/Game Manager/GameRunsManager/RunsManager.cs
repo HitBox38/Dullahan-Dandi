@@ -9,6 +9,8 @@ public class RunsManager : MonoBehaviour
     public static event Action<List<PlayerStatsType>, float> OnModifierForPlayer;
     public static event Action<List<EnemyStatType>, float> OnModifierForEnemy;
     public static event Action<List<HeadAbilityModifier>> OnModifierForHead;
+    public static event Action<float> OnModifierForRoom;
+    public static event Action<float> OnModifierForRoomGenerator;
 
     public static event Action<BountySO> OnPlayerWonRun;
     public static event Action OnRunStart;
@@ -92,8 +94,6 @@ public class RunsManager : MonoBehaviour
         if(index == sc.GetGameRunsSceneIndex)
         {
             StartCoroutine(StartMods());
-            OnRunStart?.Invoke();
-            IsPlayerInRun = true;
             // Statistics = new();
         }
         else
@@ -109,7 +109,7 @@ public class RunsManager : MonoBehaviour
         {
             yield return new WaitForEndOfFrame(); 
         }
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .5f);
+        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         _currentBounty = sc.GetCurrentBounty;
         if(_currentBounty.bountyModifiers.Count <= 0) yield break;
         foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)
@@ -120,7 +120,13 @@ public class RunsManager : MonoBehaviour
                 OnModifierForEnemy?.Invoke(modifier.modifierEffects.enemyModifierStatTypes, modifier.modifierVariable);
             if(modifier.modifierEffects.headAbilityModifiers.Count > 0)
                 OnModifierForHead?.Invoke(modifier.modifierEffects.headAbilityModifiers);
+            if(modifier.modifierEffects.enemiesSpawnerModifier && modifier.modifierVariable != 0)
+                OnModifierForRoom?.Invoke(modifier.modifierVariable);
+            if(modifier.modifierEffects.runsLengthModifier && modifier.modifierVariable != 0)
+                OnModifierForRoomGenerator?.Invoke(modifier.modifierVariable);
         }
+        OnRunStart?.Invoke();
+        IsPlayerInRun = true;
     }
 
     private void HeadEquipChange(Head head)

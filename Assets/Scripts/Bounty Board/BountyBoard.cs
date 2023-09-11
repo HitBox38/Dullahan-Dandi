@@ -35,6 +35,7 @@ public class BountyBoard : MonoBehaviour
 
             int modifierAmount = UnityEngine.Random.Range(bounty.minModifierAmount, bounty.maxModifierAmount + 1);
             List<BountyModifierSO> modifiers = new();
+            if(bounty.bountyModifiers.Count > 0) modifiers = new(bounty.bountyModifiers);
             List<BountyModifierSO> availableModifiers = new(bountyModifiers);
             for(int j = 0; j < modifierAmount; j++)
             {

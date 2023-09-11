@@ -9,10 +9,12 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject pauseMenuParent;
 
     private bool isMenuActive = false;
+    private SceneController sc;
 
     private void OnEnable()
     {
         InputManager.OnPauseGameInput += TogglePauseMenu;
+        sc = PlayerDataManager.Instance.GetComponent<SceneController>();
     }
 
     private void OnDisable()
@@ -39,6 +41,7 @@ public class PauseMenu : MonoBehaviour
 
     public void RestartGame()
     {
+        if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex) return;
         SceneController.GamePaused = false;
         OnGameRestart?.Invoke();
     }

@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e56d9fd1d8e31428cfbdde1d21c209, type: 3}
   m_Name: ModifiedTwice
   m_EditorClassIdentifier: 
-  bountyName: Two Mods
+  bountyName: Two Modifiers
   bountyDescription: Yup
   bountyChancesToAppear: 20.9
   minModifierAmount: 2
   maxModifierAmount: 2
-  coinsReward: 75
+  coinsReward: 50
   bountyModifiers: []

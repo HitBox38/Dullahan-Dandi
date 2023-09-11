@@ -8,6 +8,8 @@ public class ModifierEffects
     public List<EnemyStatType> enemyModifierStatTypes = new();
     public List<HeadAbilityModifier> headAbilityModifiers = new();
     // add more into it as the types increases
+    public bool enemiesSpawnerModifier = false;
+    public bool runsLengthModifier = false;
 }
 
 [CreateAssetMenu(fileName = "BountyModifier", menuName = "ScriptableObjects/BountyModifier")]

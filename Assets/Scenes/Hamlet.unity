@@ -2696,8 +2696,11 @@ MonoBehaviour:
   bountiesAmount: 3
   bountyModifiers:
   - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
-  - {fileID: 11400000, guid: f18d834f16bb73c4d82cbadd208b761f, type: 2}
   - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
+  - {fileID: 11400000, guid: d456ea60940593d4ebc6e14d1695662c, type: 2}
+  - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
+  - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
+  - {fileID: 11400000, guid: 00ab33d05b3300b45a987c5bc5e8b054, type: 2}
 --- !u!65 &1967980045
 BoxCollider:
   m_ObjectHideFlags: 0

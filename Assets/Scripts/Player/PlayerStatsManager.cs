@@ -19,6 +19,7 @@ public class PlayerStat
     public float statValue = 0;
     public float statBaseValue = 0;
     public float statMaxValue = 0;
+    public float statMinValue = 1;
     //public List<StatBuff> activeBuffs;
     public List<PlayerStatModifier> activeModifiers;
 }
@@ -161,6 +162,7 @@ public class PlayerStatsManager : MonoBehaviour
                             // remove modifier effect
                             stat.statValue /= modifier.modifierValue;
                             stat.activeModifiers.Remove(modifier);
+                            if(stat.statValue < stat.statMinValue) stat.statValue = stat.statMinValue;
                         }
                     }
                 }
@@ -174,6 +176,7 @@ public class PlayerStatsManager : MonoBehaviour
                             // remove the buff effect
                             stat.statValue -= modifier.modifierValue;
                             stat.activeModifiers.Remove(modifier);
+                            if(stat.statValue < stat.statMinValue) stat.statValue = stat.statMinValue;
                         }
                     }
                 }

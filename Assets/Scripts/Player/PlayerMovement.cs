@@ -17,6 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashForceMultiplier = 5f;
     [SerializeField] private int dashMaxAmount = 2;
     [SerializeField] private float dashReloadTime = 2;
+    [SerializeField] private float attackWalkRecoveryTime = 0.33f;
     [SerializeField] private LayerMask dashBlockedLayers;
     [Header("Ground Detection")]
     [SerializeField] private LayerMask groundLayer;
@@ -30,13 +31,16 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _lookingInput = Vector3.zero;
     private int _dashAmount = 0;
     private bool isGrounded = false;
+    private bool isAttacking = false;
     public bool IsDashing {get; private set;} = false;
     private float speed = 5f;
     private Vector3 positionBeforeFall = Vector3.zero;
 
     private void Awake()
     {
+        pAttack = GetComponent<PlayerAttack>();
         statsManager = GetComponent<PlayerStatsManager>();
+        pAttack.OnPlayerAttack += AttackStopMovement;
         statsManager.OnPlayerStatChange += ChangeSpeed;
         InputManager.OnMovementInput += ChangeMovementInput;
         InputManager.OnLookInput += ChangeLookInput;
@@ -46,6 +50,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnDestroy()
     {
         statsManager.OnPlayerStatChange -= ChangeSpeed;
+        pAttack.OnPlayerAttack -= AttackStopMovement;
         InputManager.OnMovementInput -= ChangeMovementInput;
         InputManager.OnLookInput -= ChangeLookInput;
         InputManager.OnDashInput -= DashInput;
@@ -75,12 +80,23 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    private void AttackStopMovement()
+    {
+        StartCoroutine(WaitForRecovery());
+    }
+
+    private IEnumerator WaitForRecovery()
+    {
+        isAttacking = true;
+        yield return new WaitForSeconds(attackWalkRecoveryTime);
+        isAttacking = false;
+    }
+
     // Start is called before the first frame update
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
-        pAttack = GetComponent<PlayerAttack>();
         _dashAmount = dashMaxAmount;
         StartCoroutine(DashTimed());
     }
@@ -126,7 +142,7 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate() 
     {
         //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
-        if(isGrounded && !IsDashing && !pAttack.IsAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
+        if(isGrounded && !IsDashing && !isAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
         else if(isGrounded) rb.velocity = Vector3.zero;
     }
 

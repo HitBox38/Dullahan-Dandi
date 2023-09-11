@@ -15,5 +15,10 @@ MonoBehaviour:
   modifierName: More Enemies
   modifierDescription: 20% more enemies
   modifierVariable: 1.2
-  modifierTypes: 02000000
-  modifierChancesToAppear: 61.3
+  modifierEffects:
+    playerModifierStatTypes: 
+    enemyModifierStatTypes: 
+    headAbilityModifiers: []
+    enemiesSpawnerModifier: 1
+    runsLengthModifier: 0
+  modifierChancesToAppear: 25

@@ -18,4 +18,7 @@ MonoBehaviour:
   modifierEffects:
     playerModifierStatTypes: 00000000
     enemyModifierStatTypes: 02000000
-  modifierChancesToAppear: 64.7
+    headAbilityModifiers: []
+    enemiesSpawnerModifier: 0
+    runsLengthModifier: 0
+  modifierChancesToAppear: 30

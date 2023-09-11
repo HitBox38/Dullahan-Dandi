@@ -15,15 +15,23 @@ public class RunGenerator : MonoBehaviour
     private Room lastRoom;
     private Room previousLastRoom;
     private Room nextRoom;
+    private float roomMultiplier = 1;
 
     private void OnEnable()
     {
         RunsManager.OnRunStart += InitializeDungeon;
+        RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
     }
 
     private void OnDisable()
     {
         RunsManager.OnRunStart -= InitializeDungeon;
+        RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
+    }
+
+    private void RoomGenerationMod(float num)
+    {
+        roomMultiplier = num;
     }
 
     private void InitializeDungeon()
@@ -42,7 +50,7 @@ public class RunGenerator : MonoBehaviour
         ShuffleRoomBag();
 
         List<Room> instantiatedRooms = new();
-        int roomCount = UnityEngine.Random.Range(minRoomCount, maxRoomCount + 1);
+        int roomCount = Mathf.RoundToInt(UnityEngine.Random.Range(minRoomCount, maxRoomCount + 1) * roomMultiplier);
 
         for (int i = 0; i < roomCount; i++)
         {

@@ -18,7 +18,7 @@ public class UndeadZombieEnemy : Enemy
     // Update is called once per frame
     private void Update()
     {
-        if(target && !enemyFazed)
+        if(target && !enemyFazed && !SceneController.GamePaused)
         {
             if(Vector3.Distance(transform.position, target.position) <= playerScannerStopRadius && canAttack)
             {

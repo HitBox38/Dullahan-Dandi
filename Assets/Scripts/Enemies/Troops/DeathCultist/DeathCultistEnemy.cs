@@ -18,7 +18,7 @@ public class DeathCultistEnemy : Enemy
     // Update is called once per frame
     private void Update()
     {
-        if(target && !enemyFazed)
+        if(target && !enemyFazed && !SceneController.GamePaused)
         {
             float dist = Vector3.Distance(transform.position, target.position);
             if(dist <= playerScannerGoBackRadius)

@@ -68,7 +68,7 @@ public class Reward : MonoBehaviour
                     break;
                 case TypeOfReward.GoldCache:
                     goldCacheMenuTransform.gameObject.SetActive(true);
-                    goldCacheButton.anchoredPosition = goldCacheMenuTransform.GetComponent<RectTransform>().GetRandomPositionInRectTransform(4);
+                    // goldCacheButton.anchoredPosition = goldCacheMenuTransform.GetComponent<RectTransform>().GetRandomPositionInRectTransform(4); NOT WORKING CURRENTLY
                     break;
             }
         }

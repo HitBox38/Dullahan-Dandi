@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86e56d9fd1d8e31428cfbdde1d21c209, type: 3}
-  m_Name: Normal
+  m_Name: SwampyLands
   m_EditorClassIdentifier: 
-  bountyName: Normal Run
-  bountyDescription: Just the normal experiance
+  bountyName: Swamp Lands
+  bountyDescription: movement of all is slowed (by 20%)
   bountyChancesToAppear: 90.4
   minModifierAmount: 0
   maxModifierAmount: 0
-  coinsReward: 15
-  bountyModifiers: []
+  coinsReward: 50
+  bountyModifiers:
+  - {fileID: 11400000, guid: 862a24c36a430f74d94817a1b3a5e1e4, type: 2}

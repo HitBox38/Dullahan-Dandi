@@ -59,7 +59,7 @@ public class DeathPriestBoss : Enemy
     // Update is called once per frame
     private void Update()
     {
-        if(target)
+        if(target && !SceneController.GamePaused)
         {
             // in boss fight
             if(canAttack)

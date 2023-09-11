@@ -640,6 +640,7 @@ MonoBehaviour:
   dashForceMultiplier: 4.5
   dashMaxAmount: 2
   dashReloadTime: 0.5
+  attackWalkRecoveryTime: 0.33
   dashBlockedLayers:
     serializedVersion: 2
     m_Bits: 128
@@ -693,25 +694,29 @@ MonoBehaviour:
     statType: 0
     statValue: 10
     statBaseValue: 10
-    statMaxValue: 100
+    statMaxValue: 250
+    statMinValue: 5
     activeModifiers: []
   nimblenessStatData:
     statType: 1
     statValue: 10
     statBaseValue: 10
-    statMaxValue: 25
+    statMaxValue: 15
+    statMinValue: 5
     activeModifiers: []
   witsStatData:
     statType: 2
     statValue: 10
     statBaseValue: 10
-    statMaxValue: 100
+    statMaxValue: 25
+    statMinValue: 1
     activeModifiers: []
   toughnessStatData:
     statType: 3
     statValue: 100
     statBaseValue: 100
     statMaxValue: 1000
+    statMinValue: 10
     activeModifiers: []
 --- !u!114 &9010648749065606411
 MonoBehaviour:
@@ -728,13 +733,15 @@ MonoBehaviour:
   maxAttacksCombo: 3
   attackComboRecoverMinTime: 1.5
   strongAttackPowerMultiplier: 3
-  strongAttackMinRequiredLoadTime: 1.33
+  strongAttackMinRequiredLoadTime: 1.1
   strongAttackReloadCombatMinTime: 1.75
   attackSpeedDividerSubtracted: 2.5
+  attackSpeedFinalDivider: 2
   attackCollider: {fileID: 9010648748110383524}
   maxAttackColliderRadius: 3
   minAttackColliderRadius: 1
   attackAnimator: {fileID: 1119707873727138100}
+  IsAttacking: 0
 --- !u!114 &7055061555851119304
 MonoBehaviour:
   m_ObjectHideFlags: 0

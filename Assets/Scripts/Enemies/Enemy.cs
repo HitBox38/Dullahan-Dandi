@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.SearchService;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
@@ -115,7 +116,7 @@ public class Enemy : MonoBehaviour
         while(true)
         {
             yield return new WaitForFixedUpdate();
-            if(CanMove && !enemyFazed)
+            if(CanMove && !enemyFazed && !SceneController.GamePaused)
             {
                 if(!navAgent.enabled)
                 {
