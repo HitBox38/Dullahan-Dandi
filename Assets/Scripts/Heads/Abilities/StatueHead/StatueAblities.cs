@@ -82,7 +82,7 @@ public class StatueAblities : HeadAbilityBase
             col.isTrigger = false;
             Vector3 dirToThrow = _lookingInput;
             dirToThrow.y = 0;
-            if(dirToThrow.magnitude < minThowingPowerMagnitude) dirToThrow *= 5;
+            if(dirToThrow.magnitude < minThowingPowerMagnitude) dirToThrow *= 3;
             rb.velocity = dirToThrow * activeAbilityPower + Vector3.up * throwBasePowerUpDirectionMultiplier;
             drawAimAssist = false;
             isThrown = true;
@@ -174,6 +174,7 @@ public class StatueAblities : HeadAbilityBase
             if(timer >= activeGrowTimeMultiplier / 2) break;
         }
         rb.isKinematic = true;
+        rb.velocity = Vector3.zero;
         col.isTrigger = true;
         transform.SetParent(playerTransform.GetChild(2), false);
         transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);

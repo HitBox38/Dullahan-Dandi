@@ -121,26 +121,26 @@ MonoBehaviour:
     statType: 0
     activeModifiers: []
   speedStat:
-    statValue: 5
+    statValue: 7.5
     statMaxValue: 10
     statType: 1
     activeModifiers: []
   strengthStat:
-    statValue: 5
-    statMaxValue: 10
+    statValue: 12.5
+    statMaxValue: 25
     statType: 2
     activeModifiers: []
-  attackStumbledTime: 0.33
-  attackedPushBackMutliplier: 2
-  playerScannerRadius: 5
+  attackStumbledTime: 0.66
+  attackedPushBackMutliplier: 4
+  playerScannerRadius: 10
   playerLayer:
     serializedVersion: 2
     m_Bits: 8
   targetUpdateDelay: 0.05
   attackPushBackMulitplier: 2
-  playerScannerStopRadius: 1
-  attackReloadTime: 2
-  attackRadius: 1
+  playerScannerStopRadius: 1.2
+  attackReloadTime: 1.5
+  attackRadius: 1.25
   attackColliderOffset: {x: 0, y: 0, z: 0.75}
 --- !u!1001 &4633484454901563564
 PrefabInstance:

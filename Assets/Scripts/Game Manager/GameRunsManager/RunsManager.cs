@@ -12,7 +12,8 @@ public class RunsManager : MonoBehaviour
     public static event Action<float> OnModifierForRoom;
     public static event Action<float> OnModifierForRoomGenerator;
 
-    public static event Action<BountySO> OnPlayerWonRun;
+    public static event Action<BountySO, bool> OnPlayerWonRun;
+    public static event Action<BountySO, bool> OnPlayerLostRun;
     public static event Action OnRunStart;
 
     private SceneController sc;
@@ -40,6 +41,7 @@ public class RunsManager : MonoBehaviour
         RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated += UpdateRoomsList;
+        PlayerHealthManager.OnPlayerDied += PlayerDied;
     }
 
     private void OnDisable()
@@ -50,6 +52,7 @@ public class RunsManager : MonoBehaviour
         RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated -= UpdateRoomsList;
+        PlayerHealthManager.OnPlayerDied -= PlayerDied;
     }
     private void UpdateRoomsList(List<Room> rooms)
     {
@@ -62,7 +65,7 @@ public class RunsManager : MonoBehaviour
 
     private void PlayerFinishedRoom(Room room)
     {
-        if(room.GetIsBossRoom) OnPlayerWonRun?.Invoke(_currentBounty);
+        if(room.GetIsBossRoom) OnPlayerWonRun?.Invoke(_currentBounty, true);
         roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
@@ -76,7 +79,7 @@ public class RunsManager : MonoBehaviour
             if(roomsLeftForPlayer.Count <= 0)
             {
                 //OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
-                OnPlayerWonRun?.Invoke(_currentBounty);
+                OnPlayerWonRun?.Invoke(_currentBounty, true);
                 IsPlayerInRun = false;
             }
         }
@@ -137,5 +140,10 @@ public class RunsManager : MonoBehaviour
             EquippedHead = temp.GetComponent<Head>();
             temp.SetActive(false);
         } 
+    }
+
+    private void PlayerDied()
+    {
+        OnPlayerLostRun?.Invoke(_currentBounty, false);
     }
 }

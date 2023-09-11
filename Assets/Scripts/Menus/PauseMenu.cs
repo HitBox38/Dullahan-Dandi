@@ -14,12 +14,16 @@ public class PauseMenu : MonoBehaviour
     private void OnEnable()
     {
         InputManager.OnPauseGameInput += TogglePauseMenu;
-        sc = PlayerDataManager.Instance.GetComponent<SceneController>();
     }
 
     private void OnDisable()
     {
         InputManager.OnPauseGameInput -= TogglePauseMenu;
+    }
+
+    private void Start()
+    {
+        sc = PlayerDataManager.Instance.GetComponent<SceneController>();
     }
 
     private void TogglePauseMenu()

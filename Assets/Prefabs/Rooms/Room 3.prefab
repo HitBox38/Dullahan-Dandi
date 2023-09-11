@@ -92,8 +92,8 @@ MonoBehaviour:
   enemiesToSpawn:
   - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
   - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
-  enemiesToSpawnMultiplier: 1
-  maxEnemiesToSpawn: 6
+  enemiesToSpawnMultiplierBase: 0
+  maxEnemiesToSpawn: 4
   spawnAreaCollider: {fileID: 9091029107909903263}
   isBossRoom: 0
   wallsLayers:
@@ -125,6 +125,51 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 20, y: 10, z: 20}
   m_Center: {x: 0, y: 5, z: 0}
+--- !u!1 &812919740529466368
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2286548126280500389}
+  - component: {fileID: 989334439075489081}
+  m_Layer: 0
+  m_Name: Ceiling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2286548126280500389
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812919740529466368}
+  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 12.5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3352173521122191152}
+  m_RootOrder: 11
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &989334439075489081
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812919740529466368}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 25, y: 1, z: 25}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &843994852809940544
 GameObject:
   m_ObjectHideFlags: 0
@@ -1427,6 +1472,7 @@ Transform:
   - {fileID: 87757338651957644}
   - {fileID: 2173342669670065627}
   - {fileID: 4519250760794775722}
+  - {fileID: 2286548126280500389}
   m_Father: {fileID: 5311350241376984777}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

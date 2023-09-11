@@ -26,7 +26,8 @@ public class GameRunsMenu : MonoBehaviour
         winMenu.SetActive(true);
         string statsString = $"Current Bounty -> {statistics.bountyName}\nTime -> {TimerStringFromSeconds(statistics.timeTakenToFinish)}\n" + 
             $"Damage Given -> {statistics.damageGiven}\nDamage Taken -> {statistics.damageTaken}\nEnemies Killed -> {statistics.enemiesKilled}\n" +
-            $"Activate Ability Counter -> {statistics.activeUsedAmount}\nCoins Gained -> {statistics.coinsGained}";
+            $"Activate Ability Counter -> {statistics.activeUsedAmount}\nCoins Gained -> {statistics.coinsGained}\n" +
+            $"Won Run? -> {statistics.didWonRun}";
         statisticsText.text = statsString;
     }
 
@@ -45,6 +46,7 @@ public class GameRunsMenu : MonoBehaviour
 
     public void ReturnToHamletButton()
     {
+        SceneController.GamePaused = false;
         OnPlayerClickReturnToHamlet?.Invoke();
     }
 }

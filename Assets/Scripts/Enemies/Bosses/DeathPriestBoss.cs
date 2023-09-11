@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using DG.Tweening;
+using Unity.VisualScripting;
 
 public class DeathPriestBoss : Enemy
 {
@@ -12,18 +13,22 @@ public class DeathPriestBoss : Enemy
     [Header("Death Priest Boss Properties")]
     [SerializeField] private float attackReloadTime = 1f;
     [SerializeField] private GameObject attackProjectilePrefab;
+    [SerializeField] private GameObject bossBarParent;
+    [Header("Spawning Troops")]
     [SerializeField] private GameObject enemyToSpawnPrefab;
     [SerializeField] private float enemySpawnRateTime;
     [SerializeField] private float enemySpawnRadius = 5;
     [SerializeField] private float enemysMaxSpawned;
+    [Header("Buffing Troops")]
     [SerializeField] private float enemyBuffReloadTime;
     [SerializeField] private List<EnemyStatType> typesOfBuff;
     [SerializeField] private float enemyBuffAmount = 10;
-    [SerializeField] private GameObject bossBarParent;
+    [Header("Boss Movement")]
+    [SerializeField] private float timeBetweenMoving = 5;
 
     private Coroutine attackCoroutine = null;
     private bool canAttack = false;
-
+    private BoxCollider roomCollider;
     private List<Enemy> troopsSpawned = new();
 
     protected override void Awake()
@@ -43,15 +48,17 @@ public class DeathPriestBoss : Enemy
         troopsSpawned.Clear();
     }
 
-    private void StartBossBattle(Transform playerTransform)
+    private void StartBossBattle(Transform playerTransform, BoxCollider roomCol)
     {
         if(!target)
         {
             // start boss battle
             target = playerTransform;
+            roomCollider = roomCol;
             StartCoroutine(SpawnTroops());
             StartCoroutine(GiveBuffs());
-            BossInitiatorTemp.OnPlayerEnterRoomTemp -= StartBossBattle;
+            StartCoroutine(MoveRoutine());
+            Room.OnPlayerEnterBossRoom -= StartBossBattle;
             bossBarParent.SetActive(true);
         }
     }
@@ -70,6 +77,19 @@ public class DeathPriestBoss : Enemy
 
             canAttack = troopsSpawned.Count >= enemysMaxSpawned;
         }
+    }
+
+    private IEnumerator MoveRoutine()
+    {
+        yield return new WaitForSeconds(timeBetweenMoving);
+        // move to a random pos
+        Vector3 randPos = roomCollider.GetRandomPointInsideCollider();
+        randPos.y = transform.position.y;
+        transform.position = randPos;
+        Vector3 lookPoint = target.position;
+        lookPoint.y = transform.position.y;
+        transform.LookAt(lookPoint);
+        if(healthStat.statValue > 0) StartCoroutine(MoveRoutine());
     }
 
     private IEnumerator AttackRoutine()

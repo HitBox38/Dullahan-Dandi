@@ -121,18 +121,18 @@ MonoBehaviour:
     statType: 0
     activeModifiers: []
   speedStat:
-    statValue: 12
-    statMaxValue: 15
+    statValue: 10
+    statMaxValue: 13
     statType: 1
     activeModifiers: []
   strengthStat:
-    statValue: 10
-    statMaxValue: 15
+    statValue: 5
+    statMaxValue: 10
     statType: 2
     activeModifiers: []
-  attackStumbledTime: 0.5
-  attackedPushBackMutliplier: 2
-  playerScannerRadius: 15
+  attackStumbledTime: 1
+  attackedPushBackMutliplier: 4
+  playerScannerRadius: 17.5
   playerLayer:
     serializedVersion: 2
     m_Bits: 8

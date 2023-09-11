@@ -35,7 +35,6 @@ public class SceneController : MonoBehaviour
         SceneManager.activeSceneChanged += SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
-        PlayerHealthManager.OnPlayerDied += PlayerDied;
         PauseMenu.OnGameRestart += MoveToHamletScene;
     }
 
@@ -44,7 +43,6 @@ public class SceneController : MonoBehaviour
         SceneManager.activeSceneChanged -= SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet -= MoveToHamletScene;
-        PlayerHealthManager.OnPlayerDied -= PlayerDied;
         PauseMenu.OnGameRestart -= MoveToHamletScene;
     }
 
@@ -111,10 +109,5 @@ public class SceneController : MonoBehaviour
         OnSceneMove?.Invoke(_currentSceneIndex);
         // do curtain
         curtainImage.DOColor(Color.clear, curtainTime);
-    }
-
-    private void PlayerDied()
-    {
-        MoveToHamletScene();
     }
 }

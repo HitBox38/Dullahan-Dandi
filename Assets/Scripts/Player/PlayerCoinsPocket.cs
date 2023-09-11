@@ -24,7 +24,7 @@ public class PlayerCoinsPocket : MonoBehaviour
         Reward.OnRewardGiveGold -= CoinsGainFromRoomRewards;
     }
 
-    private void CoinsGainFromRun(BountySO bounty)
+    private void CoinsGainFromRun(BountySO bounty, bool _)
     {
         PlayerCoinsCounter += bounty.coinsReward;
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);

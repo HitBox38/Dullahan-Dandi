@@ -13,9 +13,10 @@ public class BountyBoardUI : MonoBehaviour
     [SerializeField] private GameObject modifierBlockPrefab;
     [SerializeField] private GameObject boardParent;
     [SerializeField] private GameObject contentParent;
-
     [SerializeField] private BountyBoard bountyBoard;
-
+    [Header("First Time Mark")]
+    [SerializeField] private GameObject markObject;
+    
     private Dictionary<int, BountySO> bountyMap = new();
 
     // Start is called before the first frame update
@@ -60,6 +61,7 @@ public class BountyBoardUI : MonoBehaviour
         if(activated)
         {
             boardParent.SetActive(true);
+            if(markObject.activeInHierarchy) markObject.SetActive(false);
         }
         else 
         {

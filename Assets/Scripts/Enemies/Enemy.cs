@@ -114,6 +114,7 @@ public class Enemy : MonoBehaviour
     {
         while(true)
         {
+            if(!gameObject) break;
             yield return new WaitForFixedUpdate();
             if(CanMove && !enemyFazed && !SceneController.GamePaused)
             {

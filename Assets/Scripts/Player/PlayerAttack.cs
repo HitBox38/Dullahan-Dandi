@@ -103,7 +103,7 @@ public class PlayerAttack : MonoBehaviour
         {
             if(isReleaseButton)
             {
-                //IsAttacking = true;
+                IsAttacking = true;
                 // change looking direction first
                 Vector3 dir = _lookingInput;
                 dir.y = 0;
@@ -113,16 +113,7 @@ public class PlayerAttack : MonoBehaviour
                 _currentAttackCombo++;
                 if(attackComboStopCoroutine != null) StopCoroutine(attackComboStopCoroutine);
                 attackComboStopCoroutine = StartCoroutine(StopAttackCombo());
-                if(_strongAttackCounter >= _strongAttackRequiredLoadTime)
-                {
-                    DidStrongAttack = true;
-                    OnAttackNeedColliderChange?.Invoke(true);
-                    StartCoroutine(AttackReload());
-                    StartCoroutine(StartAnimation(3));
-
-                    OnPlayerAttack?.Invoke();
-                }
-                else
+                if(!DidStrongAttack)
                 {
                     DidQuickAttack = true;
                     OnAttackNeedColliderChange?.Invoke(true);
@@ -136,6 +127,7 @@ public class PlayerAttack : MonoBehaviour
             }
             else
             {
+                if(strongAttackCoroutine != null) StopCoroutine(strongAttackCoroutine);
                 strongAttackCoroutine = StartCoroutine(StrongAttackCounter());
             }
         }
@@ -153,17 +145,19 @@ public class PlayerAttack : MonoBehaviour
                     Vector3 attackDir = (col.transform.position - transform.position).normalized;
                     attackDir.y = 0;
                     Attack(col.GetComponent<Enemy>(), strongAttackPower, attackDir * pushBackPower);
-                    DidStrongAttack = false;
+                    // DidStrongAttack = false;
                 }
                 else if(DidQuickAttack)
                 {
                     Vector3 attackDir = (col.transform.position - transform.position).normalized;
                     attackDir.y = 0;
                     Attack(col.GetComponent<Enemy>(), quickAttackPower, attackDir * pushBackPower);
-                    DidQuickAttack = false;
+                    // DidQuickAttack = false;
                 }
             }
         }
+        DidStrongAttack = false;
+        DidQuickAttack = false;
     }
 
     private void Attack(Enemy enemy, float damageToGive, Vector3 directionOfHit)
@@ -178,8 +172,6 @@ public class PlayerAttack : MonoBehaviour
         {
             yield return new WaitForEndOfFrame();
         }
-        DidQuickAttack = false;
-        DidStrongAttack = false;
         attackAnimator.gameObject.SetActive(false);
     }
 
@@ -190,7 +182,18 @@ public class PlayerAttack : MonoBehaviour
             yield return new WaitForFixedUpdate();
             _strongAttackCounter += Time.fixedDeltaTime;
         }
-        attackAnimator.gameObject.SetActive(false);
+        IsAttacking = true;
+        DidStrongAttack = true;
+        OnAttackNeedColliderChange?.Invoke(true);
+        StartCoroutine(AttackReload());
+        StartCoroutine(StartAnimation(3));
+        _strongAttackCounter = 0;
+
+        OnPlayerAttack?.Invoke();
+
+        yield return StartCoroutine(DisableAttackCollider());
+        IsAttacking = false;
+        DidStrongAttack = false;
     }
 
     private IEnumerator StopAttackCombo()
@@ -199,7 +202,8 @@ public class PlayerAttack : MonoBehaviour
         _currentAttackCombo = 0;
         OnAttackNeedColliderChange?.Invoke(false); // combo stops shrink to normal
         attackComboStopCoroutine = null;
-        
+        IsAttacking = false;
+        attackAnimator.gameObject.SetActive(false);
     }
 
     private IEnumerator AttackReload()

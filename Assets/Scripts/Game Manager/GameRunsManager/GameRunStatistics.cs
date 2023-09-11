@@ -4,13 +4,14 @@ using System.Diagnostics;
 
 public class PlayerStatistics
 {
-    public string bountyName= "";
+    public string bountyName = "";
     public double timeTakenToFinish = 0;
     public int damageTaken = 0;
     public int damageGiven = 0;
     public int enemiesKilled = 0;
     public int activeUsedAmount = 0;
     public int coinsGained = 0;
+    public bool didWonRun = false;
 }
 
 public class GameRunStatistics : MonoBehaviour
@@ -22,7 +23,8 @@ public class GameRunStatistics : MonoBehaviour
     private void OnEnable()
     {
         RunsManager.OnRunStart += StartTimer;
-        RunsManager.OnPlayerWonRun += PlayerWon;
+        RunsManager.OnPlayerWonRun += PlayerWonLost;
+        RunsManager.OnPlayerLostRun += PlayerWonLost;
         PlayerAttack.OnEnemyHit += PlayerGaveDamage;
         Enemy.OnEnemyHit += EnemyGaveDamage;
         Enemy.OnEnemyDied += EnemyDied;
@@ -32,7 +34,8 @@ public class GameRunStatistics : MonoBehaviour
     private void OnDisable()
     {
         RunsManager.OnRunStart -= StartTimer;
-        RunsManager.OnPlayerWonRun -= PlayerWon;
+        RunsManager.OnPlayerWonRun -= PlayerWonLost;
+        RunsManager.OnPlayerLostRun -= PlayerWonLost;
         PlayerAttack.OnEnemyHit -= PlayerGaveDamage;
         Enemy.OnEnemyHit -= EnemyGaveDamage;
         Enemy.OnEnemyDied -= EnemyDied;
@@ -44,14 +47,16 @@ public class GameRunStatistics : MonoBehaviour
         timer.Start();
         collectData = true;
     }
-    private void PlayerWon(BountySO bountySO)
+    private void PlayerWonLost(BountySO bountySO, bool wonRun)
     {
         timer.Stop();
         collectData = false;
         statistics.timeTakenToFinish = timer.Elapsed.TotalSeconds;
         statistics.bountyName = bountySO.bountyName;
         statistics.coinsGained += bountySO.coinsReward;
+        statistics.didWonRun = wonRun;
         OnShowStatistics?.Invoke(statistics);
+        SceneController.GamePaused = true;
     }
     private void PlayerGaveDamage(Enemy _, float damage, Vector3 __, Transform ___)
     {
@@ -75,6 +80,7 @@ public class GameRunStatistics : MonoBehaviour
     }
     private void PlayerGetCoinsFromRunsRewards(int amount)
     {
+        if(!collectData) return;
         statistics.coinsGained += amount;
     }
 }

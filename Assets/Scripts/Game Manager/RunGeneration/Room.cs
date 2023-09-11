@@ -17,7 +17,7 @@ public class Room : MonoBehaviour
 {
     public static event Action<List<EnemyStatType>, float, Enemy> OnModifierForEnemy;
 
-    public static event Action<Transform> OnPlayerEnterBossRoom;
+    public static event Action<Transform, BoxCollider> OnPlayerEnterBossRoom;
     public static event Action<Room> OnPlayerDeafetBossRoom;
 
     public event Action<Room> OnPlayerFinishedRoom;
@@ -162,7 +162,7 @@ public class Room : MonoBehaviour
         bossEnemy = Instantiate(enemiesToSpawn[0], anchorPoint.position + Vector3.up * .2f, Quaternion.identity).GetComponent<Enemy>();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         bossEnemy.OnEnemyDeath += BossDead;
-        OnPlayerEnterBossRoom?.Invoke(transform);
+        OnPlayerEnterBossRoom?.Invoke(transform, spawnAreaCollider);
     }
     private IEnumerator BuildNavMeshDelayed()
     {

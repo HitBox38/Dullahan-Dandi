@@ -19,6 +19,9 @@ public class HeadStorageUI : MonoBehaviour
     [Header("Head Selection")]
     [SerializeField] private Button selectHeadButton;
 
+    [Header("First Time Mark")]
+    [SerializeField] private GameObject markObject;
+
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .25f);
@@ -117,6 +120,7 @@ public class HeadStorageUI : MonoBehaviour
         if(activate)
         {
             StartCoroutine(SetActiveDelayed());
+            if(markObject.activeInHierarchy) markObject.SetActive(false);
         }
         else 
         {
