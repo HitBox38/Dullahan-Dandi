@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
-  m_Name: LooseGround
+  m_Name: Less Enemies
   m_EditorClassIdentifier: 
-  modifierName: Loose Ground
-  modifierDescription: 50% more speed for everyone!
-  modifierVariable: 1.5
+  modifierName: Less Enemies
+  modifierDescription: 20% less enemies
+  modifierVariable: 0.8
   modifierEffects:
-    playerModifierStatTypes: 01000000
-    enemyModifierStatTypes: 01000000
+    playerModifierStatTypes: 
+    enemyModifierStatTypes: 
     headAbilityModifiers: []
-    enemiesSpawnerModifier: 0
+    enemiesSpawnerModifier: 1
     runsLengthModifier: 0
-  modifierChancesToAppear: 10
+  modifierChancesToAppear: 41

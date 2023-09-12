@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: SwampyLands
   m_EditorClassIdentifier: 
   bountyName: Swamp Lands
-  bountyDescription: movement of all is slowed (by 20%)
+  bountyDescription: Swampy Ground slows movement of all (by 20%)
   bountyChancesToAppear: 90.4
   minModifierAmount: 0
-  maxModifierAmount: 0
+  maxModifierAmount: 2
   coinsReward: 50
-  bountyModifiers: []
+  allBountyModifiers: []
   bountyPredefinedModifiers:
   - {fileID: 11400000, guid: 862a24c36a430f74d94817a1b3a5e1e4, type: 2}
+  bountyModifiers: []

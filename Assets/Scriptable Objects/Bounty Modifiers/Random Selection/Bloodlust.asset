@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
-  m_Name: SwampyGround
+  m_Name: Bloodlust
   m_EditorClassIdentifier: 
-  modifierName: Loose Ground
-  modifierDescription: movement of all is slowed by 20%
-  modifierVariable: 0.8
+  modifierName: Bloodlust
+  modifierDescription: 15% more damage to foes and to you too
+  modifierVariable: 1.15
   modifierEffects:
-    playerModifierStatTypes: 01000000
-    enemyModifierStatTypes: 01000000
+    playerModifierStatTypes: 00000000
+    enemyModifierStatTypes: 02000000
     headAbilityModifiers: []
     enemiesSpawnerModifier: 0
     runsLengthModifier: 0
-  modifierChancesToAppear: 15
+  modifierChancesToAppear: 49.7

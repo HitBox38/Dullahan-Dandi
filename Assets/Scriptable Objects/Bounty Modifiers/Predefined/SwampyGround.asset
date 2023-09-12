@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
-  m_Name: Longer Run
+  m_Name: SwampyGround
   m_EditorClassIdentifier: 
-  modifierName: More Rooms
-  modifierDescription: 20% more rooms
-  modifierVariable: 1.2
+  modifierName: LakeSide
+  modifierDescription: enemies are refreshed (and have + 15% HP)
+  modifierVariable: 1.15
   modifierEffects:
     playerModifierStatTypes: 
-    enemyModifierStatTypes: 
+    enemyModifierStatTypes: 00000000
     headAbilityModifiers: []
     enemiesSpawnerModifier: 0
-    runsLengthModifier: 1
-  modifierChancesToAppear: 15
+    runsLengthModifier: 0
+  modifierChancesToAppear: 49.2

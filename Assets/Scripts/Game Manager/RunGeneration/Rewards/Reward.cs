@@ -137,6 +137,7 @@ public class Reward : MonoBehaviour
                 break;
             case 3:
                 type = PlayerStatsType.Toughness;
+                OnRewardHeal?.Invoke(25);
                 break;
         }
         OnRewardGiveRandomBuff?.Invoke(type);

@@ -114,8 +114,8 @@ public class RunsManager : MonoBehaviour
         }
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         _currentBounty = sc.GetCurrentBounty;
-        if(_currentBounty.bountyModifiers.Count <= 0) yield break;
-        foreach(BountyModifierSO modifier in _currentBounty.bountyModifiers)
+        if(_currentBounty.allBountyModifiers.Count <= 0) yield break;
+        foreach(BountyModifierSO modifier in _currentBounty.allBountyModifiers)
         {
             if(modifier.modifierEffects.playerModifierStatTypes.Count > 0)
                 OnModifierForPlayer?.Invoke(modifier.modifierEffects.playerModifierStatTypes, modifier.modifierVariable);

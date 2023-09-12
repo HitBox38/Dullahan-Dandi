@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
-  m_Name: Bloodlust
+  m_Name: More Enemys
   m_EditorClassIdentifier: 
-  modifierName: Bloodlust
-  modifierDescription: 15% more damage to foes and to you too
-  modifierVariable: 1.15
+  modifierName: More Enemies
+  modifierDescription: 20% more enemies
+  modifierVariable: 1.2
   modifierEffects:
-    playerModifierStatTypes: 00000000
-    enemyModifierStatTypes: 02000000
+    playerModifierStatTypes: 
+    enemyModifierStatTypes: 
     headAbilityModifiers: []
-    enemiesSpawnerModifier: 0
+    enemiesSpawnerModifier: 1
     runsLengthModifier: 0
-  modifierChancesToAppear: 30
+  modifierChancesToAppear: 45.3

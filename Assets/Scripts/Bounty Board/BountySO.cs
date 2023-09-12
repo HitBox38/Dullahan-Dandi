@@ -10,11 +10,14 @@ public class BountySO : ScriptableObject
     public int minModifierAmount;
     public int maxModifierAmount;
     public int coinsReward;
-    public List<BountyModifierSO> bountyModifiers = new();
+    public List<BountyModifierSO> allBountyModifiers = new();
     public List<BountyModifierSO> bountyPredefinedModifiers = new();
+    public List<BountyModifierSO> bountyModifiers = new();
 
     public void SetModifiers(List<BountyModifierSO> modifiers)
     {
         bountyModifiers = modifiers;
+        if(bountyModifiers.Count > 0) allBountyModifiers.AddRange(bountyModifiers);
+        if(bountyPredefinedModifiers.Count > 0) allBountyModifiers.AddRange(bountyPredefinedModifiers);
     }
 }

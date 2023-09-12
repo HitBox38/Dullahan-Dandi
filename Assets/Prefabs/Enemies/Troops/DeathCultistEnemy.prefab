@@ -121,8 +121,8 @@ MonoBehaviour:
     statType: 0
     activeModifiers: []
   speedStat:
-    statValue: 10
-    statMaxValue: 13
+    statValue: 9
+    statMaxValue: 12
     statType: 1
     activeModifiers: []
   strengthStat:

@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
-  m_Name: More Enemys
+  m_Name: ShorterRuns
   m_EditorClassIdentifier: 
-  modifierName: More Enemies
-  modifierDescription: 20% more enemies
-  modifierVariable: 1.2
+  modifierName: Less Rooms
+  modifierDescription: 20% less rooms
+  modifierVariable: 0.8
   modifierEffects:
     playerModifierStatTypes: 
     enemyModifierStatTypes: 
     headAbilityModifiers: []
-    enemiesSpawnerModifier: 1
-    runsLengthModifier: 0
-  modifierChancesToAppear: 25
+    enemiesSpawnerModifier: 0
+    runsLengthModifier: 1
+  modifierChancesToAppear: 60.9
