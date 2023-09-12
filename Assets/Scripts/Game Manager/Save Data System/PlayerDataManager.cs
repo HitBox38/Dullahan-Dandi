@@ -22,6 +22,7 @@ public class PlayerData
     //public List<PlayerChoicesData> allPlayerChoices;
     public List<PlayerStat> allPlayerStats;
     public int loginCount;
+    public int scenesMoved;
     public int playerCoins;
     public List<string> collectedHeads;
     public string equippedHead;
@@ -103,6 +104,7 @@ public class PlayerDataManager : MonoBehaviour
         HeadStorage.OnHeadCollectionUpdated += PlayerHeadsCollectionSaveData;
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
         DialogNPC.OnNpcLastDialogNode += AddNpcDataToSave;
+        if(sc) sc.OnSceneCounter += SceneCounterChange;
     }
 
     private void OnDisable()
@@ -114,6 +116,14 @@ public class PlayerDataManager : MonoBehaviour
         HeadStorage.OnHeadCollectionUpdated -= PlayerHeadsCollectionSaveData;
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
         DialogNPC.OnNpcLastDialogNode -= AddNpcDataToSave;
+        if(sc) sc.OnSceneCounter -= SceneCounterChange;
+    }
+
+    private void SceneCounterChange(int count)
+    {
+        if(savedPlayerData == null) return;
+        savedPlayerData.scenesMoved = count;
+        SaveData();
     }
 
     private void HeadEquipChange(Head head)
@@ -296,5 +306,11 @@ public class PlayerDataManager : MonoBehaviour
             newData += (char)(data[i] ^ password[i % password.Length]);
         }
         return newData;
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveData();
+        SaveDialogs();
     }
 }

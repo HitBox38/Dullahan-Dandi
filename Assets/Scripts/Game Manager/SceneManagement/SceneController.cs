@@ -29,6 +29,7 @@ public class SceneController : MonoBehaviour
     public int GetHamletSceneIndex => hamletSceneIndex;
     public int GetGameRunsSceneIndex => gameRunsSceneIndex;
     public BountySO GetCurrentBounty => _currentBounty;
+    public event Action<int> OnSceneCounter;
 
     private void OnEnable()
     {
@@ -36,6 +37,7 @@ public class SceneController : MonoBehaviour
         BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
         PauseMenu.OnGameRestart += MoveToHamletScene;
+        PlayerDataManager.OnGameLoadedPlayerData += LoadSceneCounter;
     }
 
     private void OnDisable()
@@ -44,6 +46,12 @@ public class SceneController : MonoBehaviour
         BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet -= MoveToHamletScene;
         PauseMenu.OnGameRestart -= MoveToHamletScene;
+        PlayerDataManager.OnGameLoadedPlayerData -= LoadSceneCounter;
+    }
+
+    private void LoadSceneCounter(PlayerData data)
+    {
+        _sceneCounter = data.scenesMoved;
     }
 
     private void MoveToBattleScene(BountySO bounty)
@@ -106,6 +114,7 @@ public class SceneController : MonoBehaviour
     private void SceneMoved(Scene from, Scene to)
     {
         _sceneCounter++;
+        OnSceneCounter?.Invoke(_sceneCounter);
         OnSceneMove?.Invoke(_currentSceneIndex);
         // do curtain
         curtainImage.DOColor(Color.clear, curtainTime);

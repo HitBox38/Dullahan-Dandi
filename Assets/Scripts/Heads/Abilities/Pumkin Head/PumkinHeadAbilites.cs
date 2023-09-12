@@ -70,10 +70,11 @@ public class PumkinHeadAbilites : HeadAbilityBase
 
     private IEnumerator ActiveAbilityCor()
     {
+        transform.SetParent(null);
         abilityCollider.SetActive(true);
-        abilityCollider.transform.DOScaleX(maxColliderRadius, vinesActiveTime); // only scaling sidewards not upwards
-        abilityCollider.transform.DOScaleZ(maxColliderRadius, vinesActiveTime);
-        Collider[] enemiesCollided = Physics.OverlapSphere(abilityCollider.transform.position, abilityCollider.transform.lossyScale.z, enemiesLayer);
+        abilityCollider.transform.DOScale(maxColliderRadius, vinesActiveTime);
+        // abilityCollider.transform.DOScaleZ(maxColliderRadius, vinesActiveTime);
+        Collider[] enemiesCollided = Physics.OverlapSphere(abilityCollider.transform.position, maxColliderRadius + .15f, enemiesLayer);
         if(enemiesCollided.Length > 0)
         {
             foreach(Collider c in enemiesCollided)
@@ -83,9 +84,11 @@ public class PumkinHeadAbilites : HeadAbilityBase
             }
         }
         yield return new WaitForSeconds(activeTime);
-        abilityCollider.transform.DOScaleX(startColliderRadius, 0);
-        abilityCollider.transform.DOScaleZ(startColliderRadius, 0);
+        abilityCollider.transform.DOScale(startColliderRadius, 0);
+        // abilityCollider.transform.DOScaleZ(startColliderRadius, 0);
         abilityCollider.SetActive(false);
+        transform.SetParent(playerTransform.GetChild(2), false);
+        transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         activeCoroutine = null;
     }
 
