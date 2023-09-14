@@ -973,7 +973,7 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      Assets forest_22: 363750354
+      Assets forest_63: -1937378766
       Assets forest_12: -932543544
       Assets forest_71: -750418857
       Assets forest_24: 27884895
@@ -1105,7 +1105,7 @@ TextureImporter:
       Assets forest_92: -1980349570
       Assets forest_84: 575630429
       Assets forest_20: -617330823
-      Assets forest_63: -1937378766
+      Assets forest_22: 363750354
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

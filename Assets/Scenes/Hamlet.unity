@@ -252,6 +252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   persistent: 0
+  matchParentRotation: 0
 --- !u!212 &170132627
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -835,6 +836,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   persistent: 0
+  matchParentRotation: 0
 --- !u!212 &660403836
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1616,6 +1618,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   persistent: 0
+  matchParentRotation: 0
 --- !u!212 &1284182752
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2315,6 +2318,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   persistent: 0
+  matchParentRotation: 0
 --- !u!212 &1645893580
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2539,6 +2543,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   persistent: 0
+  matchParentRotation: 0
 --- !u!212 &1970737065
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2731,6 +2736,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   persistent: 0
+  matchParentRotation: 0
 --- !u!212 &2122340876
 SpriteRenderer:
   m_ObjectHideFlags: 0
