@@ -24,6 +24,8 @@ public class PlayerData
     public int loginCount;
     public int scenesMoved;
     public int playerCoins;
+    public int bountiesCompleted = 0;
+    public int bountiesFailed = 0;
     public List<string> collectedHeads;
     public string equippedHead;
 
@@ -104,6 +106,8 @@ public class PlayerDataManager : MonoBehaviour
         HeadStorage.OnHeadCollectionUpdated += PlayerHeadsCollectionSaveData;
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
         DialogNPC.OnNpcLastDialogNode += AddNpcDataToSave;
+        RunsManager.OnPlayerWonRun += PlayerCompletedBounty;
+        RunsManager.OnPlayerLostRun += PlayerFailedBounty;
         if(sc) sc.OnSceneCounter += SceneCounterChange;
     }
 
@@ -116,9 +120,22 @@ public class PlayerDataManager : MonoBehaviour
         HeadStorage.OnHeadCollectionUpdated -= PlayerHeadsCollectionSaveData;
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
         DialogNPC.OnNpcLastDialogNode -= AddNpcDataToSave;
+        RunsManager.OnPlayerWonRun -= PlayerCompletedBounty;
+        RunsManager.OnPlayerLostRun -= PlayerFailedBounty;
         if(sc) sc.OnSceneCounter -= SceneCounterChange;
+        
     }
 
+    private void PlayerCompletedBounty(BountySO _, bool __)
+    {
+        savedPlayerData.bountiesCompleted += 1;
+        SaveData();
+    }
+    private void PlayerFailedBounty(BountySO _, bool __)
+    {
+        savedPlayerData.bountiesFailed += 1;
+        SaveData();
+    }
     private void SceneCounterChange(int count)
     {
         if(savedPlayerData == null) return;

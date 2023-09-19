@@ -92,7 +92,7 @@ MonoBehaviour:
   enemiesToSpawn:
   - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
   - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
-  enemiesToSpawnMultiplierBase: 0
+  enemiesToSpawnMultiplierBase: 1
   maxEnemiesToSpawn: 4
   spawnAreaCollider: {fileID: 9091029107909903263}
   isBossRoom: 0

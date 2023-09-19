@@ -139,7 +139,7 @@ MonoBehaviour:
   targetUpdateDelay: 0.05
   attackPushBackMulitplier: 2
   playerScannerGoBackRadius: 9.5
-  attackReloadTime: 1
+  attackReloadTime: 1.25
   attackProjectilePrefab: {fileID: 6274782008849270136, guid: bc5a10d8c6c297648a068bc9f6946bb7, type: 3}
 --- !u!1001 &1683827632659863493
 PrefabInstance:

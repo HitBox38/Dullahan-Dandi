@@ -3,6 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using DG.Tweening;
+using Unity.VisualScripting;
+
+[Serializable]
+public class SerializableBossesLibrary
+{
+  public List<int> bountySuccessRequired = new();
+  public List<Enemy> bossToSpawn = new();
+}
 
 public class RunsManager : MonoBehaviour
 {
@@ -15,12 +23,16 @@ public class RunsManager : MonoBehaviour
     public static event Action<BountySO, bool> OnPlayerWonRun;
     public static event Action<BountySO, bool> OnPlayerLostRun;
     public static event Action OnRunStart;
+    public static event Action<Enemy> OnUpdateBoss;
 
     private SceneController sc;
     private BountySO _currentBounty = null;
     private bool didPlayerLoadData = false;
     private RunGenerator runGenerator;
     private List<Room> roomsLeftForPlayer = null;
+
+    private int currentBossIndex = 0;
+    [SerializeField] private SerializableBossesLibrary bossesAndTheirBountyIndex;
 
     // public PlayerStatistics Statistics {get; private set;} = null;
     public bool IsPlayerInRun {get; private set;} = false;
@@ -42,6 +54,7 @@ public class RunsManager : MonoBehaviour
         Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated += UpdateRoomsList;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
+        PlayerDataManager.OnGameLoadedNewSceneData += GetWonRuns;
     }
 
     private void OnDisable()
@@ -53,38 +66,58 @@ public class RunsManager : MonoBehaviour
         Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
         runGenerator.OnRoomsGenerated -= UpdateRoomsList;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
+        PlayerDataManager.OnGameLoadedNewSceneData -= GetWonRuns;
     }
     private void UpdateRoomsList(List<Room> rooms)
     {
         roomsLeftForPlayer = rooms;
-        // foreach(Room room in roomsLeftForPlayer)
-        // {
-        //     room.OnPlayerFinishedRoom += PlayerFinishedRoom;
-        // }
+        OnUpdateBoss?.Invoke(bossesAndTheirBountyIndex.bossToSpawn[currentBossIndex]);
+    }
+
+    private void GetWonRuns(PlayerData data)
+    {
+        if(data.bountiesCompleted == 0 && data.bountiesFailed == 0)
+        {
+            // first run TODO: make run easy
+        }
+        else if(data.bountiesCompleted >= 1)
+        {
+            int bossIndex = 0;
+            for(int i = 0; i < bossesAndTheirBountyIndex.bountySuccessRequired.Count; i++)
+            {
+                if(bossesAndTheirBountyIndex.bountySuccessRequired[i] > data.bountiesCompleted) break;
+                bossIndex = i;
+            }
+            // goto RunGenerator
+            currentBossIndex = bossIndex;
+        }
     }
 
     private void PlayerFinishedRoom(Room room)
     {
-        if(room.GetIsBossRoom) OnPlayerWonRun?.Invoke(_currentBounty, true);
+        if(room.GetIsBossRoom) 
+        {
+            OnPlayerWonRun?.Invoke(_currentBounty, true);
+            IsPlayerInRun = false;
+        } 
         roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
         roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
     }
 
-    private void Update()
-    {
-        if(IsPlayerInRun)
-        {
-            if(roomsLeftForPlayer.Count <= 0)
-            {
-                //OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
-                OnPlayerWonRun?.Invoke(_currentBounty, true);
-                IsPlayerInRun = false;
-            }
-        }
-        
-    }
+    // private void Update()
+    // {
+    //     if(IsPlayerInRun)
+    //     {
+    //         if(roomsLeftForPlayer.Count <= 0)
+    //         {
+    //             //OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
+    //             OnPlayerWonRun?.Invoke(_currentBounty, true);
+    //             IsPlayerInRun = false;
+    //         }
+    //     }
+    // }
 
     private void PlayerLoadedData()
     {

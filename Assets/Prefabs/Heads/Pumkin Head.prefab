@@ -188,8 +188,8 @@ MonoBehaviour:
   activeAbilityStartPower: 2
   activeAbilityReloadTime: 3
   activeGrowTimeMultiplier: 0.05
-  activeStayTime: 4
-  maxColliderRadius: 5
+  activeStayTime: 5
+  maxColliderRadius: 8
   startColliderRadius: 0.2
   abilityCollider: {fileID: 6115656344134958498}
   enemiesLayer:

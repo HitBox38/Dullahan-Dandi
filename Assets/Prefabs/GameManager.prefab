@@ -354,6 +354,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75ef5144403413d448f7e0885b9ed325, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  bossesAndTheirBountyIndex:
+    bountySuccessRequired: 000000000100000002000000
+    bossToSpawn:
+    - {fileID: 7457116913405262192, guid: 7b00460886aba4c4ebeb6c65500f747c, type: 3}
+    - {fileID: 1464252811805655721, guid: 305e2eba9ff95484d8b6e484e36845ec, type: 3}
+    - {fileID: 6626978541335540777, guid: 5762300edb052934d828238bed10de51, type: 3}
 --- !u!114 &4501064637145715322
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -387,7 +393,7 @@ MonoBehaviour:
   bossRoomPrefab: {fileID: 6883983298195531344, guid: 2070bb46b0e1d7c4f83559af4003335a, type: 3}
   minRoomCount: 8
   maxRoomCount: 12
-  generationTries: 3
+  generationTries: 6
 --- !u!1 &3955079454858992395
 GameObject:
   m_ObjectHideFlags: 0

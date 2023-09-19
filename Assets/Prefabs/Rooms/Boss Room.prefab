@@ -466,7 +466,7 @@ MonoBehaviour:
   roomType: 2
   isFirstRoom: 0
   enemiesToSpawn:
-  - {fileID: 6374580974529064012, guid: 5762300edb052934d828238bed10de51, type: 3}
+  - {fileID: 5202704547094570635, guid: 7b00460886aba4c4ebeb6c65500f747c, type: 3}
   enemiesToSpawnMultiplierBase: 0
   maxEnemiesToSpawn: 0
   spawnAreaCollider: {fileID: 4479455851962908210}

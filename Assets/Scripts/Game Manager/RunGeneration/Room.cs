@@ -55,12 +55,19 @@ public class Room : MonoBehaviour
     {
         RunsManager.OnModifierForEnemy += EnemyModifiersGetter;
         RunsManager.OnModifierForRoom += SetEnemiesCountMultiplier;
+        if(isBossRoom) RunsManager.OnUpdateBoss += ChangeBoss;
     }
 
     private void OnDisable()
     {
         RunsManager.OnModifierForEnemy -= EnemyModifiersGetter;
         RunsManager.OnModifierForRoom -= SetEnemiesCountMultiplier;
+        if(isBossRoom) RunsManager.OnUpdateBoss -= ChangeBoss;
+    }
+
+    private void ChangeBoss(Enemy boss)
+    {
+        enemiesToSpawn[0] = boss.gameObject;
     }
 
     private void EnemyModifiersGetter(List<EnemyStatType> statModifiers, float modifierValue)
