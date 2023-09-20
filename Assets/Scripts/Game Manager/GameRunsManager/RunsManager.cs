@@ -52,7 +52,7 @@ public class RunsManager : MonoBehaviour
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
         RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
-        runGenerator.OnRoomsGenerated += UpdateRoomsList;
+        runGenerator.OnRoomGenerated += UpdateRoomsList;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData += GetWonRuns;
     }
@@ -64,13 +64,14 @@ public class RunsManager : MonoBehaviour
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
         RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
-        runGenerator.OnRoomsGenerated -= UpdateRoomsList;
+        runGenerator.OnRoomGenerated -= UpdateRoomsList;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData -= GetWonRuns;
     }
-    private void UpdateRoomsList(List<Room> rooms)
+    private void UpdateRoomsList(Room room)
     {
-        roomsLeftForPlayer = rooms;
+        roomsLeftForPlayer ??= new();
+        roomsLeftForPlayer.Add(room);
         OnUpdateBoss?.Invoke(bossesAndTheirBountyIndex.bossToSpawn[currentBossIndex]);
     }
 
@@ -99,11 +100,19 @@ public class RunsManager : MonoBehaviour
         {
             OnPlayerWonRun?.Invoke(_currentBounty, true);
             IsPlayerInRun = false;
-        } 
+        }
         roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
-        roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+        if(room.GetIsBranchingRoom)
+        {
+            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+            roomsLeftForPlayer[1].entrance.DOMoveY(-25, 2);
+        }
+        else
+        {
+            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+        }
     }
 
     // private void Update()
@@ -130,6 +139,7 @@ public class RunsManager : MonoBehaviour
         if(index == sc.GetGameRunsSceneIndex)
         {
             StartCoroutine(StartMods());
+            roomsLeftForPlayer = new();
             // Statistics = new();
         }
         else

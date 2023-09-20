@@ -84,7 +84,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entrance: {fileID: 6534407412072897912}
   exit: {fileID: 5917502867435977942}
-  exitPoint: {fileID: 87757338651957644}
+  exitPoints:
+  - {fileID: 87757338651957644}
   enterPoint: {fileID: 2173342669670065627}
   anchorPoint: {fileID: 4519250760794775722}
   roomType: 0
@@ -96,6 +97,7 @@ MonoBehaviour:
   maxEnemiesToSpawn: 4
   spawnAreaCollider: {fileID: 9091029107909903263}
   isBossRoom: 0
+  isBranchingRoom: 0
   wallsLayers:
     serializedVersion: 2
     m_Bits: 192

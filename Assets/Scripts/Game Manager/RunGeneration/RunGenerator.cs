@@ -1,10 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
 
 public class RunGenerator : MonoBehaviour
 {
-    public event Action<List<Room>> OnRoomsGenerated;
+    public event Action<Room> OnRoomGenerated;
     [SerializeField] private Room[] roomPrefabs;
     [SerializeField] private Room bossRoomPrefab;
     [SerializeField] private int minRoomCount = 10;
@@ -15,16 +16,20 @@ public class RunGenerator : MonoBehaviour
     private Room lastRoom;
     private float roomMultiplier = 1;
 
+    private bool isBranchedRoom = false;
+
     private void OnEnable()
     {
         RunsManager.OnRunStart += InitializeDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
+        Room.OnPlayerEnterRoom += PlayerEnteredRoom;
     }
 
     private void OnDisable()
     {
         RunsManager.OnRunStart -= InitializeDungeon;
         RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
+        Room.OnPlayerEnterRoom -= PlayerEnteredRoom;
     }
 
     private void RoomGenerationMod(float num)
@@ -32,10 +37,19 @@ public class RunGenerator : MonoBehaviour
         roomMultiplier = num;
     }
 
+    private void PlayerEnteredRoom(Room room)
+    {
+        if(lastRoom.GetIsBranchingRoom && room.GetRoomIndex > lastRoom.GetRoomIndex) 
+        {
+            lastRoom = room;
+            isBranchedRoom = false;
+        } 
+    }
+
     private void InitializeDungeon()
     {
         InitializeRoomBag();
-        GenerateDungeon();
+        StartCoroutine(GenerateDungeon());
     }
 
     private void InitializeRoomBag()
@@ -43,7 +57,7 @@ public class RunGenerator : MonoBehaviour
         roomBag = new List<Room>(roomPrefabs);
     }
 
-    private void GenerateDungeon()
+    private IEnumerator GenerateDungeon()
     {
         ShuffleRoomBag();
 
@@ -61,80 +75,88 @@ public class RunGenerator : MonoBehaviour
             if(i == 0)
             {
                 int rInd = UnityEngine.Random.Range(0, roomBag.Count);
+                while(roomBag[rInd].GetIsBranchingRoom)
+                {
+                    rInd = UnityEngine.Random.Range(0, roomBag.Count);
+                    yield return null;
+                }
                 Room firstRoom = Instantiate(roomBag[rInd]);
                 firstRoom.transform.position = Vector3.zero;
                 firstRoom.isFirstRoom = true;
                 instantiatedRooms.Add(firstRoom);
                 lastRoom = firstRoom;
                 roomBag.RemoveAt(rInd);
+                OnRoomGenerated?.Invoke(firstRoom);
                 continue;
             }
             else if(i == roomCount - 1) // last room boss room
             {
                 // instantiate boss room
-                Room bossRoom = PlaceRoom(bossRoomPrefab, instantiatedRooms[^1]);
+                Room bossRoom = PlaceRoom(bossRoomPrefab, instantiatedRooms[^1], lastRoom.exitPoints[0]);
                 bossRoom.SetRoomIndex(i + 1);
                 instantiatedRooms.Add(bossRoom);
+                OnRoomGenerated?.Invoke(bossRoom);
                 break;
             }
-
-            for(int j = 0; j < generationTries; j++)
-            {
-                // foreach (Room room in instantiatedRooms)
-                // {
-                //     if (IsPointOverlapping(room, newRoom.anchorPoint.position) || IsPointOverlapping(room, newRoom.enterPoint.position))
-                //     {
-                //         Destroy(newRoom.gameObject);
-                //         roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-                //         newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
-                //         newRoom.SetRoomIndex(i + 1);
-                //     }
-                //     else
-                //     {
-                //         int nextRoomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-                //         nextRoom = PlaceRoom(roomBag[nextRoomIndex], newRoom);
-                //         if(IsPointOverlapping(room, nextRoom.anchorPoint.position))
-                //         {
-                //             Destroy(newRoom.gameObject);
-                //             roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-                //             newRoom = PlaceRoom(roomBag[roomIndex], lastRoom);
-                //             newRoom.SetRoomIndex(i + 1);
-                //             Destroy(nextRoom.gameObject);
-                //         }
-                //         else
-                //         {
-                //             Destroy(nextRoom.gameObject);
-                //             break;
-                //         }
-                //     }
-                // }
-                
-            }
-            Room newRoom = TryPlaceRoom(lastRoom, instantiatedRooms);
+            Room newRoom = TryPlaceRoom(lastRoom, instantiatedRooms, lastRoom.exitPoints[0]);
             if(newRoom != null)
             {
                 // If the new room was placed successfully, add it to the list of instantiated rooms
                 instantiatedRooms.Add(newRoom);
                 newRoom.SetRoomIndex(i + 1);
                 lastRoom = newRoom;
-                continue;
+                OnRoomGenerated?.Invoke(newRoom);
+                if (newRoom.GetIsBranchingRoom)
+                {
+                    HandleBranchingRoom(newRoom, instantiatedRooms);
+                }
             }
-            //instantiatedRooms.Add(newRoom);
-            
-            // lastRoomExit = newRoom.exitPoint.position;
-
-            //lastRoom = newRoom;
-
-            // Remove the instantiated room from the roomBag
-            //roomBag.RemoveAt(roomIndex);
+            while(isBranchedRoom)
+            {
+                yield return null;
+            }
         }
-        OnRoomsGenerated?.Invoke(instantiatedRooms);
     }
 
-    private Room TryPlaceRoom(Room previousRoom, List<Room> instantiatedRooms)
+    private void HandleBranchingRoom(Room branchingRoom, List<Room> instantiatedRooms)
     {
+        isBranchedRoom = true;
+        if (roomBag.Count == 0)
+        {
+            InitializeRoomBag();
+            ShuffleRoomBag();
+        }
         int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-        Room newRoom = PlaceRoom(roomBag[roomIndex], previousRoom);
+        while(roomBag[roomIndex].GetIsBranchingRoom)
+        {
+            roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+        }
+        foreach (Transform exitPoint in branchingRoom.exitPoints)
+        {
+            //Room newRoom = TryPlaceRoom(branchingRoom, instantiatedRooms, exitPoint);
+            Room newRoom = PlaceRoom(roomBag[roomIndex], branchingRoom, exitPoint);
+            // If the new room does not overlap with any of the previous rooms, return it
+
+            if (newRoom != null)
+            {
+                // If the new room was placed successfully, add it to the list of instantiated rooms
+                instantiatedRooms.Add(newRoom);
+                newRoom.SetRoomIndex(instantiatedRooms.Count);
+                OnRoomGenerated?.Invoke(newRoom);
+            }
+        }
+        roomBag.RemoveAt(roomIndex);
+    }
+
+    private Room TryPlaceRoom(Room previousRoom, List<Room> instantiatedRooms, Transform exitPoint)
+    {
+        if(roomBag.Count == 0)
+        {
+            InitializeRoomBag();
+            ShuffleRoomBag();
+        }
+        int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+        Room newRoom = PlaceRoom(roomBag[roomIndex], previousRoom, exitPoint);
 
         // Check if the new room overlaps with any of the previous rooms
         foreach (Room room in instantiatedRooms)
@@ -143,7 +165,7 @@ public class RunGenerator : MonoBehaviour
             {
                 // If the new room overlaps with a previous room, destroy it and return null
                 Destroy(newRoom.gameObject);
-                return TryPlaceRoom(previousRoom, instantiatedRooms);
+                return TryPlaceRoom(previousRoom, instantiatedRooms, exitPoint);
             }
         }
 
@@ -152,10 +174,11 @@ public class RunGenerator : MonoBehaviour
         return newRoom;
     }
 
-    private Room PlaceRoom(Room roomPrefab, Room previousRoom)
+    private Room PlaceRoom(Room roomPrefab, Room previousRoom, Transform exitPoint)
     {
         Room newRoom = Instantiate(roomPrefab);
-        newRoom.transform.position = previousRoom.exitPoint.position;
+        //newRoom.transform.position = previousRoom.exitPoint.position;
+        newRoom.transform.position = exitPoint.position;
         newRoom.transform.LookAt(previousRoom.anchorPoint.position);
 
         if(newRoom.roomType == RoomType.CornerTurnRight)

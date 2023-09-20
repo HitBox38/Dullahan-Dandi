@@ -16,7 +16,7 @@ public enum RoomType
 public class Room : MonoBehaviour
 {
     public static event Action<List<EnemyStatType>, float, Enemy> OnModifierForEnemy;
-
+    public static event Action<Room> OnPlayerEnterRoom;
     public static event Action<Transform, BoxCollider> OnPlayerEnterBossRoom;
     public static event Action<Room> OnPlayerDeafetBossRoom;
 
@@ -24,19 +24,22 @@ public class Room : MonoBehaviour
 
     public Transform entrance;
     public Transform exit;
-    public Transform exitPoint;
+    public Transform[] exitPoints;
     public Transform enterPoint;
     public Transform anchorPoint;
     public RoomType roomType;
     public bool isFirstRoom;
 
     public bool GetIsBossRoom => isBossRoom;
+    public bool GetIsBranchingRoom => isBranchingRoom;
+    public int GetRoomIndex => roomIndex;
 
     [SerializeField] private GameObject[] enemiesToSpawn;
     [SerializeField, Min(1)] private float enemiesToSpawnMultiplierBase;
     [SerializeField] private int maxEnemiesToSpawn;
     [SerializeField] private BoxCollider spawnAreaCollider;
     [SerializeField] private bool isBossRoom = false;
+    [SerializeField] private bool isBranchingRoom = false;
     [SerializeField] private LayerMask wallsLayers;
     private Enemy bossEnemy;
     private bool didPlayerEnter = false;
@@ -153,6 +156,7 @@ public class Room : MonoBehaviour
         {
             StartCoroutine(BuildNavMeshDelayed());
             didPlayerEnter = true;
+            OnPlayerEnterRoom?.Invoke(this);
             if(!isBossRoom && !isFirstRoom)
             {
                 StartCoroutine(SpawnEnemies());
