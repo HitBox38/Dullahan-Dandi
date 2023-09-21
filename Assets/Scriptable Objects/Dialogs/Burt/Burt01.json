@@ -1,6 +1,6 @@
 {
+  "title": "Burt 01",
   "start": "Hello",
-  "title": "Burt01",
   "nodes": [
     {
       "name": "\" its nice to see a friendly face\"",
@@ -13,22 +13,10 @@
           "text": "\"I did not know places like these were real.\"",
           "destination": "Burt laughing"
         },
-        {
-          "text": "\"It's so... peacefull \"",
-          "destination": "Burt Honest"
-        },
-        {
-          "text": "\"it's ok.. i guess\"",
-          "destination": "Burt insulted"
-        }
+        { "text": "\"It's so... peaceful.\"", "destination": "Burt Honest" },
+        { "text": "\"It's ok.. I guess.\"", "destination": "Burt insulted" }
       ],
-      "content": [
-        " \" so. what do you think of this place?\"",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"So, what do you think of this place?\""]
     },
     {
       "name": "\" well. its working. even the air feels safe.\"",
@@ -37,26 +25,17 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"Please tell me more of this place.\"", "destination": "Hamlet descritpion" },
         {
-          "text": "\"Please tell me more of this place\"",
-          "destination": "Hamlet descritpion"
-        },
-        {
-          "text": "\"Who is Lorcan? is he the mayor or something?\"",
+          "text": "\"Who is Lorcan? Is he the mayor or something?\"",
           "destination": "people of the hamlet"
         },
         {
-          "text": "\"I never imagined so many of us, especially in one place\"",
+          "text": "\"I never imagined so many of us, especially in one place.\"",
           "destination": "Burt laughing"
         }
       ],
-      "content": [
-        "Burt- smiling proudly \"yes\"",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["Smiling proudly \"yes\""]
     },
     {
       "name": "Burt Honest",
@@ -66,18 +45,11 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\" well. its working. even the air feels safe.\"",
+          "text": "\"Well, its working. Even the air feels safe.\"",
           "destination": "\" well. its working. even the air feels safe.\""
         }
       ],
-      "content": [
-        "\"Lorcan and I are working hard to keep this place that way\"",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Lorcan and I are working hard to keep this place that way.\""]
     },
     {
       "name": "Burt Laughing2",
@@ -87,20 +59,12 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "i find myself in need of a smith. could you help me?",
+          "text": "\"I find myself in need of a smith. Could you help me?\"",
           "destination": "Burt's shop"
         },
-        {
-          "text": "\"HaHaHa!!!!!!\"",
-          "destination": "Burt's blessing"
-        }
+        { "text": "\"Ha Ha Ha!!!!!!\"", "destination": "Burt's blessing" }
       ],
-      "content": [
-        "\"Ha Ha Ha Ha! Thank you for the kind words\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Ha Ha Ha Ha! Thank you for the kind words.\""]
     },
     {
       "name": "Burt insulted",
@@ -110,28 +74,19 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"I am just looking for my head. Didnt know this place was real\"",
+          "text": "\"I am just looking for my head. Didn't know this place was real.\"",
           "destination": "Burt laughing"
         },
         {
-          "text": "\"i just stumbled here on accident. what is this place?\"",
-          "destination": "Hamlet descritpion"
-        },
-        {
-          "text": "\"i... dont know. sorry.",
+          "text": "\"I just stumbled here on accident. What is this place?\"",
           "destination": "Hamlet descritpion"
         }
       ],
-      "content": [
-        "\"what brings you here of all places\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"What brings you to the forest of all places?\""]
     },
     {
       "name": "Burt laughing",
-      "affectionToAdd": 0,
+      "affectionToAdd": 1,
       "affectionRequired": 0,
       "giveBlessing": false,
       "giveHead": false,
@@ -140,21 +95,11 @@
           "text": "\"I just never saw so many, what is this place?\"",
           "destination": "Hamlet descritpion"
         },
-        {
-          "text": "\"who lives here\"",
-          "destination": "people of the hamlet"
-        },
-        {
-          "text": "\"a face like your's made me a believer!\"",
-          "destination": "Burt Laughing2"
-        }
+        { "text": "\"Who lives here?\"", "destination": "people of the hamlet" },
+        { "text": "\"A face like yours made me a believer!\"", "destination": "Burt Laughing2" }
       ],
       "content": [
-        "Burt- \"HAHAHAHAHA. a headless horsman not beleaving in fairytales. thats a first.\"",
-        "",
-        "Dulahan -",
-        "",
-        ""
+        "\"HAHAHAHAHA. A headless horseman not believing in fairytales. That's a first.\""
       ]
     },
     {
@@ -164,19 +109,9 @@
       "giveBlessing": true,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"I could use a smith to look in to my whip\"",
-          "destination": "Burt's shop"
-        }
+        { "text": "\"I could use a smith to look in to my whip.\"", "destination": "Burt's shop" }
       ],
-      "content": [
-        "\"Your allright Kid! Blessed be. i am here to help if you need me\"",
-        "",
-        "(recieve a blessing from burt)",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Your all right Kid! Blessed be. I am here to help if you need me.\""]
     },
     {
       "name": "Burt's shop",
@@ -187,11 +122,8 @@
       "choices": [],
       "content": [
         "Exhaling Proudly! ",
-        "\"i am the best smith from here to the ocean! Lets see how i can help you if you\"",
-        "",
-        "#go to shop",
-        "",
-        ""
+        "\"I am the best smith from here to the ocean! Lets see how I can help you if you.\"",
+        "#go to shop"
       ]
     },
     {
@@ -201,24 +133,18 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"How many of you are here?\"", "destination": "people of the hamlet" },
         {
-          "text": "\"how many of you are here?\"",
-          "destination": "people of the hamlet"
-        },
-        {
-          "text": "\"if you gave them a hand. I am not surprised it worked so well\"",
+          "text": "\"If you gave them a hand. I am not surprised it worked so well.\"",
           "destination": "Burt Laughing2"
         },
         {
-          "text": "\"and i see you job is the smith of this here place\"",
+          "text": "\"I see your job is the smith of this here place.\"",
           "destination": "\" well. its working. even the air feels safe.\""
         }
       ],
       "content": [
-        "\"this here is a quiet home for Fairy folk and ceatures of legend. with our colective effort we have remained self-sustainable and hidden for 200 years\"",
-        "",
-        "",
-        ""
+        "\"This here is a quiet home for Fairy folk and creatures of legend. With our collective effort we have remained self-sustainable and hidden for 200 years.\""
       ]
     },
     {
@@ -229,18 +155,11 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\" its nice to see a friendly face\"",
+          "text": "\"Its nice to see a friendly face\"",
           "destination": "\" its nice to see a friendly face\""
         }
       ],
-      "content": [
-        "\"good to see you again\"",
-        "",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Good to see you again.\""]
     },
     {
       "name": "people of the hamlet",
@@ -250,22 +169,17 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"if i happen to need a smith. could i seek your help?\"",
+          "text": "\"If I happen to need a smith. could I seek your help?\"",
           "destination": "Burt's shop"
         },
         {
-          "text": "\"you'r huge! and they still managed to hide you. i am impressed!",
+          "text": "\"You're huge! and they still managed to hide you. I am impressed!\"",
           "destination": "Burt Laughing2"
-        },
-        {
-          "text": "\"I see you are one of those who build\"",
-          "destination": "\" well. its working. even the air feels safe.\""
         }
       ],
       "content": [
-        "\"the mayor of this hamlet Eamon, Lorcan the town protector, myself as the town smith and about 60 other fairies are the residents of this here home. each one of us has a job. some build. some grow food. others help keep us hidden.\"",
-        "",
-        ""
+        "\"The mayor of this hamlet Eamon, Lorcan the town protector, myself as the town smith and about 60 other fairies are the residents of this here home.",
+        "Each one of us has a job. Some build. Some grow food. Others help keep us hidden.\""
       ]
     }
   ]

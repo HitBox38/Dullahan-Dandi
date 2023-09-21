@@ -1,6 +1,6 @@
 {
-  "start": "Hello",
   "title": "Burt02",
+  "start": "Hello",
   "nodes": [
     {
       "name": "Burt flattered",
@@ -10,21 +10,15 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"Then i will pour my pride in to my own work.\"",
+          "text": "\"Then I will pour my pride in to my own work.\"",
           "destination": "Burts Blessing"
         },
         {
-          "text": "\"And i only wish to give you a place to pour your pride in.\"",
+          "text": "\"And I only wish to give you a place to pour your pride in.\"",
           "destination": "Burts shop"
         }
       ],
-      "content": [
-        "\"Ha Ha. thank you Dullahan.",
-        "I put my pride in this work of mine\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Ha Ha. Thank you Dullahan.", "I put my pride in this work of mine\""]
     },
     {
       "name": "Burts Blessing",
@@ -34,16 +28,11 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"may i count on you once again to work on my weapons\"",
+          "text": "\"May I count on you once again to work on my weapons.\"",
           "destination": "Burts shop"
         }
       ],
-      "content": [
-        "\"Yes! that's the spirit! may you find the strength to do what you must\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Yes! That's the spirit! May you find the strength to do what you must.\""]
     },
     {
       "name": "Burts shop",
@@ -52,12 +41,7 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [],
-      "content": [
-        "\"lets make this whip of yours really dangerous\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Lets make this whip of yours really dangerous.\""]
     },
     {
       "name": "Death in a cage",
@@ -70,18 +54,12 @@
           "text": "\"what cage could they construct to hold a fay?\"",
           "destination": "The cults powers"
         },
-        {
-          "text": "\"How do I set them free?\"",
-          "destination": "Whack the cage. Real good."
-        }
+        { "text": "\"How do I set them free?\"", "destination": "Whack the cage. Real good." }
       ],
       "content": [
-        "\"eventually. ",
-        "No conection to nature and no freedom to interact with the veil as they please would drain them.",
-        "and eventually. yes. kill them.",
-        "",
-        "",
-        ""
+        "\"Eventually. ",
+        "No connection to nature and no freedom to interact with the veil as they please would drain them.",
+        "And eventually. Yes. Kill them.\""
       ]
     },
     {
@@ -91,26 +69,14 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"I got some of those cult bastards.\"", "destination": "doing good" },
+        { "text": "\"Could have been better.\"", "destination": "not doing good" },
         {
-          "text": "\"I got some of those Cult bastards\"",
-          "destination": "doing good"
-        },
-        {
-          "text": "\"Could have been better.\"",
-          "destination": "not doing good"
-        },
-        {
-          "text": "\"Those Humans whield power they shouldn't\"",
+          "text": "\"Those Humans wield power they shouldn't.\"",
           "destination": "The cults powers"
         }
       ],
-      "content": [
-        "",
-        "\"good to see you Dullahan. How Did the Hunt go?\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Good to see you Dullahan. How Did the Hunt go?\""]
     },
     {
       "name": "Please save as many as you can",
@@ -119,23 +85,14 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"how were the fairies trapped?\"",
-          "destination": "The cults powers"
-        },
-        {
-          "text": "\"they wil just . die there?\"",
-          "destination": "Death in a cage"
-        }
+        { "text": "\"How were the fairies trapped?\"", "destination": "The cults powers" },
+        { "text": "\"They will just, die there?\"", "destination": "Death in a cage" }
       ],
       "content": [
         "\"Thank you Dullahan.",
         "Please save as many of them as you can.",
-        "these fay are creatures of nature and freedom. ",
-        "Cages would spell their end.\"",
-        "",
-        "",
-        ""
+        "These fay are creatures of nature and freedom. ",
+        "Cages would spell their end.\""
       ]
     },
     {
@@ -146,7 +103,7 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"I trust your judgment is the assesment of might\"",
+          "text": "\"I trust your judgment is the assessment of might\"",
           "destination": "Burt flattered"
         },
         {
@@ -155,13 +112,10 @@
         }
       ],
       "content": [
-        "\"These ...Humans hold some power that is not rightfully theirs.",
-        "they weild it with disregard to the natural order.",
-        "I know not where they obtianed it from.",
-        "i only know of its potency. such as trapping Fairies.\"",
-        "",
-        "",
-        ""
+        "\"These... Humans hold some power that is not rightfully theirs.",
+        "They wield it with disregard to the natural order.",
+        "I know not where they obtained it from.",
+        "I only know of its potency. such as trapping Fairies.\""
       ]
     },
     {
@@ -172,26 +126,20 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"I will do the best i can. No one should live in chains\"",
+          "text": "\"I will do the best I can. No one should live in chains.\"",
           "destination": "Please save as many as you can"
         },
+        { "text": "\"How did they do it?\"", "destination": "The cults powers" },
         {
-          "text": "\"How did they do it?\"",
-          "destination": "The cults powers"
-        },
-        {
-          "text": "\"these hunst aren't easy I could use all the help i can get\"",
+          "text": "\"These hunts aren't easy I could use all the help I can get.\"",
           "destination": "you came back from the grave"
         }
       ],
       "content": [
         "\"Not all fairies are in this Hamlet.",
-        "some choose a solitary life.",
-        "and those 'Disciples Of Twilight' came out'a nowhere and started caging them up.",
-        "If you free them, i am sure they will help you.\"",
-        "",
-        "",
-        ""
+        "Some choose a solitary life.",
+        "And those 'Disciples Of Twilight' came outta nowhere and started Caging them up.",
+        "If you free them, I am sure they will help you.\""
       ]
     },
     {
@@ -201,21 +149,15 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"Last I heard humans can't do that.\"", "destination": "The cults powers" },
         {
-          "text": "\"Last i heard humans cant do that.\"",
-          "destination": "The cults powers"
-        },
-        {
-          "text": "\"could i count on your help in making shure my whip indeed 'whacks real hard'.\"",
+          "text": "\"Could I count on your help in making sure my whip indeed 'whacks real hard'.\"",
           "destination": "Burts shop"
         }
       ],
       "content": [
-        "\"after you kill the ones Protecting the cage.",
-        "In your size its just a matter of whacking it real hard\"",
-        "",
-        "",
-        ""
+        "\"After you kill the ones protecting the cage.",
+        "Its just a matter of whacking it real hard.\""
       ]
     },
     {
@@ -226,25 +168,23 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"i saw the fairies. but how did they trap them?\"",
+          "text": "\"I saw the fairies. But how did they trap them?\"",
           "destination": "The cults powers"
         },
         {
-          "text": "\"what fairies? i thought all of the faireis were here\"",
+          "text": "\"What fairies? I thought all of the fairies were here.\"",
           "destination": "Trapped fairies"
         },
         {
-          "text": "\"I will be shure to look out for them\"",
+          "text": "\"I will be sure to look out for them.\"",
           "destination": "Please save as many as you can"
         }
       ],
       "content": [
-        "\"Good to hear! People say they took some of the fairies in the forest and caged them up.",
+        "\"Good to hear! ",
+        "People say they took some of the fairies in the forest and caged them up.",
         "Serves them right! ",
-        "If you ask me.\"",
-        "",
-        "",
-        ""
+        "If you ask me.\""
       ]
     },
     {
@@ -262,17 +202,11 @@
           "text": "\"They got me with this strange, yet familiar, power.\"",
           "destination": "The cults powers"
         },
-        {
-          "text": "\"Any tips for my next escapade?\"",
-          "destination": "Trapped fairies"
-        }
+        { "text": "\"Any tips for my next escapade?\"", "destination": "Trapped fairies" }
       ],
       "content": [
         "\"Sorry to hear.",
-        "Next time the hunt will be successful. I believe it to be so.\"",
-        "",
-        "",
-        ""
+        "Next time the hunt will be successful. I believe it to be so.\""
       ]
     },
     {
@@ -282,22 +216,17 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"Do you think THEY have my head?\"", "destination": "The cults powers" },
         {
-          "text": "\"Do you think THEY have my head?\"",
-          "destination": "The cults powers"
-        },
-        {
-          "text": "\"to do so i will need the help of the best smith i know\"",
+          "text": "\"To do so I will need the help of the best smith I know.\"",
           "destination": "Burt flattered"
         }
       ],
       "content": [
         "\"You came out of a grave. ",
         "Twice.",
-        "you will get them eventually.",
-        "My gut feeling tells me so\" ",
-        "",
-        ""
+        "You will get them eventually.",
+        "My gut feeling tells me so.\" "
       ]
     }
   ]

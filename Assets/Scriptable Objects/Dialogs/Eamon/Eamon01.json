@@ -1,6 +1,6 @@
 {
-  "start": "Hello",
   "title": "Eamon01",
+  "start": "Hello",
   "nodes": [
     {
       "name": "Blesing",
@@ -8,19 +8,8 @@
       "affectionRequired": 0,
       "giveBlessing": true,
       "giveHead": false,
-      "choices": [
-        {
-          "text": "\"Thank you\"",
-          "destination": "goodbye"
-        }
-      ],
-      "content": [
-        "",
-        "\"bless your heart Dullahan. May luck be at your side. Blessed be.\"",
-        "",
-        "",
-        ""
-      ]
+      "choices": [{ "text": "\"Thank you.\"", "destination": "goodbye" }],
+      "content": ["\"Bless your heart Dullahan. May luck be at your side. Blessed be.\""]
     },
     {
       "name": "Forest Economy",
@@ -29,21 +18,12 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"Can humans be trusted?\"",
-          "destination": "some of them can"
-        },
-        {
-          "text": "\"what do you usually trade with?\"",
-          "destination": "I am Creating coins"
-        }
+        { "text": "\"Can humans be trusted?\"", "destination": "some of them can" },
+        { "text": "\"What do you usually trade with?\"", "destination": "I am Creating coins" }
       ],
       "content": [
-        "\"we trade with specific individuals we trust. like specific fairies and magical creatures who do not reside here. we also trade with very few and closly selected humans who help hide us and give us gifts.",
-        "they dont find us. we find them. usually we send a mesenger to trade.\"",
-        "",
-        "",
-        ""
+        "\"We trade with specific individuals we trust. Like specific fairies and magical creatures who do not reside here. We also trade with very few and closely selected humans who help hide us and give us gifts.",
+        "They don't find us. We find them. Usually we send a messenger to trade.\""
       ]
     },
     {
@@ -54,14 +34,11 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"greetings. i am Dullahan. i hear you are the Mayor of this place and came to make my pressence known.\"",
+          "text": "\"Greetings. I am Dullahan. I hear you are the Mayor of this place and came to make my presence known.\"",
           "destination": "Yes Yes"
         }
       ],
-      "content": [
-        "",
-        ""
-      ]
+      "content": ["Eamon is Busy looking over wanted posters with a stern expression."]
     },
     {
       "name": "I am Creating coins",
@@ -71,22 +48,19 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"If i find Coins on my sirch for my head i will be shure to spend them here\"",
+          "text": "\"If I find Coins on my search for my head I will be sure to spend them here.\"",
           "destination": "The cult"
         },
         {
-          "text": "\"aren't you scared someone will raid this place in search of that gold?\"",
+          "text": "\"Aren't you scared someone will raid this place in search of that gold?\"",
           "destination": "Magical hiding"
         }
       ],
       "content": [
-        "\"I am CONSTANTLY making coins. it is the only way to get them reliably so far.",
-        "I evoke them for hours on end untill the point of exhaustion. ",
-        "its... just ...\"",
-        "SIGH",
-        "",
-        "",
-        ""
+        "\"I am CONSTANTLY making coins. It is the only way to get them reliably so far.",
+        "I evoke them for hours on end until the point of exhaustion. ",
+        "Its... just...\"",
+        "SIGH"
       ]
     },
     {
@@ -96,20 +70,12 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"I'll se if i can help him out\"",
-          "destination": "Blesing"
-        },
-        {
-          "text": "\"why are these guys here\"",
-          "destination": "good go ask them"
-        }
+        { "text": "\"I'll se if I can help him out.\"", "destination": "Blesing" },
+        { "text": "\"Why are these guys here?\"", "destination": "good go ask them" }
       ],
       "content": [
         "\"Loracn our dear protector has been driving all unwanted guests away so far. ",
-        "we owe our safty to him\"",
-        "",
-        ""
+        "We owe our safety to him.\""
       ]
     },
     {
@@ -120,20 +86,17 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"if its so well hidden there is no reason to worry about the humans\"",
+          "text": "\"If its so well hidden there is no reason to worry about the humans.\"",
           "destination": "The cult"
         },
         {
-          "text": "\"how do you trade if its so hard to get here?\"",
+          "text": "\"How do you trade if its so hard to get here?\"",
           "destination": "Forest Economy"
         }
       ],
       "content": [
-        "\"the Sidhes and Brownies are skilled at weaving illusions and hiding this place in various sophisticated ways. some of them just make you wander elsewhere.",
-        "it is surprisingly hard to get here.",
-        "",
-        "",
-        ""
+        "\"The Sidhes and Brownies are skilled at weaving illusions and hiding this place in various sophisticated ways. Some of them just make you wander elsewhere.",
+        "It is surprisingly hard to get here."
       ]
     },
     {
@@ -143,27 +106,15 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"Do you think they have my head.\"",
-          "destination": "good go ask them"
-        },
-        {
-          "text": "\"what is the vail?\"",
-          "destination": "no time right now"
-        },
-        {
-          "text": "\"how have you delt with them so far?\"",
-          "destination": "Lorcan"
-        }
+        { "text": "\"Do you think they have my head.\"", "destination": "good go ask them" },
+        { "text": "\"What is the vail?\"", "destination": "no time right now" },
+        { "text": "\"How have you dealt with them so far?\"", "destination": "Lorcan" }
       ],
       "content": [
-        "\"these are no Normal Humans. they carry with them some dark pressence about them.",
-        "as if they commited a vial deed.",
-        "they can reach beyond the vail and draw some dark power from a place un-known to the living.",
-        "We can deal with normal humans but these guys posses magic they should'nt have.\"",
-        "",
-        "",
-        ""
+        "\"These are no Normal Humans. They carry some dark presence about them.",
+        "As if they committed a vial deed.",
+        "They can reach beyond the vail and draw some dark power from a place un-known to the living.",
+        "We can deal with normal humans but these ones posses magic they shouldn't have.\""
       ]
     },
     {
@@ -172,19 +123,11 @@
       "affectionRequired": 0,
       "giveBlessing": false,
       "giveHead": false,
-      "choices": [
-        {
-          "text": "\"see you soon Eamon\"",
-          "destination": "goodbye"
-        }
-      ],
+      "choices": [{ "text": "\"See you soon Eamon.\"", "destination": "goodbye" }],
       "content": [
         "\"YA think?!",
-        "of course you do. if you are a magical creature you sure as heck do.",
-        "anyhow i have to get back to work\"",
-        "",
-        "",
-        ""
+        "Of course you do. If you are a magical creature you sure as heck do.",
+        "Anyhow I have to get back to work.\""
       ]
     },
     {
@@ -198,27 +141,17 @@
           "text": "\"I thought Leprechauns were able to create gold coins\"",
           "destination": "I am Creating coins"
         },
-        {
-          "text": "\"Cult? \"",
-          "destination": "The cult"
-        },
+        { "text": "\"Cult? \"", "destination": "The cult" },
         {
           "text": "\"who do you tend to trade with from the outside?\"",
           "destination": "Forest Economy"
         },
-        {
-          "text": "\"what tricks?\"",
-          "destination": "Magical hiding"
-        }
+        { "text": "\"what tricks?\"", "destination": "Magical hiding" }
       ],
       "content": [
-        "\"Yes Yes. thank you for the courtacy. it is very appreciated. I am Eamon. the mayor.",
-        "but you see. i am quite buisy. a damn Human cult is wandering the forest so i must make shure that all the Sidhes and Brownies have no gaps in their tricks for even a moment.",
-        "and we are running very low on gold coins to trade with the outside and eachother.",
-        "",
-        "",
-        "",
-        ""
+        "\"Yes Yes. thank you for the courtesy. It is very appreciated. I am Eamon. The mayor.",
+        "But you see. I am quite busy. A damn Human cult is wandering the forest so I must make sure that all the Sidhes and Brownies have no gaps in their tricks for even a moment.",
+        "And we are running very low on gold coins to trade with the outside and each other.\""
       ]
     },
     {
@@ -228,21 +161,12 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"ill see what i can do\"",
-          "destination": "Blesing"
-        },
-        {
-          "text": "\"I will be going now\"",
-          "destination": "goodbye"
-        }
+        { "text": "\"ill see what i can do\"", "destination": "Blesing" },
+        { "text": "\"I will be going now\"", "destination": "goodbye" }
       ],
       "content": [
-        "\"I dont know but i sugge starting with asking that cult directly. And Violently.",
-        "i put up some bounties myself for some of their more crule memebers. and i will pay for every one of them taken down.\"",
-        "",
-        "",
-        ""
+        "\"I don't know but I suggest starting with asking that cult directly. And violently.",
+        "I put up some bounties myself for some of their more cruel members. And I will pay for every one of them taken down.\""
       ]
     },
     {
@@ -252,11 +176,7 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [],
-      "content": [
-        "\"see you soon Dullahan. and Happy hunting\" ",
-        "",
-        ""
-      ]
+      "content": ["\"See you soon Dullahan. And Happy hunting.\" "]
     },
     {
       "name": "no time right now",
@@ -265,22 +185,13 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"how does the cult know about the vail?\"",
-          "destination": "good go ask them"
-        },
-        {
-          "text": "\"i think i draw my power from there too\"",
-          "destination": "YA think?"
-        }
+        { "text": "\"How does the cult know about the vail?\"", "destination": "good go ask them" },
+        { "text": "\"I think I draw my power from there too.\"", "destination": "YA think?" }
       ],
       "content": [
-        "\"it's... hard to explain. and i am really busy.",
-        "but in short its that thing that seperates other existances from this one.",
-        "like the fay relm or the land of the dead.\"",
-        "",
-        "",
-        ""
+        "\"It's... hard to explain. And I am really busy.",
+        "But in short its that thing that separates other existences from this one.",
+        "Like the fay realm or the land of the dead.\""
       ]
     },
     {
@@ -291,15 +202,11 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"not so shure about that. Most humans can be crule\"",
+          "text": "\"Not so sure about that. Most humans can be cruel.\"",
           "destination": "The cult"
         }
       ],
-      "content": [
-        "\"Some of them can. But. i have a feeling you know that alredy\"",
-        "",
-        ""
-      ]
+      "content": ["\"Some of them can. But. I have a feeling you know that already.\""]
     }
   ]
 }

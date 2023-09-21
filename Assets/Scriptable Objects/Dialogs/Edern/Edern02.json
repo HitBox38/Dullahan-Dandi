@@ -1,6 +1,6 @@
 {
-  "start": "Hello",
   "title": "Edern02",
+  "start": "Hello",
   "nodes": [
     {
       "name": "About fairies",
@@ -9,28 +9,16 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"\"what's a Brownie?\"",
-          "destination": "brownies explained"
-        },
-        {
-          "text": "\"\"what can fairies do?\"",
-          "destination": "what fairy do"
-        },
-        {
-          "text": "\"Do you have special powers?\"",
-          "destination": "Ederns abilities"
-        }
+        { "text": "\"What's a Brownie?\"", "destination": "brownies explained" },
+        { "text": "\"What can fairies do?\"", "destination": "what fairy do" },
+        { "text": "\"Do you have special powers?\"", "destination": "Ederns abilities" }
       ],
       "content": [
-        "\"Most of the poeple in this Hamlet are Fairies of one type or another.",
-        "Some are like burt, giats. ",
-        "there are many of us. all from different kinds.",
-        "we are creatures of the Natural world with affinity to that wich lies beyond",
-        "but unlike the rest of the hamlet. i am a Brownie\"",
-        "",
-        "",
-        ""
+        "\"Most of the people in this Hamlet are Fairies of one type or another.",
+        "Some are like Burt, giants. ",
+        "There are many of us. all from different kinds.",
+        "We are creatures of the Natural world with affinity to that which lies beyond.",
+        "But unlike the rest of the hamlet. I am a Brownie.\""
       ]
     },
     {
@@ -40,25 +28,13 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"you really dont have t-\"",
-          "destination": "I insist"
-        },
-        {
-          "text": "\"Thank you very much. i feel better already\"",
-          "destination": "very good"
-        }
+        { "text": "\"You really don't have t-\"", "destination": "I insist" },
+        { "text": "\"Thank you very much. I feel better already.\"", "destination": "very good" }
       ],
       "content": [
-        "#only enter if you dont have the pumpkin head",
-        "",
-        "\"I wanted to ask about this. But i was afraid to be rude.",
-        "You don't have a head. And it seem to be unkomortable for you.",
-        "Please allow me to help.\"",
-        "",
-        "",
-        "",
-        ""
+        "\"I wanted to ask about this. But I was afraid to be rude.",
+        "You don't have a head. And it seem to be uncomfortable for you.",
+        "Please allow me to help.\""
       ]
     },
     {
@@ -68,22 +44,13 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"This is good to know\"",
-          "destination": "How can i help"
-        },
-        {
-          "text": "\"I am glad to have you on my side\"",
-          "destination": "Ha ha thanks"
-        }
+        { "text": "\"This is good to know.\"", "destination": "How can i help" },
+        { "text": "\"I am glad to have you on my side.\"", "destination": "Ha ha thanks" }
       ],
       "content": [
         "\"We Brownies do not sleep.",
-        "We do things . its our life.",
-        "But when we are young, we do need to sleep for long peroids of time to grow.",
-        "",
-        "",
-        ""
+        "We do things. It's our life.",
+        "But when we are young, we do need to sleep for long periods of time to grow."
       ]
     },
     {
@@ -93,23 +60,17 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"I don't think I do. not normally.\"", "destination": "Thank you and goodbye" },
         {
-          "text": "\"I dont think i do. not notmally\"",
-          "destination": "Thank you and goodbye"
-        },
-        {
-          "text": "\"I dont know. but you know what?! i would love to try. will you help me?\"",
+          "text": "\"I don't know. But you know what?! I would love to try. Will you help me?\"",
           "destination": "Blessing and goodbye"
         }
       ],
       "content": [
-        "\"Before you go i want to ask you something.",
-        "do you eat?",
-        "i want to bring snacks to my guests...",
-        "and... well...",
-        "",
-        "",
-        ""
+        "\"Before you go I want to ask you something.",
+        "Do you eat?",
+        "I want to bring snacks to my guests...",
+        "and... well...\""
       ]
     },
     {
@@ -120,13 +81,8 @@
       "giveHead": false,
       "choices": [],
       "content": [
-        "",
-        "\"It would be my honor to help you learn about food may every meal you have be delicious. ",
-        "Good hunting Dullhan\"",
-        "",
-        "",
-        "",
-        ""
+        "\"It would be my honor to help you learn about food may every meal you have be delicious.",
+        "Good hunting Dullahan.\""
       ]
     },
     {
@@ -136,24 +92,15 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"i'll be sure to come here if i need one.\"",
-          "destination": "How can i help"
-        },
-        {
-          "text": "\"Can all brownies make magical fruits?\"",
-          "destination": "brownies explained"
-        }
+        { "text": "\"I'll be sure to come here if I need one.\"", "destination": "How can i help" },
+        { "text": "\"Can all brownies make magical fruits?\"", "destination": "brownies explained" }
       ],
       "content": [
         "\"Yes! ",
-        "I grow magical fruits and plants, that is my very own secialty.",
-        "I am also a brownie. therefore i am fast.",
+        "I grow magical fruits and plants, that is my very own specialty.",
+        "I am also a brownie. Therefore I am fast.",
         "really fast.",
-        "that is how i can do all that i do.",
-        "",
-        "",
-        ""
+        "That is how I can do all that I do."
       ]
     },
     {
@@ -167,24 +114,15 @@
           "text": "\"When do you get to rest?\"",
           "destination": "Adult Brownies dont sleep, only kids do"
         },
-        {
-          "text": "\"How old are the kids?\"",
-          "destination": "Kids age"
-        },
-        {
-          "text": "\"what type of things do you grow here?\"",
-          "destination": "What grows here"
-        }
+        { "text": "\"How old are the kids?\"", "destination": "Kids age" },
+        { "text": "\"What type of things do you grow here?\"", "destination": "What grows here" }
       ],
       "content": [
         "\"Life here is pretty good.",
-        "I farm all evening untill the sun rises.",
-        "I then help the little ones learn about the world they live in untill noon.",
-        "then i help the other Good folk of the hamlet untill nightfall.",
-        "its an honest life. the kids love it here\"",
-        "",
-        "",
-        ""
+        "I farm all evening until the sun rises.",
+        "I then help the little ones learn about the world they live in until noon.",
+        "Then I help the other Good folk of the hamlet until nightfall.",
+        "Its an honest life. the kids love it here\""
       ]
     },
     {
@@ -193,18 +131,8 @@
       "affectionRequired": 0,
       "giveBlessing": false,
       "giveHead": false,
-      "choices": [
-        {
-          "text": "\"HA HA HA\"",
-          "destination": "How can i help"
-        }
-      ],
-      "content": [
-        "\"HA HA thank you.\"",
-        "",
-        "",
-        ""
-      ]
+      "choices": [{ "text": "\"HA HA HA.\"", "destination": "How can i help" }],
+      "content": ["\"HA HA thank you.\""]
     },
     {
       "name": "Hello",
@@ -213,17 +141,9 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"Hello once again, dear friend\"",
-          "destination": "How can i help"
-        }
+        { "text": "\"Hello once again, dear friend.\"", "destination": "How can i help" }
       ],
-      "content": [
-        "\"Hello there Dullahan. ",
-        "What brings you here? \"",
-        "",
-        ""
-      ]
+      "content": ["\"Hello there Dullahan. ", "What brings you here?\""]
     },
     {
       "name": "How can i help",
@@ -233,28 +153,20 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"I was wandering if you could tell me again about fairies\"",
+          "text": "\"I was wandering if you could tell me again about fairies.\"",
           "destination": "About fairies"
         },
         {
-          "text": "\"I am looking for my head and was wandering if you could help me\"",
+          "text": "\"I am looking for my head and was wandering if you could help me.\"",
           "destination": "About head"
         },
         {
-          "text": "\"I just wated to hear about your life here on the farm.\"",
+          "text": "\"I just wanted to hear about your life here on the farm.\"",
           "destination": "Ederns farm and life"
         },
-        {
-          "text": "\"I should get going soon\"",
-          "destination": "Before you go"
-        }
+        { "text": "\"I should get going soon.\"", "destination": "Before you go" }
       ],
-      "content": [
-        "\"How can i help\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"How can I help?\""]
     },
     {
       "name": "I insist",
@@ -262,20 +174,12 @@
       "affectionRequired": 0,
       "giveBlessing": false,
       "giveHead": true,
-      "choices": [
-        {
-          "text": "*take head*",
-          "destination": "How can i help"
-        }
-      ],
+      "choices": [{ "text": "*Takes head*", "destination": "How can i help" }],
       "content": [
         "\"No No No. ",
         "I insist. ",
         "It is no trouble and comes with no price.\"",
-        "Edern Hands you a pumpkin",
-        "",
-        "",
-        ""
+        "Edern Hands you a pumpkin."
       ]
     },
     {
@@ -284,19 +188,11 @@
       "affectionRequired": 0,
       "giveBlessing": false,
       "giveHead": false,
-      "choices": [
-        {
-          "text": "*Nod*",
-          "destination": "How can i help"
-        }
-      ],
+      "choices": [{ "text": "*Nod*", "destination": "How can i help" }],
       "content": [
-        "\"that is corret. we age slower but die later. ",
-        "the huamn life to us seems so fast. ",
-        "we barely understand it.",
-        "",
-        "",
-        ""
+        "\"That is correct. We age slower but die later. ",
+        "The human life to us seems so fast. ",
+        "We barely understand it.\""
       ]
     },
     {
@@ -307,22 +203,19 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"25 is enogh time to make a human an adult. i guess fairies age differently\"",
+          "text": "\"25 is enough time to make a human an adult. I guess fairies age differently.\"",
           "destination": "Indeed"
         },
         {
-          "text": "\"why are they sleeping and you don't\"",
+          "text": "\"Why are they sleeping and you don't?\"",
           "destination": "Adult Brownies dont sleep, only kids do"
         }
       ],
       "content": [
-        "\"They ar twins.",
-        "damn identical.",
-        "both are about the age of 25 ",
-        "Still at the age of playing pretend and having no care in the world.",
-        "",
-        "",
-        ""
+        "\"They are twins.",
+        "Damn identical.",
+        "Both are about the age of 25.",
+        "Still at the age of playing pretend and having no care in the world.\""
       ]
     },
     {
@@ -332,12 +225,7 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [],
-      "content": [
-        "\"thank you for saciating my curiosity. ",
-        "good hunting dullahan.",
-        "",
-        ""
-      ]
+      "content": ["\"Thank you for satiating my curiosity. ", "good hunting Dullahan.\""]
     },
     {
       "name": "What grows here",
@@ -347,22 +235,15 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"next time i am here maybe i will have a look arround\"",
+          "text": "\"Next time I am here maybe I will have a look around.\"",
           "destination": "How can i help"
         },
-        {
-          "text": "\"how are the fruits enchanted?\"",
-          "destination": "Ederns abilities"
-        }
+        { "text": "\"How are the fruits enchanted?\"", "destination": "Ederns abilities" }
       ],
       "content": [
         "\"I Farm magical fruits and veggies.",
-        "my specialty are the fun ones.",
-        "Like Some fairy fruit, lucky clovers, dancing pumpkins and the like.\"",
-        "",
-        "",
-        "",
-        ""
+        "My specialty are the fun ones.",
+        "Like Some fairy fruit, lucky clovers, dancing pumpkins and the like.\""
       ]
     },
     {
@@ -373,23 +254,16 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"How is that different from other fairy creatures\"",
+          "text": "\"How is that different from other fairy creatures?\"",
           "destination": "what fairy do"
         },
-        {
-          "text": "\"thank you for sharing this with me\"",
-          "destination": "How can i help"
-        }
+        { "text": "\"Thank you for sharing this with me.\"", "destination": "How can i help" }
       ],
       "content": [
-        "\"Brownies are a spesific kind of Fairy that find themselves a HOME",
-        "we live in that home and help arround. even protect if necesary.",
-        "if we feel apreciated we stay pretty much forever.",
-        "we may be samll but we are good to keep arround.",
-        "We are small and fast, with a tendancy to pick up hobbies\"",
-        "",
-        "",
-        ""
+        "\"I am a specific kind of Fairy. the type that find themselves a HOME.",
+        "We are called brownies.",
+        "We live in that home and help around. even protect if necessary.",
+        "If we feel appreciated we stay pretty much forever, we're good to keep around.\""
       ]
     },
     {
@@ -400,25 +274,17 @@
       "giveHead": true,
       "choices": [
         {
-          "text": "*Smile through the pumpkin* \"fits like a glove\"",
+          "text": "*Smile through the pumpkin* \"Fits like a glove.\"",
           "destination": "How can i help"
         },
-        {
-          "text": "\"Grows on you?\"",
-          "destination": "What grows here"
-        }
+        { "text": "\"Grows on you?\"", "destination": "What grows here" }
       ],
       "content": [
-        "smiling ear to ear",
-        "",
+        "Smiling ear to ear.",
         "\"This is very good! ",
-        "and may i say you look Dashing.",
-        "its not a normal pumpkin you know. ",
-        "it Grows on ya'.\"",
-        "",
-        "",
-        "",
-        ""
+        "And may I say you look Dashing.",
+        "It's not a normal pumpkin you know. ",
+        "It Grows on ya'.\""
       ]
     },
     {
@@ -428,23 +294,15 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"I will keep that in mind\"",
-          "destination": "How can i help"
-        },
-        {
-          "text": "\"can you tell me moreof your plants?\"",
-          "destination": "What grows here"
-        }
+        { "text": "\"I will keep that in mind.\"", "destination": "How can i help" },
+        { "text": "\"Can you tell me more of your plants?\"", "destination": "What grows here" }
       ],
       "content": [
         "\"All sorts of tricks and magic.",
         "Each one is different. ",
         "There are certain things all fairies can do, and some things only specific types of fairies can do.",
-        "I can only speak for myslef and say:",
-        "i am fast because i am a Brownie but i can grow magical plants because i learned it.\"",
-        "",
-        ""
+        "I can only speak for myself and say:",
+        "I am fast because I am a Brownie but I can grow magical plants because I learned it.\""
       ]
     }
   ]

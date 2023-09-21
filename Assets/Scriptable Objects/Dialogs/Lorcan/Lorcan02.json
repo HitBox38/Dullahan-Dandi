@@ -1,6 +1,6 @@
 {
-  "start": "Hello",
   "title": "Lorcan02",
+  "start": "Untitled Passage",
   "nodes": [
     {
       "name": "Changing forest",
@@ -9,23 +9,16 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"Anything else I should keep in mind?\"", "destination": "Practical advice" },
         {
-          "text": "\"Anything else i should keep in mind?\"",
-          "destination": "Practical advice"
-        },
-        {
-          "text": "\"it's hard to do but i will get it eventually. slow is smooth, smooth is fast.\"",
+          "text": "\"It's hard to do but I will get it eventually. Slow is smooth, smooth is fast.\"",
           "destination": "Lorcans Blessing"
         }
       ],
       "content": [
-        "\"The magical influence of the Fairies who live here make the very land shift and move. ",
+        "\"The magical influence of the Fairies who live here make the very land shift and move.",
         "no track through this place is ever the same.",
-        "but if you keep in your mind your destination, eventually you will find it.\"",
-        "",
-        "",
-        "",
-        ""
+        "but if you keep in your mind your destination, eventually you will find it.\""
       ]
     },
     {
@@ -35,33 +28,7 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [],
-      "content": [
-        "\"Farewell Dullahan. ",
-        "Happy hunting\"",
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "Hello",
-      "affectionToAdd": 0,
-      "affectionRequired": 0,
-      "giveBlessing": false,
-      "giveHead": false,
-      "choices": [
-        {
-          "text": "\"It will take a whole lot more than cultists to keep me down\"",
-          "destination": "fighting"
-        }
-      ],
-      "content": [
-        "\"Good to see you Headhunter.",
-        "Glad you made your way back here again.\"",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Farewell Dullahan. ", "Happy hunting.\""]
     },
     {
       "name": "Lorcan Disappointed",
@@ -71,11 +38,11 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"My growth arrives with each step i take towards my head.\"",
+          "text": "\"My growth arrives with each step I take towards my head.\"",
           "destination": "Practical advice"
         },
         {
-          "text": "\"something in particular you have in mind?\"",
+          "text": "\"Something in particular you have in mind?\"",
           "destination": "Path of self mastery"
         }
       ],
@@ -83,11 +50,7 @@
         "\"I expected more from you.",
         "Perhaps it was my mistake.",
         "There is still much more you need to learn.",
-        "This topic can wait for your growth.\"",
-        "",
-        "",
-        "",
-        ""
+        "This topic can wait for your growth.\""
       ]
     },
     {
@@ -95,25 +58,26 @@
       "affectionToAdd": 1,
       "affectionRequired": 0,
       "giveBlessing": false,
-      "giveHead": false,
+      "giveHead": true,
       "choices": [
         {
-          "text": "\"I will do my best to improve with each fight. Guess i need something to focus on\"",
+          "text": "\"I will do my best to improve with each fight. Guess I need something to focus on.\"",
           "destination": "Practical advice"
         },
         {
-          "text": "\"I will need all the help I can get. this forest is confusing\"",
+          "text": "\"I will need all the help I can get. This forest is confusing.\"",
           "destination": "Changing forest"
+        },
+        {
+          "text": "\"Thank you for your support. But what's this head?\"",
+          "destination": "The Skull Head"
         }
       ],
       "content": [
         "\"It is good you are on the path of self mastery.",
-        "There are many kinds of warriors, but the ones who fight to better themselves are my favourite.",
-        "if you need directions on this path I am here to help.\"",
-        "",
-        "",
-        "",
-        ""
+        "There are many kinds of warriors, but the ones who fight to better themselves are my favorite.",
+        "If you need directions on this path I am here to help.",
+        "Here. Take this.\""
       ]
     },
     {
@@ -123,18 +87,9 @@
       "giveBlessing": true,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"Goodbie friend. and thank you\"",
-          "destination": "Farewell Dullahan"
-        }
+        { "text": "\"Goodbye friend. And thank you.\"", "destination": "Farewell Dullahan" }
       ],
-      "content": [
-        "\"you are deffinetly right.",
-        "May your attempts at growth meet nurishment.\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"You are definitely right.", "May your attempts at growth meet nourishment.\""]
     },
     {
       "name": "Path of self mastery",
@@ -143,14 +98,8 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"this is good advice. got any more?\"",
-          "destination": "Practical advice"
-        },
-        {
-          "text": "\"I will think about it. thank you\"",
-          "destination": "Farewell Dullahan"
-        }
+        { "text": "\"This is good advice. Got any more?\"", "destination": "Practical advice" },
+        { "text": "\"I will think about it. Thank you.\"", "destination": "Farewell Dullahan" }
       ],
       "content": [
         "\"There are many types of warriors.",
@@ -159,10 +108,7 @@
         "Few are crusaders, Fighting for what they believe is just.",
         "But the greatest of them all are the ones who fight for self mastery.",
         "For the sole purpose of being better.",
-        "if you want to be the best, that is what you must learn.\"",
-        "",
-        "",
-        ""
+        "if you want to be the best, that is what you must learn.\""
       ]
     },
     {
@@ -172,12 +118,9 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"I will do my best to remember that.\"", "destination": "Farewell Dullahan" },
         {
-          "text": "\"I will do my best to remember that.\"",
-          "destination": "Farewell Dullahan"
-        },
-        {
-          "text": "\"I will start with focusing on your advice. slow is smooth, smooth is fast.\"",
+          "text": "\"I will start with focusing on your advice. Slow is smooth, smooth is fast.\"",
           "destination": "Lorcans Blessing"
         }
       ],
@@ -187,12 +130,42 @@
         "If they fight at range, strike them face to face.",
         "And if they fight face to face keep your distance and use superior range.",
         "And lastly.",
-        "don't stop moving, do this and you will find fights ending in no time.\"",
-        "",
-        "",
-        "",
-        ""
+        "Don't stop moving, do this and you will find fights ending in no time.\""
       ]
+    },
+    {
+      "name": "The Skull Head",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        { "text": "\"How should i use it?\"", "destination": "Practical advice" },
+        {
+          "text": "\"Perhaps it will show a new perspective on the forest.\"",
+          "destination": "Changing forest"
+        }
+      ],
+      "content": [
+        "\"Long ago I fought a worthy human adversary.",
+        "A master swordsman with the mannerisms of a ruler that held his own against me for two days and nights.",
+        "We both agreed the winner keeps the loser's skull.",
+        "And now it is yours.\""
+      ]
+    },
+    {
+      "name": "Untitled Passage",
+      "affectionToAdd": 0,
+      "affectionRequired": 0,
+      "giveBlessing": false,
+      "giveHead": false,
+      "choices": [
+        {
+          "text": "\"It will take more than those damn cultists to keep me down.\"",
+          "destination": "fighting"
+        }
+      ],
+      "content": ["\"Hello once again Dullahan, how goes the hunting?\""]
     },
     {
       "name": "Why no",
@@ -202,26 +175,19 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"I am a lover, not a fighter. but i happen to like myself, so i will fight for myself\"",
+          "text": "\"I am a lover, not a fighter. But I happen to like myself, so I will fight for myself.\"",
           "destination": "Lorcan exited"
         },
         {
-          "text": "\"It's a nasty business, people get hurt. I would rather talk it out, but some people can't be reasoned with\"",
+          "text": "\"It's a nasty business, people get hurt. I would rather talk it out, but some people can't be reasoned with.\"",
           "destination": "Practical advice"
         },
         {
-          "text": "\"Fighting hurts, I dislike the pain. but i want my head so i am going to get it\"",
+          "text": "\"Fighting hurts, I dislike the pain. But I want my head so I am going to get it.\"",
           "destination": "Lorcan Disappointed"
         }
       ],
-      "content": [
-        "\"Why do you still fight then?",
-        "And why do you not enjoy fighting?\"",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Why do you still fight then?", "And why do you not enjoy fighting?\""]
     },
     {
       "name": "Why yes",
@@ -231,26 +197,19 @@
       "giveHead": false,
       "choices": [
         {
-          "text": "\"The violence. and feeling of my enemies obliteration\"",
+          "text": "\"The violence. And feeling of my enemies obliteration.\"",
           "destination": "Lorcan Disappointed"
         },
         {
-          "text": "\"The feeling of mastery over my body and self\"",
+          "text": "\"The feeling of mastery over my body and self.\"",
           "destination": "Lorcan exited"
         },
         {
-          "text": "\"Knowing with each strike i take my power back from those who stole it from me\"",
+          "text": "\"Knowing with each strike I take my power back from those who stole it from me.\"",
           "destination": "Practical advice"
         }
       ],
-      "content": [
-        "\"Why? ",
-        "What about the fight is fun?\"",
-        "",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Why? ", "What about the fight is fun?\""]
     },
     {
       "name": "fighting",
@@ -259,32 +218,15 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
-        {
-          "text": "\"yes. I do\"",
-          "destination": "Why yes"
-        },
-        {
-          "text": "\"No. but it must be done\"",
-          "destination": "Why no"
-        },
-        {
-          "text": "\"at times yes. not always.\"",
-          "destination": "why indecisive"
-        }
+        { "text": "\"Yes. I do.\"", "destination": "Why yes" },
+        { "text": "\"No. But it must be done.\"", "destination": "Why no" },
+        { "text": "\"At times yes. Not always.\"", "destination": "why indecisive" }
       ],
       "content": [
-        "\"This is good to hear. ",
+        "\"This is good to hear.",
         "Strong warriors are needed here.\"",
-        "",
-        "Lorcan smiles revealing mis sharp maw.",
-        "",
-        "\"Tell me. Do you enjoy fighting?\"",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
+        "Lorcan smiles revealing his sharp maw.",
+        "\"Tell me. Do you enjoy fighting?\""
       ]
     },
     {
@@ -294,26 +236,17 @@
       "giveBlessing": false,
       "giveHead": false,
       "choices": [
+        { "text": "\"It's hard to put in words\"", "destination": "Lorcan Disappointed" },
         {
-          "text": "\"it's hard to put in words\"",
-          "destination": "Lorcan Disappointed"
-        },
-        {
-          "text": "\"moving freely and testing my limits IS fun. But the killing intent part of combat is not fun\"",
+          "text": "\"Moving freely and testing my limits IS fun. But the killing intent part of combat is not fun.\"",
           "destination": "Lorcan exited"
         },
         {
-          "text": "\"I feel i get closer to my head with each fight. But hurting others is not something I relish.\"",
+          "text": "\"I feel I get closer to my head with each fight. But hurting others is not something I relish.\"",
           "destination": "Practical advice"
         }
       ],
-      "content": [
-        "\"Why? ",
-        "You seem indecisive.\"",
-        "",
-        "",
-        ""
-      ]
+      "content": ["\"Why? ", "You seem indecisive.\""]
     }
   ]
 }
