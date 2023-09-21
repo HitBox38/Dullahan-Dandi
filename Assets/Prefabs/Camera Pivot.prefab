@@ -157,7 +157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 0}
   speed: 7.5
-  offset: {x: -1.5, y: 1.5, z: -1.5}
+  offset: {x: -2, y: 2, z: -2}
   screenShakeDuration: 0.25
-  screenShakeVibration: 2.5
+  screenShakeVibration: 2
   screenShakeRandomness: 90

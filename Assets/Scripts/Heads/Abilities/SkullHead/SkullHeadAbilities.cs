@@ -5,8 +5,8 @@ using System;
 
 public class SkullHeadAbilities : HeadAbilityBase
 {
-    public static event Action<List<PlayerStatsType>, float> OnPassiveEffect;
-    public static event Action OnPassiveRevoke;
+    public static event Action<List<PlayerStatsType>, float> OnPassiveEffectIntenral;
+    public static event Action OnPassiveRevokeInternal;
     public static event Action<Enemy, float, Transform, float> OnActiveHit;
     private event Action OnEnableHead;
     
@@ -51,7 +51,7 @@ public class SkullHeadAbilities : HeadAbilityBase
     {
         StartCoroutine(base.Start());
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
-        OnPassiveRevoke?.Invoke(); // remove previous buffs before initilaizing head
+        OnPassiveRevokeInternal?.Invoke(); // remove previous buffs before initilaizing head
         yield return null;
     }
 
@@ -95,7 +95,7 @@ public class SkullHeadAbilities : HeadAbilityBase
         if(activatePassive)
         {
             if(!playerTransform) playerTransform = transform.parent.parent;
-            OnPassiveEffect?.Invoke(statsToEffect, passiveAbilityPower);
+            OnPassiveEffectIntenral?.Invoke(statsToEffect, passiveAbilityPower);
 
             foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
             {
@@ -111,7 +111,7 @@ public class SkullHeadAbilities : HeadAbilityBase
         }
         else
         {
-            OnPassiveRevoke?.Invoke();
+            OnPassiveRevokeInternal?.Invoke();
         }
     }
 }

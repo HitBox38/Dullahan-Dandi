@@ -709,14 +709,14 @@ MonoBehaviour:
     statValue: 10
     statBaseValue: 10
     statMaxValue: 25
-    statMinValue: 1
+    statMinValue: 5
     activeModifiers: []
   toughnessStatData:
     statType: 3
     statValue: 100
     statBaseValue: 100
     statMaxValue: 1000
-    statMinValue: 10
+    statMinValue: 50
     activeModifiers: []
 --- !u!114 &9010648749065606411
 MonoBehaviour:

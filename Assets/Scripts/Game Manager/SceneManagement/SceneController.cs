@@ -51,7 +51,7 @@ public class SceneController : MonoBehaviour
 
     private void LoadSceneCounter(PlayerData data)
     {
-        _sceneCounter = data.scenesMoved;
+        _sceneCounter = data.scenesMoved - 1;
     }
 
     private void MoveToBattleScene(BountySO bounty)

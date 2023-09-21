@@ -11,12 +11,12 @@ public class PlayerHeadHolder : MonoBehaviour
 
     private void Awake()
     {
-        HeadStorage.OnHeadEquippedChange += EquipHead;
+        HeadStorage.OnHeadEquippedChange += EquipHeadEvent;
     }
 
     private void OnDestroy()
     {
-        HeadStorage.OnHeadEquippedChange -= EquipHead;
+        HeadStorage.OnHeadEquippedChange -= EquipHeadEvent;
     }
 
     private IEnumerator Start()
@@ -25,14 +25,21 @@ public class PlayerHeadHolder : MonoBehaviour
         Head head = PlayerDataManager.Instance.GetComponent<RunsManager>().EquippedHead;
         if(head != null)
         {
-            EquipHead(head);
+            StartCoroutine(EquipHead(head));
         }
     }
 
-    private void EquipHead(Head head)
+    private void EquipHeadEvent(Head head)
     {
+        StartCoroutine(EquipHead(head));
+    }
+
+    private IEnumerator EquipHead(Head head)
+    {
+        yield return new WaitForSeconds(.15f);
         if(_currentHeldHead)
         {
+            yield return new WaitForEndOfFrame();
             Destroy(_currentHeldHead.gameObject);
         }
         _currentHeldHead = head;

@@ -37,6 +37,7 @@ public class RunsManager : MonoBehaviour
     // public PlayerStatistics Statistics {get; private set;} = null;
     public bool IsPlayerInRun {get; private set;} = false;
     public Head EquippedHead {get; private set;} = null;
+    public List<Room> GetRoomsLeftForPlayer => roomsLeftForPlayer;
 
     // Start is called before the first frame update
     private void Awake()
@@ -52,7 +53,8 @@ public class RunsManager : MonoBehaviour
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
         RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
-        runGenerator.OnRoomsGenerated += UpdateRoomsList;
+        runGenerator.OnRoomGenerated += AddRoomsList;
+        runGenerator.OnBranchRoomAfterRemove += RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData += GetWonRuns;
     }
@@ -64,14 +66,21 @@ public class RunsManager : MonoBehaviour
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
         RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
-        runGenerator.OnRoomsGenerated -= UpdateRoomsList;
+        runGenerator.OnRoomGenerated -= AddRoomsList;
+        runGenerator.OnBranchRoomAfterRemove -= RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData -= GetWonRuns;
     }
-    private void UpdateRoomsList(List<Room> rooms)
+    private void AddRoomsList(Room room)
     {
-        roomsLeftForPlayer = rooms;
+        roomsLeftForPlayer ??= new();
+        roomsLeftForPlayer.Add(room);
         OnUpdateBoss?.Invoke(bossesAndTheirBountyIndex.bossToSpawn[currentBossIndex]);
+    }
+
+    private void RemoveRoomsList(Room room)
+    {
+        if(roomsLeftForPlayer.Count > 0) roomsLeftForPlayer.Remove(room);
     }
 
     private void GetWonRuns(PlayerData data)
@@ -99,11 +108,19 @@ public class RunsManager : MonoBehaviour
         {
             OnPlayerWonRun?.Invoke(_currentBounty, true);
             IsPlayerInRun = false;
-        } 
+        }
         roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
-        roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+        if(room.GetIsBranchingRoom)
+        {
+            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+            roomsLeftForPlayer[1].entrance.DOMoveY(-25, 2);
+        }
+        else
+        {
+            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+        }
     }
 
     // private void Update()
@@ -130,6 +147,7 @@ public class RunsManager : MonoBehaviour
         if(index == sc.GetGameRunsSceneIndex)
         {
             StartCoroutine(StartMods());
+            roomsLeftForPlayer = new();
             // Statistics = new();
         }
         else
