@@ -2,6 +2,7 @@ using System.Collections;
 using System;
 using Newtonsoft.Json;
 using UnityEngine;
+
 public class DialogNPC : MonoBehaviour
 {
     public static event Action<PlayerStatBuffSO> OnNpcGiveBlessing;
@@ -11,15 +12,17 @@ public class DialogNPC : MonoBehaviour
 
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
+    [SerializeField] private Sprite npcImage;
     [SerializeField] private PlayerStatBuffSO[] npcBlessings;
     [SerializeField] private GameObject npcHeadToGivePrefab;
     [SerializeField] private GameObject npcTalkMark;
 
-    public int DialogIndex {get; private set;} = 0;
-    public int AffectionForPlayer {get; private set;} = 0; // How much the NPC likes the player
-    public int CurrentBlessingIndex {get; private set;} = 0;
-    public bool GaveHead {get; private set;} = false;
+    public int DialogIndex { get; private set; } = 0;
+    public int AffectionForPlayer { get; private set; } = 0; // How much the NPC likes the player
+    public int CurrentBlessingIndex { get; private set; } = 0;
+    public bool GaveHead { get; private set; } = false;
     public string GetNpcName => npcName;
+    public Sprite GetNpcImage => npcImage;
     public Node GetCurrentNode => _currentNode;
     public DialogData GetCurrentDialog => _currentDialog;
     public bool GetIsInLastNode => lastNode;
@@ -44,12 +47,12 @@ public class DialogNPC : MonoBehaviour
 
     private void LoadDataToNPC(DialogsData data)
     {
-        if(_currentNode != null) return;
-        if(data.allPlayerChoices != null)
+        if (_currentNode != null) return;
+        if (data.allPlayerChoices != null)
         {
-            foreach(PlayerChoicesData choicesData in data.allPlayerChoices)
+            foreach (PlayerChoicesData choicesData in data.allPlayerChoices)
             {
-                if(choicesData.NpcName == npcName)
+                if (choicesData.NpcName == npcName)
                 {
                     DialogIndex = choicesData.currentDialogIndex;
                     _currentNode = choicesData.currentNode;
@@ -61,14 +64,14 @@ public class DialogNPC : MonoBehaviour
         }
     }
 
-    private IEnumerator Start() 
+    private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
-        if(dialogsDataHolder.dialogsJsons.Length != 0) 
+        if (dialogsDataHolder.dialogsJsons.Length != 0)
         {
             CheckForLastDialog(); // check for new one
         }
-        else 
+        else
         {
             Debug.LogError("Couldnt Load from jsons objects");
         }
@@ -76,9 +79,9 @@ public class DialogNPC : MonoBehaviour
 
     private void Update()
     {
-        if(_currentNode != null)
+        if (_currentNode != null)
         {
-            if((_currentNode.choices.Count <= 0 || _currentNode.choices == null) && !lastNode)
+            if ((_currentNode.choices.Count <= 0 || _currentNode.choices == null) && !lastNode)
             {
                 // Last Node in the dialog move to new dialog
                 lastNode = true;
@@ -87,8 +90,8 @@ public class DialogNPC : MonoBehaviour
                 Debug.Log($"{npcName} -> Hit last node!");
             }
         }
-        
-        if(!DialogUIManager.IsTalking && !lastNode && !npcTalkMark.activeInHierarchy)
+
+        if (!DialogUIManager.IsTalking && !lastNode && !npcTalkMark.activeInHierarchy)
         {
             npcTalkMark.SetActive(true);
         }
@@ -98,7 +101,7 @@ public class DialogNPC : MonoBehaviour
         }
     }
 
-    private void InitiateDialogData(int index) 
+    private void InitiateDialogData(int index)
     {
         Debug.Log($"{npcName} -> Started Dialog at i = {index}!");
         _dialogJson = dialogsDataHolder.dialogsJsons[index];
@@ -113,9 +116,9 @@ public class DialogNPC : MonoBehaviour
         return dialogData;
     }
 
-    private void CheckForLastDialog() 
+    private void CheckForLastDialog()
     {
-        if(lastNode && DialogIndex < dialogsDataHolder.dialogsJsons.Length - 1) 
+        if (lastNode && DialogIndex < dialogsDataHolder.dialogsJsons.Length - 1)
         {
             DialogIndex += 1;
             Debug.Log($"{npcName} -> Started New Dialog!");
@@ -127,37 +130,37 @@ public class DialogNPC : MonoBehaviour
             lastDialog = true;
             Debug.Log($"{npcName} -> Hit last dialog!");
         }
-        else if(_currentNode == null || _currentDialog == null) InitiateDialogData(DialogIndex); // initiate the old one
+        else if (_currentNode == null || _currentDialog == null) InitiateDialogData(DialogIndex); // initiate the old one
     }
 
-    public void PlayerChoose(Choice playerChoice) 
+    public void PlayerChoose(Choice playerChoice)
     {
-        foreach(Node node in _currentDialog.nodes)
+        foreach (Node node in _currentDialog.nodes)
         {
-            if(playerChoice.destination == node.name && AffectionForPlayer >= node.affectionRequired) 
+            if (playerChoice.destination == node.name && AffectionForPlayer >= node.affectionRequired)
             {
                 //choice
                 _currentNode = node;
                 // Add affection based on the affectionToAdd value
                 AffectionForPlayer += node.affectionToAdd;
                 // And making sure it never goes below 0 so that it doesnt close all options that require 0 affection
-                if(AffectionForPlayer < 0) AffectionForPlayer = 0;
+                if (AffectionForPlayer < 0) AffectionForPlayer = 0;
 
                 OnPlayerChooseAnswer?.Invoke();
 
                 // if the next node has an effection required
-                if(node.affectionRequired <= AffectionForPlayer)
+                if (node.affectionRequired <= AffectionForPlayer)
                 {
-                    if(node.giveBlessing)
+                    if (node.giveBlessing)
                     {
-                        if(npcBlessings.Length <= 0) return;
+                        if (npcBlessings.Length <= 0) return;
                         OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
-                        if(CurrentBlessingIndex + 1 < npcBlessings.Length)
+                        if (CurrentBlessingIndex + 1 < npcBlessings.Length)
                         {
                             CurrentBlessingIndex++;
                         }
                     }
-                    if(node.giveHead && npcHeadToGivePrefab != null && !GaveHead)
+                    if (node.giveHead && npcHeadToGivePrefab != null && !GaveHead)
                     {
                         OnNpcGiveHead?.Invoke(npcHeadToGivePrefab);
                         npcHeadToGivePrefab = null;
