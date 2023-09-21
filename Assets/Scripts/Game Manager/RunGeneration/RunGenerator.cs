@@ -214,6 +214,7 @@ public class RunGenerator : MonoBehaviour
 
     private bool IsOverlapping(Room room1, Room room2)
     {
+        if(!room1.gameObject || !room2.gameObject) return false;
         Collider room1Collider = room1.GetComponent<Collider>();
         Collider room2Collider = room2.GetComponent<Collider>();
 

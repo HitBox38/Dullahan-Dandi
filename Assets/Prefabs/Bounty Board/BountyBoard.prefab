@@ -544,6 +544,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bounty Board UV clean 3
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 15a58ab5db26429428c0b7b4e3ade3b1, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 2229032678205019293, guid: 15a58ab5db26429428c0b7b4e3ade3b1, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -554,6 +558,63 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: eb634530a9b7195448f4b92c0f824a59, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15a58ab5db26429428c0b7b4e3ade3b1, type: 3}
+--- !u!1 &3633196005350971421 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 15a58ab5db26429428c0b7b4e3ade3b1, type: 3}
+  m_PrefabInstance: {fileID: 4515664936056989004}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &2074266913106960667
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3633196005350971421}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 250, y: 250, z: 25}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!111 &1385444055520251324
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3633196005350971421}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 1827226128182048838, guid: fb76f89594286684e934546daab3c2d3, type: 3}
+  m_Animations:
+  - {fileID: 1827226128182048838, guid: fb76f89594286684e934546daab3c2d3, type: 3}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 0
+--- !u!114 &7122362723615250209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3633196005350971421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66975e8cb33d3be459666acccc34d45b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bounties:
+  - {fileID: 11400000, guid: e1b1575b1b37aee4b85170b113050b32, type: 2}
+  - {fileID: 11400000, guid: 160bffeeb5c54af4189f95dd819c2a61, type: 2}
+  - {fileID: 11400000, guid: ee772ed4ac5058942948192455ee369f, type: 2}
+  - {fileID: 11400000, guid: fa806d653e3c6614b971edc76e5a4db3, type: 2}
+  - {fileID: 11400000, guid: d4eba990e0fb36e47bdfb9256df73576, type: 2}
+  bountiesAmount: 3
+  bountyModifiers:
+  - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
+  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
+  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
 --- !u!4 &4116400186285114023 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 15a58ab5db26429428c0b7b4e3ade3b1, type: 3}

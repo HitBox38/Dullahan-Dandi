@@ -362,7 +362,7 @@ PrefabInstance:
     - target: {fileID: 5014330525993683098, guid: 464cec9942419f7408843b191dfe79ce, type: 3}
       propertyPath: bountyBoard
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2098823621}
     - target: {fileID: 6360648931189064589, guid: 464cec9942419f7408843b191dfe79ce, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -7261,6 +7261,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9124575784264111631, guid: cc84ee6c91f7afc40a1aa8e9f8ecf074, type: 3}
   m_PrefabInstance: {fileID: 9124575782973643176}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2098823621 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7122362723615250209, guid: 3a6b763eae699a740a8ed89618191dc5, type: 3}
+  m_PrefabInstance: {fileID: 4233654928075557283}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66975e8cb33d3be459666acccc34d45b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2122340874
 GameObject:
   m_ObjectHideFlags: 0

@@ -22,10 +22,8 @@ public class PlayerStat
         {
             if(MultiplicativeModifier == 0) return statBaseValue + AdditiveModifier;
             float newStatValue = (statBaseValue + AdditiveModifier) * MultiplicativeModifier;
-            if(newStatValue >= statMaxValue)
-            {
-                return statMaxValue;
-            }
+            if(newStatValue >= statMaxValue) return statMaxValue;
+            else if(newStatValue < statMinValue) return statMinValue;
             return newStatValue;
         }
     }
@@ -92,6 +90,8 @@ public class PlayerStatsManager : MonoBehaviour
 
     private SceneController sc;
     private bool didLoadData = false;
+
+    private Coroutine calculateStatsRoutine = null;
 
     private void Awake()
     {
@@ -243,10 +243,11 @@ public class PlayerStatsManager : MonoBehaviour
         {
             if(stat.statType == type)
             {
-                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.RewardModifers, type, value, 0, sc.GetCurrentSceneCounter));
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.RewardModifers, type, value, 1, sc.GetCurrentSceneCounter));
+                break;
             }
         }
-        StatsValueCalculator();
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
@@ -256,16 +257,16 @@ public class PlayerStatsManager : MonoBehaviour
         switch(type)
         {
             case PlayerStatsType.Power:
-                value = 15;
+                value = 7;
                 break;
             case PlayerStatsType.Nimbleness:
-                value = 3;
+                value = .5f;
                 break;
             case PlayerStatsType.Wits:
-                value = 15;
+                value = 10;
                 break;
             case PlayerStatsType.Toughness:
-                value = 25;
+                value = 15;
                 break;
         }
         foreach(PlayerStat stat in AllPlayerStats)
@@ -275,7 +276,7 @@ public class PlayerStatsManager : MonoBehaviour
                 stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 1, sc.GetCurrentSceneCounter));
             }
         }
-        StatsValueCalculator();
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
@@ -293,16 +294,15 @@ public class PlayerStatsManager : MonoBehaviour
                 }
             }
         }
-        StatsValueCalculator();
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
     private void GameRunsModifierEffectPlayer(List<PlayerStatsType> types, float value)
     {
-        Debug.Log("!!!!!!!!!!!!!!!!!!!!!!");
-        foreach(PlayerStatsType type in types)
+        foreach(PlayerStat stat in AllPlayerStats)
         {
-            foreach(PlayerStat stat in AllPlayerStats)
+            foreach(PlayerStatsType type in types)
             {
                 if(type == stat.statType)
                 {
@@ -312,7 +312,7 @@ public class PlayerStatsManager : MonoBehaviour
                 }
             }
         }
-        StatsValueCalculator();
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
@@ -328,7 +328,7 @@ public class PlayerStatsManager : MonoBehaviour
                 }
             }
         }
-        StatsValueCalculator();
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
@@ -347,31 +347,37 @@ public class PlayerStatsManager : MonoBehaviour
             }
             stat.activeModifiers = currentStatModifiers;
         }
-        StatsValueCalculator();
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
-    private void StatsValueCalculator()
+    private IEnumerator StatsValueCalculator()
     {
+        // StartCoroutine(CheckForExpiredBuffsOrModifiers());
         foreach(PlayerStat stat in AllPlayerStats)
         {
             //float newStatValue = stat.statBaseValue;
             if(stat.activeModifiers.Count > 0)
             {
-                // first add the additive modifier types
                 foreach(PlayerStatModifier modifier in stat.activeModifiers)
                 {
-                    if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers || modifier.modifierType == StatModifierType.RewardModifers)
+                    if(modifier.modifierStatType == stat.statType)
                     {
-                        stat.AdditiveModifier += modifier.modifierValue;
-                    }
-                    else if(modifier.modifierType == StatModifierType.BountyModifiers)
-                    {
-                        stat.MultiplicativeModifier *= modifier.modifierValue;
+                        if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers || modifier.modifierType == StatModifierType.RewardModifers)
+                        {
+                            stat.AdditiveModifier += modifier.modifierValue;
+                        }
+                        else if(modifier.modifierType == StatModifierType.BountyModifiers)
+                        {
+                            stat.MultiplicativeModifier *= modifier.modifierValue;
+                        }
                     }
                 }
+                yield return new WaitForEndOfFrame();
                 OnPlayerStatChange?.Invoke(stat);
             }
         }
+        yield return new WaitForEndOfFrame();
+        calculateStatsRoutine = null;
     }
 }
