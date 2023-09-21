@@ -230,8 +230,7 @@ public class PlayerAttack : MonoBehaviour
         }
         while(!AnimationHasFinished())
         {
-            yield return new WaitForEndOfFrame();
-        }
+            yield return new WaitForEndOfFrame();        }
     }
 
     private bool AnimationHasFinished()
