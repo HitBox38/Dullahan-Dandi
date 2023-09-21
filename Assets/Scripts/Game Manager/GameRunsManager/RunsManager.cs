@@ -37,6 +37,7 @@ public class RunsManager : MonoBehaviour
     // public PlayerStatistics Statistics {get; private set;} = null;
     public bool IsPlayerInRun {get; private set;} = false;
     public Head EquippedHead {get; private set;} = null;
+    public List<Room> GetRoomsLeftForPlayer => roomsLeftForPlayer;
 
     // Start is called before the first frame update
     private void Awake()
@@ -52,7 +53,8 @@ public class RunsManager : MonoBehaviour
         HeadStorage.OnHeadEquippedChange += HeadEquipChange;
         RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
-        runGenerator.OnRoomGenerated += UpdateRoomsList;
+        runGenerator.OnRoomGenerated += AddRoomsList;
+        runGenerator.OnBranchRoomAfterRemove += RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData += GetWonRuns;
     }
@@ -64,15 +66,21 @@ public class RunsManager : MonoBehaviour
         HeadStorage.OnHeadEquippedChange -= HeadEquipChange;
         RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
-        runGenerator.OnRoomGenerated -= UpdateRoomsList;
+        runGenerator.OnRoomGenerated -= AddRoomsList;
+        runGenerator.OnBranchRoomAfterRemove -= RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData -= GetWonRuns;
     }
-    private void UpdateRoomsList(Room room)
+    private void AddRoomsList(Room room)
     {
         roomsLeftForPlayer ??= new();
         roomsLeftForPlayer.Add(room);
         OnUpdateBoss?.Invoke(bossesAndTheirBountyIndex.bossToSpawn[currentBossIndex]);
+    }
+
+    private void RemoveRoomsList(Room room)
+    {
+        if(roomsLeftForPlayer.Count > 0) roomsLeftForPlayer.Remove(room);
     }
 
     private void GetWonRuns(PlayerData data)

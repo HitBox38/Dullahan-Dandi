@@ -38,6 +38,7 @@ public enum StatModifierType
     buffModifiers,
     BountyModifiers,
     HeadsModifiers,
+    RewardModifers
 }
 
 [System.Serializable]
@@ -85,8 +86,8 @@ public class PlayerStatsManager : MonoBehaviour
         PlayerDataManager.OnGameLoadedNewSceneData += LoadStats;
         DialogNPC.OnNpcGiveBlessing += PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer += GameRunsModifierEffectPlayer;
-        StatueAblities.OnPassiveEffect += HeadPassiveEffectPlayer;
-        StatueAblities.OnPassiveRevoke += HeadPassiveRevoked;
+        HeadAbilityBase.OnPassiveEffect += HeadPassiveEffectPlayer;
+        HeadAbilityBase.OnPassiveRevoked += HeadPassiveRevoked;
         Reward.OnRewardGiveEssence += PlayerUsedEssence;
         Reward.OnRewardGiveRandomBuff += PlayerGotRandomBuff;
     }
@@ -97,8 +98,8 @@ public class PlayerStatsManager : MonoBehaviour
         PlayerDataManager.OnGameLoadedNewSceneData -= LoadStats;
         DialogNPC.OnNpcGiveBlessing -= PlayerRecieveBuff;
         RunsManager.OnModifierForPlayer -= GameRunsModifierEffectPlayer;
-        StatueAblities.OnPassiveEffect -= HeadPassiveEffectPlayer;
-        StatueAblities.OnPassiveRevoke -= HeadPassiveRevoked;
+        HeadAbilityBase.OnPassiveEffect -= HeadPassiveEffectPlayer;
+        HeadAbilityBase.OnPassiveRevoked -= HeadPassiveRevoked;
         Reward.OnRewardGiveEssence -= PlayerUsedEssence;
         Reward.OnRewardGiveRandomBuff -= PlayerGotRandomBuff;
     }
@@ -152,6 +153,20 @@ public class PlayerStatsManager : MonoBehaviour
             if(stat.activeModifiers.Count > 0)
             {
                 List<PlayerStatModifier> activeStatModifiers = new(stat.activeModifiers);
+                // remove room rewards modifiers
+                foreach(PlayerStatModifier modifier in activeStatModifiers)
+                {
+                     if(modifier.modifierType == StatModifierType.RewardModifers)
+                    {
+                        if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
+                        {
+                            // remove the buff effect
+                            stat.statValue -= modifier.modifierValue;
+                            stat.activeModifiers.Remove(modifier);
+                            if(stat.statValue < stat.statMinValue) stat.statValue = stat.statMinValue;
+                        }
+                    }
+                }
                 // divide
                 foreach(PlayerStatModifier modifier in activeStatModifiers)
                 {
@@ -229,7 +244,7 @@ public class PlayerStatsManager : MonoBehaviour
         {
             if(stat.statType == type)
             {
-                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 0, sc.GetCurrentSceneCounter));
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.RewardModifers, type, value, 0, sc.GetCurrentSceneCounter));
             }
         }
         StatsValueCalculator();

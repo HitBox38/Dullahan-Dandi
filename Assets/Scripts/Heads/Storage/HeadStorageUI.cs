@@ -25,7 +25,7 @@ public class HeadStorageUI : MonoBehaviour
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .25f);
-        InstantiateHeadButtons();
+        StartCoroutine(UpdateButtonsDelayed());
     }
 
     private void OnEnable()
@@ -71,14 +71,14 @@ public class HeadStorageUI : MonoBehaviour
                 Destroy(currentHead.gameObject);
                 OnHeadSelected?.Invoke(head.GetHeadName);
                 selectHeadButton.onClick.RemoveAllListeners();
-                InstantiateHeadButtons();
+                StartCoroutine(UpdateButtonsDelayed());
             }
         }
         else
         {
             OnHeadSelected?.Invoke(head.GetHeadName);
             selectHeadButton.onClick.RemoveAllListeners();
-            InstantiateHeadButtons();
+            StartCoroutine(UpdateButtonsDelayed());
         }
     }
 
@@ -89,7 +89,7 @@ public class HeadStorageUI : MonoBehaviour
 
     private IEnumerator UpdateButtonsDelayed()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(.4f);
         InstantiateHeadButtons();
     }
 

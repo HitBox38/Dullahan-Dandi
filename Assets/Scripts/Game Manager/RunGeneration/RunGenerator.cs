@@ -6,6 +6,7 @@ using System;
 public class RunGenerator : MonoBehaviour
 {
     public event Action<Room> OnRoomGenerated;
+    public event Action<Room> OnBranchRoomAfterRemove;
     [SerializeField] private Room[] roomPrefabs;
     [SerializeField] private Room bossRoomPrefab;
     [SerializeField] private int minRoomCount = 10;
@@ -15,11 +16,12 @@ public class RunGenerator : MonoBehaviour
     private List<Room> roomBag;
     private Room lastRoom;
     private float roomMultiplier = 1;
-
+    private RunsManager runsManager;
     private bool isBranchedRoom = false;
 
     private void OnEnable()
     {
+        runsManager = GetComponent<RunsManager>();
         RunsManager.OnRunStart += InitializeDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
         Room.OnPlayerEnterRoom += PlayerEnteredRoom;
@@ -39,10 +41,19 @@ public class RunGenerator : MonoBehaviour
 
     private void PlayerEnteredRoom(Room room)
     {
-        if(lastRoom.GetIsBranchingRoom && room.GetRoomIndex > lastRoom.GetRoomIndex) 
+        if(lastRoom.GetIsBranchingRoom && room.GetRoomIndex > lastRoom.GetRoomIndex && isBranchedRoom) 
         {
             lastRoom = room;
             isBranchedRoom = false;
+
+            if(lastRoom != runsManager.GetRoomsLeftForPlayer[0])
+            {
+                OnBranchRoomAfterRemove?.Invoke(runsManager.GetRoomsLeftForPlayer[0]);
+            }
+            else
+            {
+                OnBranchRoomAfterRemove?.Invoke(runsManager.GetRoomsLeftForPlayer[1]);
+            }
         } 
     }
 
