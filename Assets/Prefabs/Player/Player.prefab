@@ -692,28 +692,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   powerStatData:
     statType: 0
-    statValue: 10
+    AdditiveModifier: 0
+    MultiplicativeModifier: 1
     statBaseValue: 10
     statMaxValue: 250
     statMinValue: 5
     activeModifiers: []
   nimblenessStatData:
     statType: 1
-    statValue: 10
+    AdditiveModifier: 0
+    MultiplicativeModifier: 1
     statBaseValue: 10
     statMaxValue: 15
     statMinValue: 5
     activeModifiers: []
   witsStatData:
     statType: 2
-    statValue: 10
+    AdditiveModifier: 0
+    MultiplicativeModifier: 1
     statBaseValue: 10
     statMaxValue: 25
     statMinValue: 5
     activeModifiers: []
   toughnessStatData:
     statType: 3
-    statValue: 100
+    AdditiveModifier: 0
+    MultiplicativeModifier: 1
     statBaseValue: 100
     statMaxValue: 1000
     statMinValue: 50

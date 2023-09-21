@@ -5,8 +5,6 @@ using System;
 
 public class SkullHeadAbilities : HeadAbilityBase
 {
-    public static event Action<List<PlayerStatsType>, float> OnPassiveEffectIntenral;
-    public static event Action OnPassiveRevokeInternal;
     public static event Action<Enemy, float, Transform, float> OnActiveHit;
     private event Action OnEnableHead;
     
@@ -51,7 +49,7 @@ public class SkullHeadAbilities : HeadAbilityBase
     {
         StartCoroutine(base.Start());
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
-        OnPassiveRevokeInternal?.Invoke(); // remove previous buffs before initilaizing head
+        PassiveModifierRemove(); // remove previous buffs before initilaizing head
         yield return null;
     }
 
@@ -95,23 +93,23 @@ public class SkullHeadAbilities : HeadAbilityBase
         if(activatePassive)
         {
             if(!playerTransform) playerTransform = transform.parent.parent;
-            OnPassiveEffectIntenral?.Invoke(statsToEffect, passiveAbilityPower);
+            PassiveModifiersEffects(statsToEffect, passiveAbilityPower);
 
             foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
             {
                 if(stat.statType == PlayerStatsType.Power)
                 {
-                    damageToGive = stat.statValue / 25 * activeAbilityPower * activeDamageMultiplier;
+                    damageToGive = stat.StatValue / 25 * activeAbilityPower * activeDamageMultiplier;
                 }
                 if(stat.statType == PlayerStatsType.Wits)
                 {
-                    activeTime = activeGrowTimeMultiplier + stat.statValue / 5;
+                    activeTime = activeGrowTimeMultiplier + stat.StatValue / 5;
                 }
             }
         }
         else
         {
-            OnPassiveRevokeInternal?.Invoke();
+            PassiveModifierRemove();
         }
     }
 }

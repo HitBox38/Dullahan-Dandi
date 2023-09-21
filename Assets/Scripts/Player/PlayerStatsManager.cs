@@ -16,7 +16,21 @@ public enum PlayerStatsType
 public class PlayerStat
 {
     public PlayerStatsType statType;
-    public float statValue = 0;
+    public float StatValue
+    {
+        get
+        {
+            if(MultiplicativeModifier == 0) return statBaseValue + AdditiveModifier;
+            float newStatValue = (statBaseValue + AdditiveModifier) * MultiplicativeModifier;
+            if(newStatValue >= statMaxValue)
+            {
+                return statMaxValue;
+            }
+            return newStatValue;
+        }
+    }
+    public float AdditiveModifier = 0;
+    public float MultiplicativeModifier = 1;
     public float statBaseValue = 0;
     public float statMaxValue = 0;
     public float statMinValue = 1;
@@ -153,20 +167,6 @@ public class PlayerStatsManager : MonoBehaviour
             if(stat.activeModifiers.Count > 0)
             {
                 List<PlayerStatModifier> activeStatModifiers = new(stat.activeModifiers);
-                // remove room rewards modifiers
-                foreach(PlayerStatModifier modifier in activeStatModifiers)
-                {
-                     if(modifier.modifierType == StatModifierType.RewardModifers)
-                    {
-                        if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
-                        {
-                            // remove the buff effect
-                            stat.statValue -= modifier.modifierValue;
-                            stat.activeModifiers.Remove(modifier);
-                            if(stat.statValue < stat.statMinValue) stat.statValue = stat.statMinValue;
-                        }
-                    }
-                }
                 // divide
                 foreach(PlayerStatModifier modifier in activeStatModifiers)
                 {
@@ -175,24 +175,24 @@ public class PlayerStatsManager : MonoBehaviour
                         if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
                         {
                             // remove modifier effect
-                            stat.statValue /= modifier.modifierValue;
+                            stat.MultiplicativeModifier /= modifier.modifierValue;
                             stat.activeModifiers.Remove(modifier);
-                            if(stat.statValue < stat.statMinValue) stat.statValue = stat.statMinValue;
                         }
                     }
-                }
-                // minus
-                foreach(PlayerStatModifier modifier in activeStatModifiers)
-                {
-                     if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers)
+                    else if (modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.RewardModifers)
                     {
                         if(modifier.modifierSceneCounter + modifier.modifierSceneSurvivingAmount < sc.GetCurrentSceneCounter)
                         {
                             // remove the buff effect
-                            stat.statValue -= modifier.modifierValue;
+                            stat.AdditiveModifier -= modifier.modifierValue;
                             stat.activeModifiers.Remove(modifier);
-                            if(stat.statValue < stat.statMinValue) stat.statValue = stat.statMinValue;
                         }
+                    }
+                    else
+                    {
+                        // remove the head effect
+                        stat.AdditiveModifier -= modifier.modifierValue;
+                        stat.activeModifiers.Remove(modifier);
                     }
                 }
             }
@@ -214,7 +214,6 @@ public class PlayerStatsManager : MonoBehaviour
         foreach(PlayerStat stat in AllPlayerStats)
         {
             // initialize the stat for other scripts on the player
-            stat.statValue = stat.statBaseValue;
             OnPlayerStatChange?.Invoke(stat);
         }
         // OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
@@ -273,7 +272,7 @@ public class PlayerStatsManager : MonoBehaviour
         {
             if(stat.statType == type)
             {
-                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 0, sc.GetCurrentSceneCounter));
+                stat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.buffModifiers, type, value, 1, sc.GetCurrentSceneCounter));
             }
         }
         StatsValueCalculator();
@@ -284,7 +283,6 @@ public class PlayerStatsManager : MonoBehaviour
     {
         foreach(PlayerStatModifier statBuff in buffRecieved.buffStats)
         {
-            statBuff.modifierSceneCounter = sc.GetCurrentSceneCounter;
             foreach(PlayerStat stat in AllPlayerStats)
             {
                 if(stat.statType == statBuff.modifierStatType)
@@ -301,6 +299,7 @@ public class PlayerStatsManager : MonoBehaviour
 
     private void GameRunsModifierEffectPlayer(List<PlayerStatsType> types, float value)
     {
+        Debug.Log("!!!!!!!!!!!!!!!!!!!!!!");
         foreach(PlayerStatsType type in types)
         {
             foreach(PlayerStat stat in AllPlayerStats)
@@ -342,6 +341,7 @@ public class PlayerStatsManager : MonoBehaviour
             {
                 if(statModifier.modifierType == StatModifierType.HeadsModifiers)
                 {
+                    stat.AdditiveModifier -= statModifier.modifierValue;
                     currentStatModifiers.Remove(statModifier);
                 }
             }
@@ -355,35 +355,23 @@ public class PlayerStatsManager : MonoBehaviour
     {
         foreach(PlayerStat stat in AllPlayerStats)
         {
-            float newStatValue = stat.statBaseValue;
+            //float newStatValue = stat.statBaseValue;
             if(stat.activeModifiers.Count > 0)
             {
                 // first add the additive modifier types
                 foreach(PlayerStatModifier modifier in stat.activeModifiers)
                 {
-                    if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers)
+                    if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers || modifier.modifierType == StatModifierType.RewardModifers)
                     {
-                        newStatValue += modifier.modifierValue;
+                        stat.AdditiveModifier += modifier.modifierValue;
+                    }
+                    else if(modifier.modifierType == StatModifierType.BountyModifiers)
+                    {
+                        stat.MultiplicativeModifier *= modifier.modifierValue;
                     }
                 }
-                // then the multipliers modifier types
-                foreach(PlayerStatModifier modifier in stat.activeModifiers)
-                {
-                    if(modifier.modifierType == StatModifierType.BountyModifiers)
-                    {
-                        newStatValue *= modifier.modifierValue;
-                    }
-                }
+                OnPlayerStatChange?.Invoke(stat);
             }
-            if(newStatValue >= stat.statMaxValue)
-            {
-                stat.statValue = stat.statMaxValue;
-            }
-            else
-            {
-                stat.statValue = newStatValue;
-            }
-            OnPlayerStatChange?.Invoke(stat);
         }
     }
 }

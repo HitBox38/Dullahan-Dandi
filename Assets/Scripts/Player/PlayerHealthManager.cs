@@ -49,7 +49,7 @@ public class PlayerHealthManager : MonoBehaviour
     {
         if(stat.statType == PlayerStatsType.Toughness)
         {
-            PlayerMaxHealth = stat.statValue;
+            PlayerMaxHealth = stat.StatValue;
         }
     }
 

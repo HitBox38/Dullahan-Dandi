@@ -80,13 +80,13 @@ public class PlayerAttack : MonoBehaviour
     {
         if(stat.statType == PlayerStatsType.Power) 
         {
-            quickAttackPower = stat.statValue;
-            strongAttackPower = stat.statValue * strongAttackPowerMultiplier;
-            pushBackPower = Mathf.Clamp(stat.statValue, 2.5f, 10f);
+            quickAttackPower = stat.StatValue;
+            strongAttackPower = stat.StatValue * strongAttackPowerMultiplier;
+            pushBackPower = Mathf.Clamp(stat.StatValue, 2.5f, 10f);
         }
         else if(stat.statType == PlayerStatsType.Nimbleness)
         {
-            attackSpeed = stat.statValue / Mathf.Max(.1f, stat.statValue - attackSpeedDividerSubtracted); // taking value returns speed which is 15 we need 0.15
+            attackSpeed = stat.StatValue / Mathf.Max(.1f, stat.StatValue - attackSpeedDividerSubtracted); // taking value returns speed which is 15 we need 0.15
             _strongAttackReloadTime = strongAttackReloadCombatMinTime - attackSpeed / attackSpeedFinalDivider;
             if(_strongAttackReloadTime < 0) _strongAttackReloadTime = 0;
             // diving it to be even less so that the recovery time will be in the matter of milliseconds

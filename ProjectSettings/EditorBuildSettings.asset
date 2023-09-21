@@ -7,7 +7,7 @@ EditorBuildSettings:
   m_Scenes:
   - enabled: 1
     path: Assets/Scenes/Hamlet.unity
-    guid: 0b0ae2e9f2753654d930d95dd9067328
+    guid: 87c3a50ee6ffa314bb09584bb764e9bd
   - enabled: 1
     path: Assets/Scenes/GameRuns Generation.unity
     guid: 7c4c3c1807d0b4541b7a9e4e05ad5fb1

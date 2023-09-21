@@ -16,6 +16,7 @@ public class BountySO : ScriptableObject
 
     public void SetModifiers(List<BountyModifierSO> modifiers)
     {
+        allBountyModifiers = new();
         bountyModifiers = modifiers;
         if(bountyModifiers.Count > 0) allBountyModifiers.AddRange(bountyModifiers);
         if(bountyPredefinedModifiers.Count > 0) allBountyModifiers.AddRange(bountyPredefinedModifiers);

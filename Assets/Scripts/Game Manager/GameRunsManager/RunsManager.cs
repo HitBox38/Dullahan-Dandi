@@ -144,7 +144,7 @@ public class RunsManager : MonoBehaviour
     private void SceneMoved(int index)
     {
         didPlayerLoadData = false;
-        if(index == sc.GetGameRunsSceneIndex)
+        if(index == sc.GetGameRunsSceneIndex && !IsPlayerInRun)
         {
             StartCoroutine(StartMods());
             roomsLeftForPlayer = new();
@@ -168,11 +168,11 @@ public class RunsManager : MonoBehaviour
         if(_currentBounty.allBountyModifiers.Count <= 0) yield break;
         foreach(BountyModifierSO modifier in _currentBounty.allBountyModifiers)
         {
-            if(modifier.modifierEffects.playerModifierStatTypes.Count > 0)
+            if(modifier.modifierEffects.playerModifierStatTypes.Count != 0)
                 OnModifierForPlayer?.Invoke(modifier.modifierEffects.playerModifierStatTypes, modifier.modifierVariable);
-            if(modifier.modifierEffects.enemyModifierStatTypes.Count > 0)
+            if(modifier.modifierEffects.enemyModifierStatTypes.Count != 0)
                 OnModifierForEnemy?.Invoke(modifier.modifierEffects.enemyModifierStatTypes, modifier.modifierVariable);
-            if(modifier.modifierEffects.headAbilityModifiers.Count > 0)
+            if(modifier.modifierEffects.headAbilityModifiers.Count != 0)
                 OnModifierForHead?.Invoke(modifier.modifierEffects.headAbilityModifiers);
             if(modifier.modifierEffects.enemiesSpawnerModifier && modifier.modifierVariable != 0)
                 OnModifierForRoom?.Invoke(modifier.modifierVariable);

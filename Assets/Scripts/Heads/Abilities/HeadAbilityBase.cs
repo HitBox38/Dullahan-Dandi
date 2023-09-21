@@ -62,20 +62,12 @@ public class HeadAbilityBase : MonoBehaviour
         _currentHead = GetComponent<Head>();
         RunsManager.OnModifierForHead += AddBountyModifiers;
         _currentHead.OnHeadUseActive += UseActive;
-        StatueAblities.OnPassiveEffectIntenral += PassiveModifiersEffects;
-        SkullHeadAbilities.OnPassiveEffectIntenral += PassiveModifiersEffects;
-        StatueAblities.OnPassiveRevokeInternal += PassiveModifierRemove;
-        SkullHeadAbilities.OnPassiveRevokeInternal += PassiveModifierRemove;
     }
 
     protected void OnDestroy()
     {
         RunsManager.OnModifierForHead -= AddBountyModifiers;
         _currentHead.OnHeadUseActive -= UseActive;
-        StatueAblities.OnPassiveEffectIntenral -= PassiveModifiersEffects;
-        SkullHeadAbilities.OnPassiveEffectIntenral -= PassiveModifiersEffects;
-        StatueAblities.OnPassiveRevokeInternal -= PassiveModifierRemove;
-        SkullHeadAbilities.OnPassiveRevokeInternal -= PassiveModifierRemove;
     }
 
     protected void AddBountyModifiers(List<HeadAbilityModifier> modifiers)
@@ -83,12 +75,12 @@ public class HeadAbilityBase : MonoBehaviour
         abilityModifiers = modifiers;
     }
 
-    private void PassiveModifiersEffects(List<PlayerStatsType> types, float value)
+    protected void PassiveModifiersEffects(List<PlayerStatsType> types, float value)
     {
         OnPassiveEffect?.Invoke(types, value);
     }
 
-    private void PassiveModifierRemove()
+    protected void PassiveModifierRemove()
     {
         OnPassiveRevoked?.Invoke();
     }

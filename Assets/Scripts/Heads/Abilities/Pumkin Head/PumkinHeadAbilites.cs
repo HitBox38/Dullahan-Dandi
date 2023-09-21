@@ -108,7 +108,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
             {
                 if(stat.statType == PlayerStatsType.Wits)
                 {
-                    vinesActiveTime = stat.statValue * activeGrowTimeMultiplier;
+                    vinesActiveTime = stat.StatValue * activeGrowTimeMultiplier;
                     activeTime = vinesActiveTime + activeStayTime;
                 }
             }
@@ -127,11 +127,11 @@ public class PumkinHeadAbilites : HeadAbilityBase
         {
             if(stat.statType == PlayerStatsType.Wits)
             {
-                witsStatValue = stat.statValue;
+                witsStatValue = stat.StatValue;
             }
             else if(stat.statType == PlayerStatsType.Power)
             {
-                powerStatValue = stat.statValue;
+                powerStatValue = stat.StatValue;
             }
         }
         float healthToGive = damage / powerStatValue + witsStatValue / 10;

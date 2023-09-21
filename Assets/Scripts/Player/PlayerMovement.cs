@@ -58,7 +58,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void ChangeSpeed(PlayerStat stat)
     {
-        if(stat.statType == PlayerStatsType.Nimbleness) speed = stat.statValue;
+        if(stat.statType == PlayerStatsType.Nimbleness) speed = stat.StatValue;
     }
 
     private void ChangeMovementInput(Vector3 input)

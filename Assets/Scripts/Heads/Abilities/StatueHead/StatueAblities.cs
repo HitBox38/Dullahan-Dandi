@@ -6,8 +6,6 @@ using DG.Tweening;
 
 public class StatueAblities : HeadAbilityBase
 {
-    public static event Action<List<PlayerStatsType>, float> OnPassiveEffectIntenral;
-    public static event Action OnPassiveRevokeInternal;
     public static event Action<Enemy, float, Vector3, Transform> OnActiveHit;
 
     private event Action OnEnableHead;
@@ -60,7 +58,7 @@ public class StatueAblities : HeadAbilityBase
     {
         StartCoroutine(base.Start());
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
-        OnPassiveRevokeInternal?.Invoke(); // remove previous buffs before initilaizing head
+        PassiveModifierRemove(); // remove previous buffs before initilaizing head
         rb = GetComponent<Rigidbody>();
         col = GetComponent<Collider>();
         yield return null;
@@ -127,18 +125,18 @@ public class StatueAblities : HeadAbilityBase
         {
             if(!playerTransform && transform.parent) playerTransform = transform.parent.parent;
             else if(!transform.parent) Debug.LogError("No Parent!");
-            OnPassiveEffectIntenral?.Invoke(statsToEffect, passiveAbilityPower);
+            PassiveModifiersEffects(statsToEffect, passiveAbilityPower);
             foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
             {
                 if(stat.statType == PlayerStatsType.Power)
                 {
-                    playerDamageStat = stat.statValue;
+                    playerDamageStat = stat.StatValue;
                 }
             }
         }
         else
         {
-            OnPassiveRevokeInternal?.Invoke();
+            PassiveModifierRemove();
         }
     }
 
