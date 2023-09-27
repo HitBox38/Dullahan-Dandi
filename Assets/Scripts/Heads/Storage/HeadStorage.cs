@@ -28,6 +28,14 @@ public class HeadStorage : MonoBehaviour
         {
             StartCoroutine(UpdateHeadsList(""));
         }
+        // give statue head
+        if(!collectedHeads.Contains(collectedHeadsPrefabs[0].GetComponent<Head>().GetHeadName))
+        {
+            Head statueHead = Instantiate(collectedHeadsPrefabs[0], transform).GetComponent<Head>();
+            CollectedHeadsSpawned.Add(statueHead);
+            collectedHeads.Add(statueHead.GetHeadName);
+            OnHeadCollectionUpdated?.Invoke(collectedHeads);
+        }
         //#if UNITY_EDITOR
         if(giveAllHeads)
         {
@@ -61,15 +69,16 @@ public class HeadStorage : MonoBehaviour
 
     private void AddHeadToCollection(GameObject headObject)
     {
-        foreach(GameObject headPrefab in collectedHeadsPrefabs)
-        {
-            if(headObject == headPrefab)
-            {
-                Head h = Instantiate(headPrefab, transform).GetComponent<Head>();
-                CollectedHeadsSpawned.Add(h);
-            }
-        }
-        Head head = headObject.GetComponent<Head>();
+        // foreach(GameObject headPrefab in collectedHeadsPrefabs)
+        // {
+        //     if(headObject == headPrefab)
+        //     {
+        //         Head h = Instantiate(headPrefab, transform).GetComponent<Head>();
+        //         CollectedHeadsSpawned.Add(h);
+        //     }
+        // }
+        Head head = Instantiate(headObject, transform).GetComponent<Head>();
+        CollectedHeadsSpawned.Add(head);
         collectedHeads.Add(head.GetHeadName);
         OnHeadCollectionUpdated?.Invoke(collectedHeads);
     }

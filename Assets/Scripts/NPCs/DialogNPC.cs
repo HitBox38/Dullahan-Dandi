@@ -163,7 +163,6 @@ public class DialogNPC : MonoBehaviour
                     if (node.giveHead && npcHeadToGivePrefab != null && !GaveHead)
                     {
                         OnNpcGiveHead?.Invoke(npcHeadToGivePrefab);
-                        npcHeadToGivePrefab = null;
                         GaveHead = true;
                     }
                 }

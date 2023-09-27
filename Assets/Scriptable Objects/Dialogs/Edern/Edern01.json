@@ -187,7 +187,7 @@
       "affectionToAdd": 0,
       "affectionRequired": 0,
       "giveBlessing": false,
-      "giveHead": false,
+      "giveHead": true,
       "choices": [
         { "text": "\"Thank you.\"", "destination": "anything else i can help with?" },
         { "text": "\"How can I repay you?\"", "destination": "brownies" }

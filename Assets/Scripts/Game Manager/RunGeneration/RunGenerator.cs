@@ -109,7 +109,10 @@ public class RunGenerator : MonoBehaviour
                 OnRoomGenerated?.Invoke(bossRoom);
                 break;
             }
+            
             Room newRoom = TryPlaceRoom(lastRoom, instantiatedRooms, lastRoom.exitPoints[0]);
+            //int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
+            //Room newRoom = PlaceRoom(roomBag[roomIndex], lastRoom, lastRoom.exitPoints[0]);
             if(newRoom != null)
             {
                 // If the new room was placed successfully, add it to the list of instantiated rooms
@@ -214,7 +217,6 @@ public class RunGenerator : MonoBehaviour
 
     private bool IsOverlapping(Room room1, Room room2)
     {
-        if(!room1.gameObject || !room2.gameObject) return false;
         Collider room1Collider = room1.GetComponent<Collider>();
         Collider room2Collider = room2.GetComponent<Collider>();
 

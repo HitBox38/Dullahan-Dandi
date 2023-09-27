@@ -19,5 +19,5 @@ MonoBehaviour:
   - modifierStatType: 1
     modifierType: 0
     modifierValue: 5
-    modifierSceneSurvivingAmount: 1
+    modifierSceneSurvivingAmount: 2
     modifierSceneCounter: 0

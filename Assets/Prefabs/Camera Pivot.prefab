@@ -161,3 +161,9 @@ MonoBehaviour:
   screenShakeDuration: 0.25
   screenShakeVibration: 2
   screenShakeRandomness: 90
+  blankRadius: 2.5
+  fadeRadius: 4
+  seeThroughLayer:
+    serializedVersion: 2
+    m_Bits: 65536
+  seeThroughDetectRadius: 4.5

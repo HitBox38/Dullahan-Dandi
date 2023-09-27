@@ -116,7 +116,7 @@ MonoBehaviour:
   - {fileID: 8047858763295943739, guid: b2d78dbe14b370744b2c633d2ad8d977, type: 3}
   - {fileID: 8826104848579773560, guid: b4b4c8b73a0bea84ab9b0f7d954f0943, type: 3}
   storageUI: {fileID: 0}
-  giveAllHeads: 1
+  giveAllHeads: 0
 --- !u!1 &9124575784263441533
 GameObject:
   m_ObjectHideFlags: 0

@@ -676,7 +676,7 @@ MonoBehaviour:
   interactionDetectorRadius: 2.5
   interactionNpcLayer:
     serializedVersion: 2
-    m_Bits: 70400
+    m_Bits: 135936
   interactionHud: {fileID: 5967612568944474462}
 --- !u!114 &9010648749065606408
 MonoBehaviour:

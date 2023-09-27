@@ -92,6 +92,7 @@ public class PlayerStatsManager : MonoBehaviour
     private bool didLoadData = false;
 
     private Coroutine calculateStatsRoutine = null;
+    //private HashSet<PlayerStatModifier> appliedModifiers = new();
 
     private void Awake()
     {
@@ -170,6 +171,7 @@ public class PlayerStatsManager : MonoBehaviour
                 // divide
                 foreach(PlayerStatModifier modifier in activeStatModifiers)
                 {
+                    //appliedModifiers.Remove(modifier);
                     if(modifier.modifierType == StatModifierType.BountyModifiers)
                     {
                         if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
@@ -356,13 +358,17 @@ public class PlayerStatsManager : MonoBehaviour
         // StartCoroutine(CheckForExpiredBuffsOrModifiers());
         foreach(PlayerStat stat in AllPlayerStats)
         {
+            stat.AdditiveModifier = 0;
+            stat.MultiplicativeModifier = 1;
             //float newStatValue = stat.statBaseValue;
             if(stat.activeModifiers.Count > 0)
             {
                 foreach(PlayerStatModifier modifier in stat.activeModifiers)
                 {
+                    // if(appliedModifiers.Contains(modifier)) continue;
                     if(modifier.modifierStatType == stat.statType)
                     {
+                        //appliedModifiers.Add(modifier);
                         if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers || modifier.modifierType == StatModifierType.RewardModifers)
                         {
                             stat.AdditiveModifier += modifier.modifierValue;

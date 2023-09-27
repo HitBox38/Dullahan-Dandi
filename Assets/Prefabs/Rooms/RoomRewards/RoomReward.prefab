@@ -1652,7 +1652,7 @@ GameObject:
   - component: {fileID: 9129042841922166648}
   - component: {fileID: 9129042841922166651}
   - component: {fileID: 9129042841922166650}
-  m_Layer: 16
+  m_Layer: 17
   m_Name: RoomReward
   m_TagString: Untagged
   m_Icon: {fileID: 0}
