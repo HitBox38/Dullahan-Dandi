@@ -36,7 +36,6 @@ public class SceneController : MonoBehaviour
         SceneManager.activeSceneChanged += SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
-        PauseMenu.OnGameRestart += MoveToHamletScene;
         PlayerDataManager.OnGameLoadedPlayerData += LoadSceneCounter;
     }
 
@@ -45,7 +44,6 @@ public class SceneController : MonoBehaviour
         SceneManager.activeSceneChanged -= SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet -= MoveToHamletScene;
-        PauseMenu.OnGameRestart -= MoveToHamletScene;
         PlayerDataManager.OnGameLoadedPlayerData -= LoadSceneCounter;
     }
 

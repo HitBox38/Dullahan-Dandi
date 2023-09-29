@@ -163,7 +163,10 @@ MonoBehaviour:
   activeGrowTimeMultiplier: 2
   statsToEffect: 03000000
   throwBasePowerUpDirectionMultiplier: -10
-  minThowingPowerMagnitude: 0.35
+  maxThrowingPowerMagnitude: 15
+  maxThrowingPowerReachedDivider: 2
+  maxThrowingPowerMagnitudeForBoost: 3
+  throwingPowerBoost: 2
   thrownReturnSpeed: 10
   aimAssistRotationSpeed: 120
   pointerArrowImageParent: {fileID: 446266855566964615}

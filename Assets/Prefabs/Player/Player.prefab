@@ -741,6 +741,7 @@ MonoBehaviour:
   strongAttackReloadCombatMinTime: 1.1
   attackSpeedDividerSubtracted: 2.5
   attackSpeedFinalDivider: 2
+  indicatorPrefab: {fileID: 4218151656869689175, guid: 25d1c0e00b5ea7f44877452ddfea2d06, type: 3}
   attackCollider: {fileID: 9010648748110383524}
   maxAttackColliderRadius: 3
   minAttackColliderRadius: 1

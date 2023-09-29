@@ -80,6 +80,7 @@ public class HeadStorageUI : MonoBehaviour
             selectHeadButton.onClick.RemoveAllListeners();
             StartCoroutine(UpdateButtonsDelayed());
         }
+        ToggleGUI(false);
     }
 
     private void UpdateButtons(List<string> _)

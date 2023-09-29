@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using DG.Tweening;
+using TMPro;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Range(1f, 4f)] private float attackSpeedDividerSubtracted = 2.5f;
     [SerializeField] private float attackSpeedFinalDivider = 4;
     
+    [Header("Damage Indicator")]
+    [SerializeField] private DamageIndicatorText indicatorPrefab;
+
     [Header("Temp attack stats")]
     [SerializeField] private CustomAttackCollider attackCollider;
     [SerializeField] private float maxAttackColliderRadius = 5;
@@ -145,6 +149,7 @@ public class PlayerAttack : MonoBehaviour
                     Vector3 attackDir = (col.transform.position - transform.position).normalized;
                     attackDir.y = 0;
                     Attack(col.GetComponent<Enemy>(), strongAttackPower, attackDir * pushBackPower);
+                    Instantiate(indicatorPrefab, col.transform.position, Quaternion.Euler(30, 45, 0)).SetNumber((int)strongAttackPower, attackDir);
                     // DidStrongAttack = false;
                 }
                 else if(DidQuickAttack)
@@ -152,6 +157,7 @@ public class PlayerAttack : MonoBehaviour
                     Vector3 attackDir = (col.transform.position - transform.position).normalized;
                     attackDir.y = 0;
                     Attack(col.GetComponent<Enemy>(), quickAttackPower, attackDir * pushBackPower);
+                    Instantiate(indicatorPrefab, col.transform.position, Quaternion.Euler(30, 45, 0)).SetNumber((int)strongAttackPower, attackDir);
                     // DidQuickAttack = false;
                 }
             }

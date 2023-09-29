@@ -460,7 +460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entrance: {fileID: 7021784428150571888}
   exit: {fileID: 0}
-  exitPoint: {fileID: 0}
+  exitPoints: []
   enterPoint: {fileID: 7485907800613117931}
   anchorPoint: {fileID: 3861291039784454844}
   roomType: 2
@@ -471,6 +471,7 @@ MonoBehaviour:
   maxEnemiesToSpawn: 0
   spawnAreaCollider: {fileID: 4479455851962908210}
   isBossRoom: 1
+  isBranchingRoom: 0
   wallsLayers:
     serializedVersion: 2
     m_Bits: 192
@@ -485,7 +486,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 20, y: 10, z: 45}
+  m_Size: {x: 25, y: 10, z: 35}
   m_Center: {x: 0, y: 5, z: 12.5}
 --- !u!1 &5639059851162556959
 GameObject:

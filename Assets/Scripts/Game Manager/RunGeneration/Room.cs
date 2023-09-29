@@ -177,8 +177,8 @@ public class Room : MonoBehaviour
     }
     private IEnumerator BuildNavMeshDelayed()
     {
-        yield return new WaitForSeconds(1);
-        entrance.DOMoveY(0, 1);
+        yield return new WaitForSeconds(.125f);
+        entrance.DOMoveY(0, .5f);
         yield return new WaitForSeconds(1);
         groundSurface.BuildNavMesh();
     }

@@ -4,7 +4,7 @@ using System;
 
 public class PauseMenu : MonoBehaviour
 {
-    public static event Action OnGameRestart;
+    public static event Action OnGameGiveUp;
 
     [SerializeField] private GameObject pauseMenuParent;
 
@@ -46,8 +46,9 @@ public class PauseMenu : MonoBehaviour
     public void RestartGame()
     {
         if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex) return;
-        SceneController.GamePaused = false;
-        OnGameRestart?.Invoke();
+        OnGameGiveUp?.Invoke();
+        TogglePauseMenu();
+        SceneController.GamePaused = true;
     }
 
     public void ResetGame()

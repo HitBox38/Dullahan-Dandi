@@ -57,6 +57,7 @@ public class RunsManager : MonoBehaviour
         runGenerator.OnBranchRoomAfterRemove += RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData += GetWonRuns;
+        PauseMenu.OnGameGiveUp += PlayerDied;
     }
 
     private void OnDisable()
@@ -70,6 +71,7 @@ public class RunsManager : MonoBehaviour
         runGenerator.OnBranchRoomAfterRemove -= RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData -= GetWonRuns;
+        PauseMenu.OnGameGiveUp -= PlayerDied;
     }
     private void AddRoomsList(Room room)
     {

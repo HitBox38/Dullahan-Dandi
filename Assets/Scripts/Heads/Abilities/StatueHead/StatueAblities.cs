@@ -16,7 +16,10 @@ public class StatueAblities : HeadAbilityBase
     [SerializeField] private List<PlayerStatsType> statsToEffect;
     [Header("Active Ability")]
     [SerializeField] private float throwBasePowerUpDirectionMultiplier = .5f;
-    [SerializeField] private float minThowingPowerMagnitude = 4;
+    [SerializeField] private float maxThrowingPowerMagnitude = 4;
+    [SerializeField] private float maxThrowingPowerReachedDivider = 3;
+    [SerializeField] private float maxThrowingPowerMagnitudeForBoost = 4;
+    [SerializeField] private float throwingPowerBoost = 4;
     [SerializeField] private float thrownReturnSpeed = 1.5f;
     [SerializeField] private float aimAssistRotationSpeed = 60;
     [SerializeField] private Transform pointerArrowImageParent;
@@ -78,9 +81,11 @@ public class StatueAblities : HeadAbilityBase
             transform.SetParent(null);
             rb.isKinematic = false;
             col.isTrigger = false;
-            Vector3 dirToThrow = _lookingInput;
+            Vector3 dirToThrow = _lookingInput.normalized;
             dirToThrow.y = 0;
-            if(dirToThrow.magnitude < minThowingPowerMagnitude) dirToThrow *= 3;
+            if(dirToThrow.magnitude < maxThrowingPowerMagnitudeForBoost) dirToThrow *= throwingPowerBoost;
+            //if(dirToThrow.magnitude > maxThrowingPowerMagnitude) dirToThrow /= maxThrowingPowerReachedDivider;
+            dirToThrow /= maxThrowingPowerReachedDivider;
             rb.velocity = dirToThrow * activeAbilityPower + Vector3.up * throwBasePowerUpDirectionMultiplier;
             drawAimAssist = false;
             isThrown = true;

@@ -5921,10 +5921,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
-      propertyPath: powerStatData.activeModifiers.Array.size
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 9010648749065606409, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: outlineTargets.Array.data[0].IsVisible
       value: 0

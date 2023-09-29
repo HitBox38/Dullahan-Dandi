@@ -716,7 +716,7 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 20, y: 10, z: 45}
+  m_Size: {x: 25, y: 10, z: 35}
   m_Center: {x: 0, y: 5, z: 12.5}
 --- !u!1 &5639059851162556959
 GameObject:
@@ -781,7 +781,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: cd029b6e6978a0a42a0ae85bed566b61, type: 2}
+  - {fileID: 2100000, guid: ad3ef0ef41521a74bb983472f2c51be6, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
