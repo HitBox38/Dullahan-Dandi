@@ -149,7 +149,7 @@ public class PlayerAttack : MonoBehaviour
                     Vector3 attackDir = (col.transform.position - transform.position).normalized;
                     attackDir.y = 0;
                     Attack(col.GetComponent<Enemy>(), strongAttackPower, attackDir * pushBackPower);
-                    Instantiate(indicatorPrefab, col.transform.position, Quaternion.Euler(30, 45, 0)).SetNumber((int)strongAttackPower, attackDir);
+                    Instantiate(indicatorPrefab, col.transform.position + Vector3.up*1.5f, Quaternion.Euler(30, 45, 0)).SetNumber((int)strongAttackPower, attackDir);
                     // DidStrongAttack = false;
                 }
                 else if(DidQuickAttack)
@@ -157,7 +157,7 @@ public class PlayerAttack : MonoBehaviour
                     Vector3 attackDir = (col.transform.position - transform.position).normalized;
                     attackDir.y = 0;
                     Attack(col.GetComponent<Enemy>(), quickAttackPower, attackDir * pushBackPower);
-                    Instantiate(indicatorPrefab, col.transform.position, Quaternion.Euler(30, 45, 0)).SetNumber((int)strongAttackPower, attackDir);
+                    Instantiate(indicatorPrefab, col.transform.position + Vector3.up*1.5f, Quaternion.Euler(30, 45, 0)).SetNumber((int)strongAttackPower, attackDir);
                     // DidQuickAttack = false;
                 }
             }
