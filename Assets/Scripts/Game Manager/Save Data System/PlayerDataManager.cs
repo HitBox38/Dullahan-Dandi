@@ -24,8 +24,8 @@ public class PlayerData
     public int loginCount;
     public int scenesMoved;
     public int playerCoins;
-    public int bountiesCompleted = 0;
-    public int bountiesFailed = 0;
+    public int bountiesCompleted;
+    public int bountiesFailed;
     public List<string> collectedHeads;
     public string equippedHead;
 
@@ -90,7 +90,7 @@ public class PlayerDataManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
             Instance = this;
         }
-        else if (Instance != this)
+        else if (Instance != this || Instance.gameObject != gameObject)
         {
             Destroy(gameObject);
         }
@@ -128,11 +128,13 @@ public class PlayerDataManager : MonoBehaviour
 
     private void PlayerCompletedBounty(BountySO _, bool __)
     {
+        if(firstLogin) savedPlayerData.bountiesCompleted = 0;
         savedPlayerData.bountiesCompleted += 1;
         SaveData();
     }
     private void PlayerFailedBounty(BountySO _, bool __)
     {
+        if(firstLogin) savedPlayerData.bountiesFailed = 0;
         savedPlayerData.bountiesFailed += 1;
         SaveData();
     }

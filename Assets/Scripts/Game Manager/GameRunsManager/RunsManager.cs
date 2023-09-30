@@ -114,14 +114,14 @@ public class RunsManager : MonoBehaviour
         roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
-        if(room.GetIsBranchingRoom)
+        if(room.roomType == RoomType.Branching)
         {
-            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
-            roomsLeftForPlayer[1].entrance.DOMoveY(-25, 2);
+            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
+            roomsLeftForPlayer[1].entrance.DOMoveY(-25, 1);
         }
         else
         {
-            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 2);
+            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
         }
     }
 

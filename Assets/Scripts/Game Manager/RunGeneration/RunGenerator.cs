@@ -41,7 +41,7 @@ public class RunGenerator : MonoBehaviour
 
     private void PlayerEnteredRoom(Room room)
     {
-        if(lastRoom.GetIsBranchingRoom && room.GetRoomIndex > lastRoom.GetRoomIndex && isBranchedRoom) 
+        if(lastRoom.roomType == RoomType.Branching && room.GetRoomIndex > lastRoom.GetRoomIndex && isBranchedRoom) 
         {
             lastRoom = room;
             isBranchedRoom = false;
@@ -59,6 +59,8 @@ public class RunGenerator : MonoBehaviour
 
     private void InitializeDungeon()
     {
+        isBranchedRoom = false;
+        lastRoom = null;
         InitializeRoomBag();
         StartCoroutine(GenerateDungeon());
     }
@@ -86,7 +88,7 @@ public class RunGenerator : MonoBehaviour
             if(i == 0)
             {
                 int rInd = UnityEngine.Random.Range(0, roomBag.Count);
-                while(roomBag[rInd].GetIsBranchingRoom)
+                while(roomBag[rInd].roomType == RoomType.Branching)
                 {
                     rInd = UnityEngine.Random.Range(0, roomBag.Count);
                     yield return null;
@@ -120,11 +122,13 @@ public class RunGenerator : MonoBehaviour
                 newRoom.SetRoomIndex(i + 1);
                 lastRoom = newRoom;
                 OnRoomGenerated?.Invoke(newRoom);
-                if (newRoom.GetIsBranchingRoom)
+                if (newRoom.roomType == RoomType.Branching)
                 {
                     HandleBranchingRoom(newRoom, instantiatedRooms);
+                    isBranchedRoom = true;
                 }
             }
+            yield return new WaitForSeconds(0.25f);
             while(isBranchedRoom)
             {
                 yield return null;
@@ -134,14 +138,13 @@ public class RunGenerator : MonoBehaviour
 
     private void HandleBranchingRoom(Room branchingRoom, List<Room> instantiatedRooms)
     {
-        isBranchedRoom = true;
         if (roomBag.Count == 0)
         {
             InitializeRoomBag();
             ShuffleRoomBag();
         }
         int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
-        while(roomBag[roomIndex].GetIsBranchingRoom)
+        while(roomBag[roomIndex].roomType == RoomType.Branching)
         {
             roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
         }
@@ -172,16 +175,17 @@ public class RunGenerator : MonoBehaviour
         int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
         Room newRoom = PlaceRoom(roomBag[roomIndex], previousRoom, exitPoint);
 
-        // Check if the new room overlaps with any of the previous rooms
-        foreach (Room room in instantiatedRooms)
-        {
-            if (IsOverlapping(room, newRoom))
-            {
-                // If the new room overlaps with a previous room, destroy it and return null
-                Destroy(newRoom.gameObject);
-                return TryPlaceRoom(previousRoom, instantiatedRooms, exitPoint);
-            }
-        }
+        // Check if the new room overlaps with any of the previous rooms -- CURRENTLY NOT WORKING AND BUGGIN THE SYSTEM
+        // foreach (Room room in instantiatedRooms)
+        // {
+        //     if (IsOverlapping(room, newRoom))
+        //     {
+        //         // If the new room overlaps with a previous room, destroy it and return null
+        //         if(instantiatedRooms.Contains(room)) instantiatedRooms.Remove(room);
+        //         Destroy(newRoom.gameObject);
+        //         return TryPlaceRoom(previousRoom, instantiatedRooms, exitPoint);
+        //     }
+        // }
 
         // If the new room does not overlap with any of the previous rooms, return it
         roomBag.RemoveAt(roomIndex);
@@ -203,7 +207,7 @@ public class RunGenerator : MonoBehaviour
         {
             newRoom.transform.Rotate(new Vector3(0, 90, 0));
         }
-        else if(newRoom.roomType == RoomType.LongRoom || newRoom.roomType == RoomType.NormalRoom)
+        else// if(newRoom.roomType == RoomType.LongRoom || newRoom.roomType == RoomType.NormalRoom || newRoom.roomType == RoomType.Branching)
         {
             newRoom.transform.Rotate(new Vector3(0, 180, 0));
         }

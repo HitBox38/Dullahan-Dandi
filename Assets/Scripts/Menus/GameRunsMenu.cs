@@ -57,6 +57,7 @@ public class GameRunsMenu : MonoBehaviour
     public void ReturnToHamletButton()
     {
         SceneController.GamePaused = false;
+        SceneController.GameUI = false;
         OnPlayerClickReturnToHamlet?.Invoke();
     }
 }

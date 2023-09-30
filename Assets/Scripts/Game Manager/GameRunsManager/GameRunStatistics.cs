@@ -57,6 +57,8 @@ public class GameRunStatistics : MonoBehaviour
         statistics.didWonRun = wonRun;
         OnShowStatistics?.Invoke(statistics);
         SceneController.GamePaused = true;
+        statistics = new();
+        timer = new();
     }
     private void PlayerGaveDamage(Enemy _, float damage, Vector3 __, Transform ___)
     {

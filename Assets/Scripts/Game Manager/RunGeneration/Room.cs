@@ -10,7 +10,8 @@ public enum RoomType
     CornerTurnLeft,
     CornerTurnRight,
     LongRoom,
-    NormalRoom
+    NormalRoom,
+    Branching,
 }
 
 public class Room : MonoBehaviour
@@ -31,7 +32,7 @@ public class Room : MonoBehaviour
     public bool isFirstRoom;
 
     public bool GetIsBossRoom => isBossRoom;
-    public bool GetIsBranchingRoom => isBranchingRoom;
+    // public bool GetIsBranchingRoom => isBranchingRoom;
     public int GetRoomIndex => roomIndex;
 
     [SerializeField] private GameObject[] enemiesToSpawn;
@@ -39,7 +40,7 @@ public class Room : MonoBehaviour
     [SerializeField] private int maxEnemiesToSpawn;
     [SerializeField] private BoxCollider spawnAreaCollider;
     [SerializeField] private bool isBossRoom = false;
-    [SerializeField] private bool isBranchingRoom = false;
+    // [SerializeField] private bool isBranchingRoom = false;
     [SerializeField] private LayerMask wallsLayers;
     private Enemy bossEnemy;
     private bool didPlayerEnter = false;
@@ -177,7 +178,6 @@ public class Room : MonoBehaviour
     }
     private IEnumerator BuildNavMeshDelayed()
     {
-        yield return new WaitForSeconds(.125f);
         entrance.DOMoveY(0, .5f);
         yield return new WaitForSeconds(1);
         groundSurface.BuildNavMesh();
