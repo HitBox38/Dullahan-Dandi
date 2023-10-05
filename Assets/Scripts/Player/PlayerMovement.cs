@@ -8,6 +8,8 @@ public class PlayerMovement : MonoBehaviour
 
     public event Action<float, Vector3> OnPlayerFallOutOfMap;
 
+    public static event Action<float> OnPlayerDash;
+
     // [SerializeField] private float turnSpeed = 2600;
     [SerializeField] private float turnDuration = .05f;
 
@@ -185,6 +187,7 @@ public class PlayerMovement : MonoBehaviour
         }
         dash.y = 0; // making sure we dont jump with it
         rb.velocity = dash * dashForceMultiplier;
+        OnPlayerDash.Invoke(recoverFromDashTime);
         yield return new WaitForSeconds(recoverFromDashTime);
         col.enabled = true;
         IsDashing = false;
