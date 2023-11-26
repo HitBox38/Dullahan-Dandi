@@ -33,11 +33,13 @@ public class PlayerUIManager : MonoBehaviour
     private void OnEnable()
     {
         PlayerHeadHolder.OnActivateHeadObject += UpdateHolderUI;
+        PlayerHealthManager.OnPlayerDied += DisableHealthBar;
     }
 
     private void OnDisable()
     {
         PlayerHeadHolder.OnActivateHeadObject -= UpdateHolderUI;
+        PlayerHealthManager.OnPlayerDied -= DisableHealthBar;
     }
 
     private void Update()
@@ -60,6 +62,11 @@ public class PlayerUIManager : MonoBehaviour
             else
                 head.OnHeadUseActive -= OnHeadUsedActive;
         }
+    }
+
+    private void DisableHealthBar()
+    {
+        healthBarFill.enabled = false;
     }
 
     private void OnHeadUsedActive(bool releasedButton)

@@ -109,9 +109,10 @@ public class RunGenerator : MonoBehaviour
                 bossRoom.SetRoomIndex(i + 1);
                 instantiatedRooms.Add(bossRoom);
                 OnRoomGenerated?.Invoke(bossRoom);
+                yield return null;
                 break;
             }
-            
+
             Room newRoom = TryPlaceRoom(lastRoom, instantiatedRooms, lastRoom.exitPoints[0]);
             //int roomIndex = UnityEngine.Random.Range(0, roomBag.Count);
             //Room newRoom = PlaceRoom(roomBag[roomIndex], lastRoom, lastRoom.exitPoints[0]);
