@@ -1,11 +1,16 @@
 using System.Collections;
-using System.Collections.Generic;
+using DG.Tweening;
+using EPOOutline;
 using UnityEngine;
 
 public class DashEffect : MonoBehaviour
 {
     
     [SerializeField] private GameObject[] dashFeetTrails;
+
+    [SerializeField] private Color OutlineDashColor;
+
+    [SerializeField] private Outlinable playerOutlinable;
 
     private void Update()
     {
@@ -31,15 +36,25 @@ public class DashEffect : MonoBehaviour
     }
     private IEnumerator EffectTimed(float timeToWait)
     {
+        // enable
         foreach(GameObject obj in dashFeetTrails)
         {
             obj.SetActive(true);
         }
+
+        playerOutlinable.FrontParameters.DOColor(OutlineDashColor, 0);
+
         yield return new WaitForSeconds(timeToWait);
+
+        // disable
+
         foreach(GameObject obj in dashFeetTrails)
         {
             obj.SetActive(false);
         }
+
+        playerOutlinable.FrontParameters.DOColor(Color.clear, 0);
+
     }
 
 }
