@@ -72,9 +72,9 @@ public class PlayerHealthManager : MonoBehaviour
         {
             // player dies
             OnPlayerDied?.Invoke();
-            // making player disapear
             GetComponentInChildren<MeshRenderer>().enabled = false;
             GetComponent<CapsuleCollider>().enabled = false;
+            
         }
         else
         {
