@@ -1,6 +1,7 @@
 using System.Collections;
 using DG.Tweening;
 using EPOOutline;
+using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 public class DashEffect : MonoBehaviour
@@ -10,8 +11,7 @@ public class DashEffect : MonoBehaviour
 
     [SerializeField] private Color OutlineDashColor;
 
-    [SerializeField] private Outlinable playerOutlinable;
-
+    [SerializeField] private bool ChangeOutline;
     private void Update()
     {
         if(Helpers.V3AlmostEqual(transform.parent.forward, Vector3.forward.ToIso(), 0.001f) || Helpers.V3AlmostEqual(transform.parent.forward, Vector3.forward.ToIso(), 0.001f))
@@ -40,9 +40,9 @@ public class DashEffect : MonoBehaviour
         foreach(GameObject obj in dashFeetTrails)
         {
             obj.SetActive(true);
-        }
+        } 
 
-        playerOutlinable.FrontParameters.DOColor(OutlineDashColor, 0);
+        if(ChangeOutline) GetComponentInParent<Outlinable>().FrontParameters.DOColor(OutlineDashColor, 0);
 
         yield return new WaitForSeconds(timeToWait);
 
@@ -53,8 +53,7 @@ public class DashEffect : MonoBehaviour
             obj.SetActive(false);
         }
 
-        playerOutlinable.FrontParameters.DOColor(Color.clear, 0);
-
+        if(ChangeOutline) GetComponentInParent<Outlinable>().FrontParameters.DOColor(Color.clear, 0);
     }
 
 }
