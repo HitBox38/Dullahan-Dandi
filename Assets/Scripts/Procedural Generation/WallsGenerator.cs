@@ -1,6 +1,5 @@
-using System.Collections;
 using System.Collections.Generic;
-using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class WallsGenerator : MonoBehaviour
@@ -8,22 +7,24 @@ public class WallsGenerator : MonoBehaviour
     [SerializeField] private Mesh wallMesh;
     [SerializeField] private Material wallMaterial;
 
-    [SerializeField] private Vector2 roomSize;
-
     [SerializeField] private Vector2 wallSize;
+
+    private Vector2 roomSize;
 
     private List<Matrix4x4> wallMatricesN;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        CreateWalls();
-    }
+    private bool didInitialize = false;
 
     // Update is called once per frame
     void Update()
     {
-        RenderWalls();
+        if(didInitialize) RenderWalls();
+    }
+
+    public void InitializeWalls(int roomSizeWidth, int roomSizeLength)
+    {
+        roomSize = new(roomSizeWidth, roomSizeLength);
+        CreateWalls();
     }
 
     private void CreateWalls()
@@ -42,6 +43,7 @@ public class WallsGenerator : MonoBehaviour
             Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
             wallMatricesN.Add(mat);
         }
+        didInitialize = true;
     }
 
     private void RenderWalls()

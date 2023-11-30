@@ -10,9 +10,11 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField, Range(0.7f, 1.0f)] private float roomTopCornersModifier;
     [SerializeField, Range(0, 2)] private int roomOffset;
 
+    [SerializeField] private int corriderWidth;
+
     [SerializeField] private Material floorMaterial;
 
-    [SerializeField] private GameObject wallVertical, wallHorizontal;
+    [SerializeField] private WallsGenerator wallsPrefab;
 
     private void Start()
     {
@@ -23,7 +25,7 @@ public class BspDungeonCreator : MonoBehaviour
     {
         BspDungeonGenerator generator = new(dungeonWidth, dungeonLength);
         List<BspNode> listOfRooms = generator.CalculateDungeon(maxIterations,
-            minRoomWidth, minRoomLength, roomBottomCornersModifier, roomTopCornersModifier, roomOffset);
+            minRoomWidth, minRoomLength, roomBottomCornersModifier, roomTopCornersModifier, roomOffset, corriderWidth);
 
         for(int i = 0; i < listOfRooms.Count; i++)
         {
@@ -48,10 +50,12 @@ public class BspDungeonCreator : MonoBehaviour
 
         int[] triangles = new int[] { 0, 1, 2, 2, 1, 3 };
 
-        Mesh floorMesh = new();
-        floorMesh.vertices = vertices;
-        floorMesh.uv = uv;
-        floorMesh.triangles = triangles;
+        Mesh floorMesh = new()
+        {
+            vertices = vertices,
+            uv = uv,
+            triangles = triangles
+        };
 
         GameObject dungeonFloor = new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer));
 
@@ -60,5 +64,7 @@ public class BspDungeonCreator : MonoBehaviour
         dungeonFloor.GetComponent<MeshFilter>().mesh = floorMesh;
         dungeonFloor.GetComponent<MeshRenderer>().material = floorMaterial;
         dungeonFloor.transform.parent = transform;
+
+
     }
 }

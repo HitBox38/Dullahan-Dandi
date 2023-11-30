@@ -61,4 +61,19 @@ public static class BspStructureHelper
             Random.Range(Mathf.RoundToInt(minY + (maxY - minY) * pointModifier), maxY)
         );
     }
+
+    public static Vector2Int GetMiddlePoint(Vector2Int position1, Vector2Int position2)
+    {
+        Vector2 sum = position1 + position2;
+        sum /= 2;
+        return new Vector2Int((int)sum.x, (int)sum.y);
+    }
+}
+
+public enum RelativePosition
+{
+    Up,
+    Down,
+    Right,
+    Left,
 }

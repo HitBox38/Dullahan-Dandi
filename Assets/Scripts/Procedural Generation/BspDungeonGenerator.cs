@@ -15,7 +15,7 @@ public class BspDungeonGenerator
         this.dungeonLength = dungeonLength;
     }
 
-    public List<BspNode> CalculateDungeon(int maxIterations, int minRoomWidth, int minRoomLength, float roomBottomCornersModifier, float roomTopCornersModifier, int roomOffset)
+    public List<BspNode> CalculateDungeon(int maxIterations, int minRoomWidth, int minRoomLength, float roomBottomCornersModifier, float roomTopCornersModifier, int roomOffset, int corridorWidth)
     {
         BinarySpacePatitioner bsp = new BinarySpacePatitioner(dungeonWidth, dungeonLength);
         allNodesCollection = bsp.PrepareNodeCollection(maxIterations, minRoomWidth, minRoomLength);
@@ -24,6 +24,9 @@ public class BspDungeonGenerator
         BspRoomGenerator roomGenerator = new(maxIterations, minRoomWidth, minRoomLength);
         List<BspRoomNode> roomList = roomGenerator.GenerateRoomsInGivenSpaces(roomSpaces, roomBottomCornersModifier, roomTopCornersModifier, roomOffset);
 
-        return new List<BspNode>(roomList);
+        BpsCorridorGenerator corridorGenerator = new();
+        var corridorList = corridorGenerator.CreateCorridor(allNodesCollection, corridorWidth);
+
+        return new List<BspNode>(roomList).Concat(corridorList).ToList();
     }
 }
