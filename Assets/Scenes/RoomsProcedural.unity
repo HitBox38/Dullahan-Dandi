@@ -350,15 +350,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2d69b2bcce1aa841a75daf9c5f1a89a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dungeonWidth: 100
-  dungeonLength: 100
-  minRoomWidth: 30
-  minRoomLength: 25
-  maxIterations: 10
+  dungeonWidth: 50
+  dungeonLength: 50
+  minRoomWidth: 5
+  minRoomLength: 5
+  maxIterations: 15
   roomBottomCornersModifier: 0
-  roomTopCornersModifier: 0.7
+  roomTopCornersModifier: 0.709
   roomOffset: 0
-  corriderWidth: 2
+  corriderWidth: 4
   floorMaterial: {fileID: 2100000, guid: a5500a1cae97df24d904b523a65968c5, type: 2}
   wallsPrefab: {fileID: 0}
 --- !u!4 &1509007592

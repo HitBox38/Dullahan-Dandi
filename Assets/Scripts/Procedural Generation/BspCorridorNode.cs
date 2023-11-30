@@ -1,15 +1,14 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class BspCorridorNode : BspNode
 {
-    private BspNode structure1;
-    private BspNode structure2;
-    private int corriderWidth;
+    private readonly BspNode structure1;
+    private readonly BspNode structure2;
+    private readonly int corriderWidth;
 
-    private int modifierFromWall = 1;
+    private readonly int modifierFromWall = 1;
     public BspCorridorNode(BspNode node1, BspNode node2, int corriderWidth) : base(null)
     {
         this.corriderWidth = corriderWidth;
@@ -35,14 +34,16 @@ public class BspCorridorNode : BspNode
             case RelativePosition.Left:
                 ProcessRoomRelationRightLeft(structure2, structure1);
                 break;
+            default:
+                break;
         }
     }
 
     private void ProcessRoomRelationRightLeft(BspNode inStructure1, BspNode inStructure2)
     {
-        BspNode leftStructure;
+        BspNode leftStructure = null;
         List<BspNode> leftStructureChildren = BspStructureHelper.ExtractLowestRooms(inStructure1);
-        BspNode rightStructure;
+        BspNode rightStructure = null;
         List<BspNode> rightStructureChildren = BspStructureHelper.ExtractLowestRooms(inStructure2);
 
         List<BspNode> sortedLeftStructure = leftStructureChildren.OrderBy(child => child.TopRightPoint.x).ToList();
@@ -54,7 +55,7 @@ public class BspCorridorNode : BspNode
         {
             int maxX = sortedLeftStructure[0].TopRightPoint.x;
             sortedLeftStructure = sortedLeftStructure.Where(children => Mathf.Abs(maxX - children.TopRightPoint.x) < 10).ToList();
-            int index = UnityEngine.Random.Range(0, sortedLeftStructure.Count);
+            int index = Random.Range(0, sortedLeftStructure.Count);
             leftStructure = sortedLeftStructure[index];
         }
 
@@ -101,14 +102,14 @@ public class BspCorridorNode : BspNode
         {
             return BspStructureHelper.GetMiddlePoint(
                 rightNodeDown + new Vector2Int(0, modifierFromWall),
-                rightNodeUp - new Vector2Int(0, modifierFromWall)
+                leftNodeUp - new Vector2Int(0, modifierFromWall)
                 ).y;
         }        
         if(leftNodeDown.y >= rightNodeDown.y && leftNodeDown.y <= rightNodeUp.y)
         {
             return BspStructureHelper.GetMiddlePoint(
                 leftNodeDown + new Vector2Int(0, modifierFromWall),
-                leftNodeUp - new Vector2Int(0, corriderWidth + modifierFromWall)
+                rightNodeUp - new Vector2Int(0, corriderWidth + modifierFromWall)
                 ).y;
         }
 
@@ -117,9 +118,9 @@ public class BspCorridorNode : BspNode
 
     private void ProcessRoomRelationUpDown(BspNode inStructure1, BspNode inStructure2)
     {
-        BspNode bottomStructure;
+        BspNode bottomStructure = null;
         List<BspNode> structureBottomChildren = BspStructureHelper.ExtractLowestRooms(inStructure1);
-        BspNode topStructure;
+        BspNode topStructure = null;
         List<BspNode> structureAboveChildren = BspStructureHelper.ExtractLowestRooms(inStructure2);
 
         List<BspNode> sortedBottomStructure = structureBottomChildren.OrderByDescending(child => child.TopRightPoint.y).ToList();
@@ -131,11 +132,12 @@ public class BspCorridorNode : BspNode
         {
             int maxY = sortedBottomStructure[0].TopLeftPoint.y;
             sortedBottomStructure = sortedBottomStructure.Where(child => Mathf.Abs(maxY - child.TopLeftPoint.y) < 10).ToList();
-            int index = UnityEngine.Random.Range(0, sortedBottomStructure.Count);
+            int index = Random.Range(0, sortedBottomStructure.Count);
             bottomStructure = sortedBottomStructure[index];
         }
    
-        List<BspNode> possibleNeighboursInTopStructure = structureAboveChildren.Where(child => GetValidXForNeighbourTopDown(bottomStructure.TopLeftPoint, bottomStructure.TopRightPoint, child.BottomLeftPoint, child.BottomRightPoint) != -1).OrderBy(child => child.BottomRightPoint.y).ToList();
+        List<BspNode> possibleNeighboursInTopStructure = structureAboveChildren.Where(child => 
+            GetValidXForNeighbourTopDown(bottomStructure.TopLeftPoint, bottomStructure.TopRightPoint, child.BottomLeftPoint, child.BottomRightPoint) != -1).OrderBy(child => child.BottomRightPoint.y).ToList();
         if(possibleNeighboursInTopStructure.Count == 0)
         {
             topStructure = structure2;
@@ -156,7 +158,7 @@ public class BspCorridorNode : BspNode
         TopRightPoint = new(x + corriderWidth, topStructure.BottomLeftPoint.y);
     }
 
-    private int GetValidXForNeighbourTopDown(Vector2Int topNodeLeft, Vector2Int topNodeRight, Vector2Int bottomNodeLeft, Vector2Int bottomNodeRight)
+    private int GetValidXForNeighbourTopDown(Vector2Int bottomNodeLeft, Vector2Int bottomNodeRight, Vector2Int topNodeLeft, Vector2Int topNodeRight)
     {
         if(topNodeLeft.x < bottomNodeLeft.x && bottomNodeRight.x < topNodeRight.x)
         {
@@ -168,7 +170,7 @@ public class BspCorridorNode : BspNode
         if(topNodeLeft.x >= bottomNodeLeft.x && bottomNodeRight.x >= topNodeRight.x)
         {
             return BspStructureHelper.GetMiddlePoint(
-                bottomNodeLeft + new Vector2Int(modifierFromWall, 0),
+                topNodeLeft + new Vector2Int(modifierFromWall, 0),
                 topNodeRight - new Vector2Int(corriderWidth + modifierFromWall, 0)
             ).x;
         }
@@ -197,7 +199,7 @@ public class BspCorridorNode : BspNode
         float angle = CalculateAngle(middlePointStucture1Temp, middlePointStucture2Temp);
         if((angle < 45 && angle >= 0) || (angle > -45 && angle < 0))
         {
-            return RelativePosition.Up;
+            return RelativePosition.Right;
         }
         else if(angle > 45 && angle < 135)
         {
@@ -215,7 +217,7 @@ public class BspCorridorNode : BspNode
 
     private float CalculateAngle(Vector2 middlePointStucture1Temp, Vector2 middlePointStucture2Temp)
     {
-        return Mathf.Atan2(middlePointStucture2Temp.y - middlePointStucture2Temp.y, 
-            middlePointStucture1Temp.x - middlePointStucture1Temp.x);
+        return Mathf.Atan2(middlePointStucture2Temp.y - middlePointStucture1Temp.y, 
+            middlePointStucture2Temp.x - middlePointStucture1Temp.x) * Mathf.Rad2Deg;
     }
 }

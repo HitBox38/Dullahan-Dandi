@@ -1,13 +1,11 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine;
 
 public class BspDungeonGenerator
 {
     List<BspRoomNode> allNodesCollection = new();
-    private int dungeonWidth;
-    private int dungeonLength;
+    private readonly int dungeonWidth;
+    private readonly int dungeonLength;
 
     public BspDungeonGenerator(int dungeonWidth, int dungeonLength)
     {
@@ -25,7 +23,7 @@ public class BspDungeonGenerator
         List<BspRoomNode> roomList = roomGenerator.GenerateRoomsInGivenSpaces(roomSpaces, roomBottomCornersModifier, roomTopCornersModifier, roomOffset);
 
         BpsCorridorGenerator corridorGenerator = new();
-        var corridorList = corridorGenerator.CreateCorridor(allNodesCollection, corridorWidth);
+        List<BspNode> corridorList = corridorGenerator.CreateCorridor(allNodesCollection, corridorWidth);
 
         return new List<BspNode>(roomList).Concat(corridorList).ToList();
     }
