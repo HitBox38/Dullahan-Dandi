@@ -24,7 +24,7 @@ public class BspDungeonGenerator
 
         BpsCorridorGenerator corridorGenerator = new();
         List<BspNode> corridorList = corridorGenerator.CreateCorridor(allNodesCollection, corridorWidth);
-
+        
         return new List<BspNode>(roomList).Concat(corridorList).ToList();
     }
 }

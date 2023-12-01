@@ -9,7 +9,7 @@ public class WallsGenerator : MonoBehaviour
 
     [SerializeField] private Vector2 wallSize;
 
-    private Vector2 roomSize;
+    private int wallLength;
 
     private List<Matrix4x4> wallMatricesN;
 
@@ -21,9 +21,10 @@ public class WallsGenerator : MonoBehaviour
         if(didInitialize) RenderWalls();
     }
 
-    public void InitializeWalls(int roomSizeWidth, int roomSizeLength)
+    public void InitializeWalls(int _wallLength, Vector3 wallPosition, Quaternion wallRotation)
     {
-        roomSize = new(roomSizeWidth, roomSizeLength);
+        transform.SetPositionAndRotation(wallPosition, wallRotation);
+        wallLength = _wallLength;
         CreateWalls();
     }
 
@@ -31,12 +32,12 @@ public class WallsGenerator : MonoBehaviour
     {
         wallMatricesN = new List<Matrix4x4>();
 
-        int wallCount = Mathf.Max(1, Mathf.RoundToInt(roomSize.x / wallSize.x));
-        float scale = roomSize.x / wallCount / wallSize.x; 
+        int wallCount = Mathf.Max(1, Mathf.RoundToInt(wallLength / wallSize.x));
+        float scale = wallLength / wallCount / wallSize.x; 
 
         for(int i = 0; i < wallCount; i++)
         {
-            Vector3 t = transform.position + new Vector3(-roomSize.x / 2 + wallSize.x / 2 + i * wallSize.x, 0, -roomSize.y / 2);
+            Vector3 t = transform.position + new Vector3(-wallLength / 2 + wallSize.x / 2 + i * wallSize.x, 0, 0);
             Quaternion r = transform.rotation;
             Vector3 s = new(scale, 1, 1);
 

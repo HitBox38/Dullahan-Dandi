@@ -352,15 +352,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dungeonWidth: 50
   dungeonLength: 50
-  minRoomWidth: 5
-  minRoomLength: 5
-  maxIterations: 15
-  roomBottomCornersModifier: 0
-  roomTopCornersModifier: 0.709
+  minRoomWidth: 15
+  minRoomLength: 15
+  maxIterations: 7
+  roomBottomCornersModifier: 0.07
+  roomTopCornersModifier: 0.828
   roomOffset: 0
-  corriderWidth: 4
+  corriderWidth: 5
   floorMaterial: {fileID: 2100000, guid: a5500a1cae97df24d904b523a65968c5, type: 2}
-  wallsPrefab: {fileID: 0}
+  wallMesh: {fileID: 2075620954881338849, guid: c62134c285f89f2469f8ab8a80a3022a, type: 3}
+  wallMaterial: {fileID: 2100000, guid: 258e3553b73c092458bd20ae21b58c53, type: 2}
+  wallSize: {x: 2, y: 2}
 --- !u!4 &1509007592
 Transform:
   m_ObjectHideFlags: 0
@@ -430,6 +432,10 @@ PrefabInstance:
     - target: {fileID: 5726901630234577459, guid: 84685c5ee804d0744a0f0893dc1f5370, type: 3}
       propertyPath: m_Name
       value: Wall 04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5726901630234577459, guid: 84685c5ee804d0744a0f0893dc1f5370, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6659495313364728784, guid: 84685c5ee804d0744a0f0893dc1f5370, type: 3}
       propertyPath: m_Enabled
