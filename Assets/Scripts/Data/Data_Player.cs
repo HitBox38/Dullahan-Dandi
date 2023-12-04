@@ -4,28 +4,9 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-[Serializable] public class PlayerData
+[Serializable] public class DataFromPlayer
 {
-    /*
-    public int score;
-    public int lives;
-    public string stage;
-
-    public PlayerData()
-    {
-        lives = 5;
-        score = 0;
-        stage = "Stage 1";
-    }
-
-    public PlayerData(int score, int lives, string stage)
-    {
-        this.score = score;
-        this.lives = lives;
-        this.stage = stage;
-    }
-    */
-
+    private Data_Manager _manager;
     // General
     private List<int[]> dataToClear = new List<int[]>();
 
@@ -49,7 +30,24 @@ using UnityEngine;
     private int[] hubInteractions; // Interaction cont with NPC's [Edern, Lorcan, Bert, Eamon]
     private int hubUpgrades;
 
-    public PlayerData()
+    // Getter Setter
+    public float TimeGameTotal { get => timeGameTotal; set => timeGameTotal = value; }
+    public float TimeGameStart { get => timeGameStart; set => timeGameStart = value; }
+    public float TimeHuntTotal { get => timeHuntTotal; set => timeHuntTotal = value; }
+    public float TimeHuntStart { get => timeHuntStart; set => timeHuntStart = value; }
+    public float[] HuntsTimeTotal { get => huntsTimeTotal; set => huntsTimeTotal = value; }
+    public int[] HuntsTried { get => huntsTried; set => huntsTried = value; }
+    public int[] HuntsCompleted { get => huntsCompleted; set => huntsCompleted = value; }
+    public int[,] HuntsBuffsFromRewards { get => huntsBuffsFromRewards; set => huntsBuffsFromRewards = value; }
+    public int[] HuntsCoinsFromRewards { get => huntsCoinsFromRewards; set => huntsCoinsFromRewards = value; }
+    public int[] HuntsRoomsCompleted { get => huntsRoomsCompleted; set => huntsRoomsCompleted = value; }
+    public int[] HuntsCoinsTotal { get => huntsCoinsTotal; set => huntsCoinsTotal = value; }
+    public int[] HubInteractions { get => hubInteractions; set => hubInteractions = value; }
+    public int HubUpgrades { get => hubUpgrades; set => hubUpgrades = value; }
+    public List<int[]> DataToClear { get => dataToClear; set => dataToClear = value; }
+
+//*******************************************************************
+    public DataFromPlayer()
     {
         timeGameTotal = 0;
         timeHuntTotal = 0;
@@ -60,57 +58,36 @@ using UnityEngine;
         huntsCoinsFromRewards = new int[4];
         huntsRoomsCompleted = new int[4];
         huntsCoinsTotal = new int[2];
-
         huntsBuffsFromRewards = new int[4, 4];
-
-        dataToClear.Add(huntsTried);
-        dataToClear.Add(huntsCompleted);
-        dataToClear.Add(huntsCoinsFromRewards);
-        dataToClear.Add(huntsRoomsCompleted);
-        dataToClear.Add(huntsCoinsTotal);
 
         hubInteractions = new int[4];
         hubUpgrades = 0;
 
+        _manager.AddDataToClear();
+        _manager.ClearPlayerData();
+    }
 
+    public DataFromPlayer(float timeGameTotal, float timeGameStart, float timeHuntTotal,
+        float timeHuntStart, float[] huntsTimeTotal, int[] huntsTried,
+        int[] huntsCompleted, int[,] huntsBuffsFromRewards, int[] huntsCoinsFromRewards,
+        int[] huntsRoomsCompleted, int[] huntsCoinsTotal, int[] hubInteractions, int hubUpgrades)
+    {
+        this.timeGameTotal = timeGameTotal;
+        this.timeGameStart = timeGameStart;
+        this.timeHuntTotal = timeHuntTotal;
+        this.timeHuntStart = timeHuntStart;
+        this.huntsTimeTotal = huntsTimeTotal;
+        this.huntsTried = huntsTried;
+        this.huntsCompleted = huntsCompleted;
+        this.huntsBuffsFromRewards = huntsBuffsFromRewards;
+        this.huntsCoinsFromRewards = huntsCoinsFromRewards;
+        this.huntsRoomsCompleted = huntsRoomsCompleted;
+        this.huntsCoinsTotal = huntsCoinsTotal;
+        this.hubInteractions = hubInteractions;
+        this.hubUpgrades = hubUpgrades;
     }
 
     
-    private void Awake()
-    {
-        float startTime = Time.time;
-        timeGameStart = startTime;
-    }
-    private void OnApplicationQuit()
-    {
-        float endTime = Time.time;
-        timeGameTotal = endTime - timeGameStart;
-        timeGameStart = 0;
-    }
-
-    private void DataStartHunt()
-    {
-        float huntStart = Time.time;
-        timeHuntStart = huntStart;
-    }
-
-    private void DataEndHunt()
-    {
-        float endTime = Time.time;
-        timeHuntTotal = endTime - timeHuntStart;
-        timeHuntStart = 0;
-    }
-
-    private void ClearPlayerData()
-    {
-        foreach (var a in dataToClear)
-        { 
-            for(int i = 0; i < a.Length; i++)
-            {
-                a[i] = 0;
-            }
-        }
-    }
 }
 
 
