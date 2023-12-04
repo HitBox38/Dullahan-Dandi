@@ -20,6 +20,8 @@ public class SceneController : MonoBehaviour
     private int _sceneCounter = 0;
     private BountySO _currentBounty = null;
 
+    private Data_Manager _dataManager; // Kirill's Data
+
     public static event Action<int> OnSceneMove;
     public static bool GameUI = false;
     public static bool GamePaused = false;
@@ -58,6 +60,7 @@ public class SceneController : MonoBehaviour
         {
             _currentBounty = bounty;
             _currentSceneIndex = gameRunsSceneIndex;
+            _dataManager.DataStartHuntTime(); // Kirill's Data - I need to be able to identify what difficulty the bounty is, talk to me about it when time comes
             StartCoroutine(LoadSceneDelayed(.2f));
         }
     }
@@ -105,6 +108,7 @@ public class SceneController : MonoBehaviour
         if(hamletSceneIndex != _currentSceneIndex)
         {
             _currentSceneIndex = hamletSceneIndex;
+            _dataManager.DataEndHuntTime(); // Kirill's Data
             StartCoroutine(LoadSceneDelayed(.2f));
         }
     }

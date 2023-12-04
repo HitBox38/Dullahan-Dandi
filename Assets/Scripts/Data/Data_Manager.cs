@@ -17,13 +17,13 @@ public class Data_Manager : MonoBehaviour
         _data.TimeGameStart = 0;
     }
 
-    private void DataStartHunt()
+    public void DataStartHuntTime()
     {
         float huntStart = Time.time;
         _data.TimeHuntStart = huntStart;
     }
 
-    private void DataEndHunt()
+    public void DataEndHuntTime()
     {
         float endTime = Time.time;
         _data.TimeHuntTotal = endTime - _data.TimeHuntStart;
