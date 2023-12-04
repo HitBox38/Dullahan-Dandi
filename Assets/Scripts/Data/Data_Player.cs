@@ -12,9 +12,7 @@ using UnityEngine;
 
     // Time
     private float timeGameTotal; // Total time that the player was in game
-    private float timeGameStart;
     private float timeHuntTotal; // Hunt duration
-    private float timeHuntStart;
 
     // Hunts
     private float[] huntsTimeTotal; // Total playtime per difficulty [Tutorial, Novice, Adept, Master]
@@ -32,9 +30,7 @@ using UnityEngine;
 
     // Getter Setter
     public float TimeGameTotal { get => timeGameTotal; set => timeGameTotal = value; }
-    public float TimeGameStart { get => timeGameStart; set => timeGameStart = value; }
     public float TimeHuntTotal { get => timeHuntTotal; set => timeHuntTotal = value; }
-    public float TimeHuntStart { get => timeHuntStart; set => timeHuntStart = value; }
     public float[] HuntsTimeTotal { get => huntsTimeTotal; set => huntsTimeTotal = value; }
     public int[] HuntsTried { get => huntsTried; set => huntsTried = value; }
     public int[] HuntsCompleted { get => huntsCompleted; set => huntsCompleted = value; }
@@ -73,9 +69,7 @@ using UnityEngine;
         int[] huntsRoomsCompleted, int[] huntsCoinsTotal, int[] hubInteractions, int hubUpgrades)
     {
         this.timeGameTotal = timeGameTotal;
-        this.timeGameStart = timeGameStart;
         this.timeHuntTotal = timeHuntTotal;
-        this.timeHuntStart = timeHuntStart;
         this.huntsTimeTotal = huntsTimeTotal;
         this.huntsTried = huntsTried;
         this.huntsCompleted = huntsCompleted;
@@ -85,9 +79,7 @@ using UnityEngine;
         this.huntsCoinsTotal = huntsCoinsTotal;
         this.hubInteractions = hubInteractions;
         this.hubUpgrades = hubUpgrades;
-    }
-
-    
+    } 
 }
 
 

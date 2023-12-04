@@ -1,34 +1,67 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Burst.CompilerServices;
+using UnityEditorInternal;
 using UnityEngine;
 
 public class Data_Manager : MonoBehaviour
 {
     private DataFromPlayer _data;
+
+    private float timeGameStart = 0;
+    private float timeHuntStart = 0;
+    private float timeHuntCurrent = 0;
+    private int tempRewardCoins = 0;
+    private int huntDifficulty = 0;
+
+
+
+
     private void Awake()
     {
         float startTime = Time.time;
-        _data.TimeGameStart = startTime;
+        timeGameStart = startTime;
     }
     private void OnApplicationQuit()
     {
         float endTime = Time.time;
-        _data.TimeGameTotal = endTime - _data.TimeGameStart;
-        _data.TimeGameStart = 0;
+        _data.TimeGameTotal = endTime - timeGameStart;
+        timeGameStart = 0;
     }
 
-    public void DataStartHuntTime()
+    public void DataStartHuntTime(int huntDifficulty)
     {
+        this.huntDifficulty = huntDifficulty;
         float huntStart = Time.time;
-        _data.TimeHuntStart = huntStart;
+        timeHuntStart = huntStart;
     }
 
     public void DataEndHuntTime()
     {
         float endTime = Time.time;
-        _data.TimeHuntTotal = endTime - _data.TimeHuntStart;
-        _data.TimeHuntStart = 0;
+        timeHuntCurrent = endTime - timeHuntStart;
+        _data.TimeHuntTotal += timeHuntCurrent;
+        _data.HuntsTimeTotal[huntDifficulty] += timeHuntCurrent;
+        timeHuntStart = 0;
+        timeHuntCurrent = 0;
     }
+
+    public void DataOfCoins(int bountyCoins, int rewardCoins, int huntDifficulty)
+    {
+        int i = huntDifficulty;
+        if (rewardCoins > 0) 
+        {
+            tempRewardCoins += rewardCoins;
+            _data.HuntsCoinsFromRewards[i] += rewardCoins;
+        }
+
+        if(bountyCoins > 0)
+        {
+            _data.HuntsCoinsTotal[i] += (bountyCoins + tempRewardCoins);
+            tempRewardCoins = 0;
+        }
+    }
+
 
     public void AddDataToClear()
     {

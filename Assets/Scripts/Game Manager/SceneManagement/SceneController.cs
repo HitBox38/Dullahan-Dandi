@@ -60,7 +60,7 @@ public class SceneController : MonoBehaviour
         {
             _currentBounty = bounty;
             _currentSceneIndex = gameRunsSceneIndex;
-            _dataManager.DataStartHuntTime(); // Kirill's Data - I need to be able to identify what difficulty the bounty is, talk to me about it when time comes
+            _dataManager.DataStartHuntTime(0); // Kirill's Data - I need to be able to identify what difficulty the bounty is, talk to me about it when time comes
             StartCoroutine(LoadSceneDelayed(.2f));
         }
     }
