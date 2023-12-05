@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public abstract class BspNode
@@ -7,6 +8,12 @@ public abstract class BspNode
     
     private List<BspNode> childrenNodeList;
     public List<BspNode> GetChildrenNodeList => childrenNodeList;
+
+    private List<BspCorridorNode> connectedCorridors;
+    public List<BspCorridorNode> GetConnectedCorridors => connectedCorridors;
+
+    private List<BspRoomNode> connectedRooms;
+    public List<BspRoomNode> GetConnectedRooms => connectedRooms;
 
     public bool visited = false;
     public Vector2Int BottomLeftPoint;
@@ -21,11 +28,10 @@ public abstract class BspNode
     public BspNode(BspNode parentNode)
     {
         childrenNodeList = new();
+        connectedCorridors = new();
+        connectedRooms = new();
         parent = parentNode;
-        if(parentNode != null)
-        {
-            parentNode.AddChild(this);
-        }
+        parentNode?.AddChild(this);
     }
 
     public void AddChild(BspNode node)
@@ -38,4 +44,42 @@ public abstract class BspNode
         childrenNodeList.Remove(node);
     }
 
+    public void AddConnectedCorridor(BspCorridorNode corridorNode)
+    {
+        connectedCorridors.Add(corridorNode);
+    }
+
+    public void RemoveConnectedCorridor(BspCorridorNode corridorNode)
+    {
+        connectedCorridors.Remove(corridorNode);
+    }
+
+    public void AddConnectedRoom(BspRoomNode room)
+    {
+        connectedRooms.Add(room);
+    }
+
+    public void RemoveConnectedRoom(BspRoomNode room)
+    {
+        connectedRooms.Remove(room);
+    }
+
+    public bool CompareRoomConnections(List<BspRoomNode> otherNodeConnections)
+    {
+        return Enumerable.SequenceEqual(connectedRooms, otherNodeConnections);
+    }
+
+    public RectInt ToRectInt()
+    {
+        int width = TopRightPoint.x - BottomLeftPoint.x;
+        int height = TopRightPoint.y - BottomLeftPoint.y;
+        return new RectInt(BottomLeftPoint.x, BottomLeftPoint.y, width, height);
+    }
+
+    public bool IsOverlapping(BspNode other)
+    {
+        RectInt room1 = this.ToRectInt();
+        RectInt room2 = other.ToRectInt();
+        return room1.Overlaps(room2);
+    }
 }

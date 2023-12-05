@@ -7,13 +7,20 @@ public class BspCorridorNode : BspNode
     private readonly BspNode structure1;
     private readonly BspNode structure2;
     private readonly int corriderWidth;
-
     private readonly int modifierFromWall = 1;
+
+    public BspNode GetStructure1 => structure1;
+    public BspNode GetStructure2 => structure2;
+
     public BspCorridorNode(BspNode node1, BspNode node2, int corriderWidth) : base(null)
     {
         this.corriderWidth = corriderWidth;
         structure1 = node1;
+        // node1.AddConnectedCorridor(this);
         structure2 = node2;
+        AddConnectedRoom((BspRoomNode)structure1);
+        AddConnectedRoom((BspRoomNode)structure2);
+        // node2.AddConnectedCorridor(this);
         GenerateCorridor();
     }
 
@@ -46,7 +53,7 @@ public class BspCorridorNode : BspNode
         BspNode rightStructure = null;
         List<BspNode> rightStructureChildren = BspStructureHelper.ExtractLowestRooms(inStructure2);
 
-        List<BspNode> sortedLeftStructure = leftStructureChildren.OrderBy(child => child.TopRightPoint.x).ToList();
+        List<BspNode> sortedLeftStructure = leftStructureChildren.OrderByDescending(child => child.TopRightPoint.x).ToList();
         if(sortedLeftStructure.Count == 1)
         {
             leftStructure = sortedLeftStructure[0];
@@ -54,7 +61,7 @@ public class BspCorridorNode : BspNode
         else
         {
             int maxX = sortedLeftStructure[0].TopRightPoint.x;
-            sortedLeftStructure = sortedLeftStructure.Where(children => Mathf.Abs(maxX - children.TopRightPoint.x) < 10).ToList();
+            sortedLeftStructure = sortedLeftStructure.Where(children => Mathf.Abs(maxX - children.TopRightPoint.x) < 7).ToList();
             int index = Random.Range(0, sortedLeftStructure.Count);
             leftStructure = sortedLeftStructure[index];
         }
@@ -82,34 +89,34 @@ public class BspCorridorNode : BspNode
         TopRightPoint = new(rightStructure.TopLeftPoint.x, y + corriderWidth);
     }
 
-    private int GetValidYForNeighbourLeftRight(Vector2Int leftNodeUp, Vector2Int leftNodeDown, Vector2Int rightNodeUp, Vector2Int rightNodeDown)
+    private int GetValidYForNeighbourLeftRight(Vector2Int leftPointUp, Vector2Int leftPointDown, Vector2Int rightPointUp, Vector2Int rightPointDown)
     {
-        if(rightNodeUp.y >= leftNodeUp.y && leftNodeDown.y >= rightNodeDown.y)
+        if(rightPointUp.y >= leftPointUp.y && leftPointDown.y >= rightPointDown.y)
         {
             return BspStructureHelper.GetMiddlePoint(
-                leftNodeDown + new Vector2Int(0, modifierFromWall),
-                leftNodeUp - new Vector2Int(0, corriderWidth + modifierFromWall)
+                leftPointDown + new Vector2Int(0, modifierFromWall),
+                leftPointUp - new Vector2Int(0, corriderWidth + modifierFromWall)
             ).y;
         }
-        if(rightNodeUp.y <= leftNodeUp.y && leftNodeDown.y <= rightNodeDown.y)
+        if(rightPointUp.y <= leftPointUp.y && leftPointDown.y <= rightPointDown.y)
         {
             return BspStructureHelper.GetMiddlePoint(
-                rightNodeDown + new Vector2Int(0, modifierFromWall),
-                rightNodeUp - new Vector2Int(0, corriderWidth + modifierFromWall)
+                rightPointDown + new Vector2Int(0, modifierFromWall),
+                rightPointUp - new Vector2Int(0, corriderWidth + modifierFromWall)
                 ).y;
         }
-        if(leftNodeUp.y >= rightNodeDown.y && leftNodeUp.y <= rightNodeUp.y)
+        if(leftPointUp.y >= rightPointDown.y && leftPointUp.y <= rightPointUp.y)
         {
             return BspStructureHelper.GetMiddlePoint(
-                rightNodeDown + new Vector2Int(0, modifierFromWall),
-                leftNodeUp - new Vector2Int(0, modifierFromWall)
+                rightPointDown + new Vector2Int(0, modifierFromWall),
+                leftPointUp - new Vector2Int(0, corriderWidth + modifierFromWall)
                 ).y;
         }        
-        if(leftNodeDown.y >= rightNodeDown.y && leftNodeDown.y <= rightNodeUp.y)
+        if(leftPointDown.y >= rightPointDown.y && leftPointDown.y <= rightPointUp.y)
         {
             return BspStructureHelper.GetMiddlePoint(
-                leftNodeDown + new Vector2Int(0, modifierFromWall),
-                rightNodeUp - new Vector2Int(0, corriderWidth + modifierFromWall)
+                leftPointDown + new Vector2Int(0, modifierFromWall),
+                rightPointUp - new Vector2Int(0, corriderWidth + modifierFromWall)
                 ).y;
         }
 
@@ -131,7 +138,7 @@ public class BspCorridorNode : BspNode
         else
         {
             int maxY = sortedBottomStructure[0].TopLeftPoint.y;
-            sortedBottomStructure = sortedBottomStructure.Where(child => Mathf.Abs(maxY - child.TopLeftPoint.y) < 10).ToList();
+            sortedBottomStructure = sortedBottomStructure.Where(child => Mathf.Abs(maxY - child.TopLeftPoint.y) < 7).ToList();
             int index = Random.Range(0, sortedBottomStructure.Count);
             bottomStructure = sortedBottomStructure[index];
         }

@@ -16,19 +16,31 @@ public class BspDungeonCreator : MonoBehaviour
 
     [SerializeField] private Mesh wallMesh;
     [SerializeField] private Material wallMaterial;
-    [SerializeField] private Vector2 wallSize;
+    [SerializeField] private Vector3 wallSize;
+    
+    [SerializeField] private GameObject wallColliderPrefab;
+
+    [SerializeField] private float horizontalWallOffset;
+    [SerializeField] private float verticalWallOffset;
 
     private List<Vector3Int> possibleVerticalDoorPos, possibleHorizontalDoorPos, possibleVerticalWallPos, possibleHorizontalWallPos; 
 
     private List<Matrix4x4> wallMatricesN;
+    private RenderParams wallRenderParamsN;
 
     private void Start()
     {
         CreateDungeon();
     }
 
+    public void ReMakeDungeon()
+    {
+        CreateDungeon();
+    }
+
     private void CreateDungeon()
     {
+        DestroyAllChildren();
         BspDungeonGenerator generator = new(dungeonWidth, dungeonLength);
         List<BspNode> listOfRooms = generator.CalculateDungeon(maxIterations,
             minRoomWidth, minRoomLength, roomBottomCornersModifier, roomTopCornersModifier, roomOffset, corriderWidth);
@@ -57,32 +69,43 @@ public class BspDungeonCreator : MonoBehaviour
     {
         if(wallMatricesN != null)
         {
-            Graphics.DrawMeshInstanced(wallMesh, 0, wallMaterial, wallMatricesN.ToArray(), wallMatricesN.Count);
+            //Graphics.DrawMeshInstanced(wallMesh, 0, wallMaterial, wallMatricesN.ToArray(), wallMatricesN.Count);
+            Graphics.RenderMeshInstanced(wallRenderParamsN, wallMesh, 0, wallMatricesN.ToArray(), wallMatricesN.Count);
         }
     }
 
     private void CreateWalls(GameObject wallParent)
     {
         wallMatricesN = new List<Matrix4x4>(); 
+        wallRenderParamsN = new(wallMaterial);
 
         foreach(Vector3Int wallPos in possibleHorizontalWallPos)
         {
-            Vector3 t = wallPos;
+            // meshes
+            Vector3 t = wallPos + Vector3.right * horizontalWallOffset;
+
             Quaternion r = Quaternion.Euler(0, 90, 0);
-            Vector3 s = Vector3.one;
+            Vector3 s = new(wallSize.x, wallSize.y, wallSize.z);
 
             Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
             wallMatricesN.Add(mat);
+
+            // collider object
+            Instantiate(wallColliderPrefab, t, r, wallParent.transform).transform.localScale = s;
         }
 
         foreach(Vector3Int wallPos in possibleVerticalWallPos)
         {
-            Vector3 t = wallPos;
+            // meshes
+            Vector3 t = wallPos + Vector3.forward * verticalWallOffset;
             Quaternion r = Quaternion.identity;
-            Vector3 s = Vector3.one;
+            Vector3 s = new(wallSize.x, wallSize.y, wallSize.z);
 
             Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
             wallMatricesN.Add(mat);
+
+            // collider object
+            Instantiate(wallColliderPrefab, t, r, wallParent.transform).transform.localScale = s;
         }
     }
 
@@ -110,12 +133,13 @@ public class BspDungeonCreator : MonoBehaviour
             triangles = triangles
         };
 
-        GameObject dungeonFloor = new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer));
+        GameObject dungeonFloor = new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
 
         dungeonFloor.transform.position = Vector3.zero;
         dungeonFloor.transform.localScale = Vector3.one;
         dungeonFloor.GetComponent<MeshFilter>().mesh = floorMesh;
         dungeonFloor.GetComponent<MeshRenderer>().material = floorMaterial;
+        dungeonFloor.GetComponent<MeshCollider>().sharedMesh = floorMesh;
         dungeonFloor.transform.SetParent(transform);
 
         for (int row = (int)bottomLeftVertexPoint.x; row < (int)bottomRightVertexPoint.x; row++)
@@ -152,6 +176,17 @@ public class BspDungeonCreator : MonoBehaviour
         else
         {
             wallList.Add(point);
+        }
+    }
+
+    private void DestroyAllChildren()
+    {
+        while(transform.childCount != 0)
+        {
+            foreach(Transform item in transform)
+            {
+                DestroyImmediate(item.gameObject);
+            }
         }
     }
 }

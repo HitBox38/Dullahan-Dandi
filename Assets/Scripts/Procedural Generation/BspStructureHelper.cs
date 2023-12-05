@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public static class BspStructureHelper
@@ -64,9 +65,8 @@ public static class BspStructureHelper
 
     public static Vector2Int GetMiddlePoint(Vector2Int position1, Vector2Int position2)
     {
-        Vector2 sum = position1 + position2;
-        sum /= 2;
-        return new Vector2Int((int)sum.x, (int)sum.y);
+        Vector2 avg = (position1 + position2) / 2;
+        return new Vector2Int((int)avg.x, (int)avg.y);
     }
 }
 
