@@ -26,14 +26,16 @@ public class PlayerCoinsPocket : MonoBehaviour
 
     private void CoinsGainFromRun(BountySO bounty, bool _)
     {
-        _dataManager.DataOfCoins(bounty.coinsReward, 0, 0); // Kirill's Data
+        _dataManager.DataOfCoins(bounty.coinsReward, 0); // Kirill's Data, need difficulty
+        //_dataManager.DataOfCoins(bounty.coinsReward, 0, difficulty); // Kirill's Data
         PlayerCoinsCounter += bounty.coinsReward;
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
     }
 
     private void CoinsGainFromRoomRewards(int amount)
     {
-        _dataManager.DataOfCoins(0,amount,0); // Kirill's Data
+        _dataManager.DataOfCoins(0,amount); // Kirill's Data, need difficulty
+        //_dataManager.DataOfCoins(0, amount, difficulty); // Kirill's Data
         PlayerCoinsCounter += amount;
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
     }

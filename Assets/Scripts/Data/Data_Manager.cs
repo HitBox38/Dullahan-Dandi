@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Burst.CompilerServices;
@@ -27,6 +28,13 @@ public class Data_Manager : MonoBehaviour
         float endTime = Time.time;
         _data.TimeGameTotal = endTime - timeGameStart;
         timeGameStart = 0;
+    }
+
+    public void DataStartHuntTime()
+    {
+        this.huntDifficulty = 0;
+        float huntStart = Time.time;
+        timeHuntStart = huntStart;
     }
 
     public void DataStartHuntTime(int huntDifficulty)
@@ -62,7 +70,68 @@ public class Data_Manager : MonoBehaviour
         }
     }
 
+    public void DataOfCoins(int bountyCoins, int rewardCoins)
+    {
+        int i = 0;
+        if (rewardCoins > 0)
+        {
+            tempRewardCoins += rewardCoins;
+            _data.HuntsCoinsFromRewards[i] += rewardCoins;
+        }
 
+        if (bountyCoins > 0)
+        {
+            _data.HuntsCoinsTotal[i] += (bountyCoins + tempRewardCoins);
+            tempRewardCoins = 0;
+        }
+    }
+
+    public void DataOfHuntsWinRate(bool wonRun, int huntDifficulty)
+    {
+        int i = huntDifficulty;
+        _data.HuntsTried[i] += 1;
+        if (wonRun)
+        {
+            _data.HuntsCompleted[i] += 1;
+        }
+    }
+
+    public void DataOfHuntsWinRate(bool wonRun)
+    {
+        int i = 0;
+        _data.HuntsTried[i] += 1;
+        if (wonRun)
+        {
+            _data.HuntsCompleted[i] += 1;
+        }
+    }
+
+    public void  DataOfRewards(PlayerStatsType rewardType, int huntDifficulty)
+    {
+        int i = huntDifficulty;
+        _data.HuntsBuffsFromRewards[i, (int)rewardType] += 1;
+    }
+    public void DataOfRewards(PlayerStatsType rewardType)
+    {
+        int i = 0;
+        _data.HuntsBuffsFromRewards[i, (int)rewardType] += 1;
+    }
+
+    public void DataOfRoomsCompleted()
+    {
+        int i = 0;
+        _data.HuntsRoomsCompleted[i] += 1;
+    }
+
+    public void DataOfRoomsCompleted(int huntDifficulty)
+    {
+        int i = huntDifficulty;
+        _data.HuntsRoomsCompleted[i] += 1;
+    }
+
+    /// <summary>
+    /// Clear Data to initialize at new player encounter
+    /// </summary>
     public void AddDataToClear()
     {
         _data.DataToClear.Add(_data.HuntsTried);
@@ -73,6 +142,7 @@ public class Data_Manager : MonoBehaviour
         _data.DataToClear.Add(_data.HubInteractions);
     }
 
+    
     public void ClearPlayerData()
     {
         foreach (var a in _data.DataToClear) // Clears the arrays in the list dataToClear

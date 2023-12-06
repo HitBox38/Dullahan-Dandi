@@ -20,6 +20,8 @@ public class GameRunStatistics : MonoBehaviour
     private PlayerStatistics statistics = new();
     private Stopwatch timer = new();
     private bool collectData = false;
+
+    private Data_Manager _dataManager; // Kirill's Data
     private void OnEnable()
     {
         RunsManager.OnRunStart += StartTimer;
@@ -49,6 +51,8 @@ public class GameRunStatistics : MonoBehaviour
     }
     private void PlayerWonLost(BountySO bountySO, bool wonRun)
     {
+        _dataManager.DataOfHuntsWinRate(wonRun); // Kirill's Data , need difficulty
+        //_dataManager.DataOfHuntsWinRate(wonRun, difficulty); // Kirill's Data
         timer.Stop();
         collectData = false;
         statistics.timeTakenToFinish = timer.Elapsed.TotalSeconds;

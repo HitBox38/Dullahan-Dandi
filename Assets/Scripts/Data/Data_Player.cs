@@ -20,7 +20,7 @@ using UnityEngine;
     private int[] huntsCompleted; // [Tutorial, Novice, Adept, Master]
     private int[,] huntsBuffsFromRewards; // Buffs as reward per difficulty [Tutorial, Novice, Adept, Master][Power, Nimbleness, Wits, Toughness]
     private int[] huntsCoinsFromRewards; // Coins as reward per difficulty [Tutorial, Novice, Adept, Master]
-    private int[] huntsRoomsCompleted; // Total rooms copleter per difficulty [Tutorial, Novice, Adept, Master]
+    private int[] huntsRoomsCompleted; // Total rooms completed per difficulty [Tutorial, Novice, Adept, Master]
     private int[] huntsCoinsTotal; // [chosen coins, not chosen coins] - to identify how much coinage was grated via reward buffs and from simple battle
 
     // Town/Hub
