@@ -344,8 +344,11 @@ MonoBehaviour:
   wallMaterial: {fileID: 2100000, guid: 258e3553b73c092458bd20ae21b58c53, type: 2}
   wallSize: {x: 1, y: 1, z: 0.66}
   wallColliderPrefab: {fileID: 2218054757766664204, guid: 179dfce690225e1408d513ae22fbc501, type: 3}
+  doorPrefab: {fileID: 7213236087411273340, guid: 473aec006560c804898b90ed2091d1b6, type: 3}
   horizontalWallOffset: 0.52
+  horizontalDoorOffset: 0.52
   verticalWallOffset: 0.52
+  verticalDoorOffset: 0.52
 --- !u!4 &1509007592
 Transform:
   m_ObjectHideFlags: 0
