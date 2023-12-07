@@ -349,6 +349,7 @@ MonoBehaviour:
   horizontalDoorOffset: 0.52
   verticalWallOffset: 0.52
   verticalDoorOffset: 0.52
+  RoomControllerPrefab: {fileID: 3766766309262921429, guid: c26449d6487ba874eb333a2756bace86, type: 3}
 --- !u!4 &1509007592
 Transform:
   m_ObjectHideFlags: 0

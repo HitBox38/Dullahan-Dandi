@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class BspDungeonCreator : MonoBehaviour
 {
+    public event Action<Room> OnRoomGenerated;
+
     [SerializeField] private int dungeonWidth, dungeonLength, minRoomWidth, minRoomLength, maxIterations;
 
     [SerializeField, Range(0.0f, 0.3f)] private float roomBottomCornersModifier;
@@ -25,19 +25,34 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField] private float horizontalWallOffset, horizontalDoorOffset;
     [SerializeField] private float verticalWallOffset, verticalDoorOffset;
 
+    [SerializeField] private GameObject RoomControllerPrefab;
+    
     private List<PossibleExteriorPoint> possibleVerticalDoorPos, possibleHorizontalDoorPos, possibleVerticalWallPos, possibleHorizontalWallPos; 
 
     private List<Matrix4x4> wallMatricesN;
     private RenderParams wallRenderParamsN;
 
-    private void Start()
+    private void OnEnable()
     {
-        CreateDungeon();
+        RunsManager.OnRunStart += CreateDungeon;
+        RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
+    }
+
+    private void OnDisable()
+    {
+        RunsManager.OnRunStart -= CreateDungeon;
+        RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
+
     }
 
     public void ReMakeDungeon()
     {
         CreateDungeon();
+    }
+
+    private void RoomGenerationMod(float num)
+    {
+        maxIterations = Mathf.RoundToInt(num);
     }
 
     private void CreateDungeon()
@@ -52,20 +67,37 @@ public class BspDungeonCreator : MonoBehaviour
         possibleHorizontalWallPos = new();
         possibleVerticalWallPos = new();
 
-        GameObject wallParent = new("WallParnet");
-        GameObject doorParent = new("DoorParnet");
-        wallParent.transform.SetParent(transform);
-        doorParent.transform.SetParent(transform);
+        GameObject dungeonParent = new("Dungeon Parent");
+        dungeonParent.transform.position = Vector3.zero;
+        // GameObject wallParent = new("WallParnet");
+        // GameObject doorParent = new("DoorParnet");
+        // wallParent.transform.SetParent(transform);
+        // doorParent.transform.SetParent(transform);
 
         for(int i = 0; i < listOfRooms.Count; i++)
         {
             int roomIndex = listOfRooms[i].TreeLayerIndex;
-            GameObject newRoom = new("Room " + roomIndex); //, typeof(Room), typeof(RoomRewards), typeof(BoxCollider));
-            newRoom.transform.SetParent(transform);
+            GameObject newRoom;
+            bool isCorridor;
             //
             // TODO: Make the Room Script take the BspNode room and process it to make the game work
             //
-            CreateFloor(listOfRooms[i].BottomLeftPoint, listOfRooms[i].TopRightPoint, newRoom);
+            if(roomIndex != 0)
+            {
+                Vector2 centerOfRoom = listOfRooms[i].ToRectInt().center;
+                newRoom = Instantiate(RoomControllerPrefab, new Vector3(centerOfRoom.x, 0, centerOfRoom.y), Quaternion.identity, dungeonParent.transform); //new("Room " + roomIndex, typeof(Room), typeof(RoomRewards), typeof(BoxCollider));
+                newRoom.GetComponent<Room>().GetSetRoomNode = (BspRoomNode)listOfRooms[i];
+                newRoom.name = "Room " + roomIndex;
+                isCorridor = false;
+            }
+            else
+            {
+                newRoom = new("Corridor"); // TODO: add processing
+                newRoom.transform.SetParent(transform);
+                isCorridor = true;
+            }
+            CreateFloor(listOfRooms[i].BottomLeftPoint, listOfRooms[i].TopRightPoint, newRoom, isCorridor);
+            if(roomIndex != 0) OnRoomGenerated?.Invoke(newRoom.GetComponent<Room>());
         }
         CreateWalls();
         CreateDoors();
@@ -99,7 +131,7 @@ public class BspDungeonCreator : MonoBehaviour
 
             Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
             wallMatricesN.Add(mat);
-
+            
             // collider object
             Instantiate(wallColliderPrefab, t, r, wallPos.ParentRoom.transform).transform.localScale = s;
         }
@@ -140,7 +172,7 @@ public class BspDungeonCreator : MonoBehaviour
         }
     }
 
-    private void CreateFloor(Vector2 bottomLeftCorner, Vector2 topRightCorner, GameObject room)
+    private void CreateFloor(Vector2 bottomLeftCorner, Vector2 topRightCorner, GameObject room, bool isCorridor)
     {
         Vector3 bottomLeftVertexPoint = new(bottomLeftCorner.x, 0, bottomLeftCorner.y);
         Vector3 bottomRightVertexPoint = new(topRightCorner.x, 0, bottomLeftCorner.y);
@@ -163,15 +195,17 @@ public class BspDungeonCreator : MonoBehaviour
             uv = uv,
             triangles = triangles
         };
-
-        GameObject dungeonFloor = new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
-
+        GameObject dungeonFloor;
+        if(!isCorridor) dungeonFloor = room.transform.GetChild(1).gameObject;
+        else dungeonFloor = new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
+        
+        // dungeonFloor.transform.SetParent(null);
         dungeonFloor.transform.position = Vector3.zero;
         dungeonFloor.transform.localScale = Vector3.one;
         dungeonFloor.GetComponent<MeshFilter>().mesh = floorMesh;
         dungeonFloor.GetComponent<MeshRenderer>().material = floorMaterial;
         dungeonFloor.GetComponent<MeshCollider>().sharedMesh = floorMesh;
-        dungeonFloor.transform.SetParent(room.transform);
+        // dungeonFloor.transform.SetParent(room.transform);
 
         for (int row = (int)bottomLeftVertexPoint.x; row < (int)bottomRightVertexPoint.x; row++)
         {

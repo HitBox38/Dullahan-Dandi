@@ -2,8 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Linq;
 using DG.Tweening;
-using Unity.VisualScripting;
 
 [Serializable]
 public class SerializableBossesLibrary
@@ -28,7 +28,7 @@ public class RunsManager : MonoBehaviour
     private SceneController sc;
     private BountySO _currentBounty = null;
     private bool didPlayerLoadData = false;
-    private RunGenerator runGenerator;
+    private BspDungeonCreator runGenerator;
     private List<Room> roomsLeftForPlayer = null;
 
     private int currentBossIndex = 0;
@@ -43,7 +43,8 @@ public class RunsManager : MonoBehaviour
     private void Awake()
     {
         sc = GetComponent<SceneController>();
-        runGenerator = GetComponent<RunGenerator>();
+        // runGenerator = GetComponent<RunGenerator>();
+        runGenerator = GetComponent<BspDungeonCreator>();
     }
 
     private void OnEnable()
@@ -54,7 +55,7 @@ public class RunsManager : MonoBehaviour
         RoomRewards.OnRoomRewardTaken += PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom += PlayerFinishedRoom;
         runGenerator.OnRoomGenerated += AddRoomsList;
-        runGenerator.OnBranchRoomAfterRemove += RemoveRoomsList;
+        // runGenerator.OnBranchRoomAfterRemove += RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied += PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData += GetWonRuns;
         PauseMenu.OnGameGiveUp += PlayerDied;
@@ -68,7 +69,7 @@ public class RunsManager : MonoBehaviour
         RoomRewards.OnRoomRewardTaken -= PlayerFinishedRoom;
         Room.OnPlayerDeafetBossRoom -= PlayerFinishedRoom;
         runGenerator.OnRoomGenerated -= AddRoomsList;
-        runGenerator.OnBranchRoomAfterRemove -= RemoveRoomsList;
+        // runGenerator.OnBranchRoomAfterRemove -= RemoveRoomsList;
         PlayerHealthManager.OnPlayerDied -= PlayerDied;
         PlayerDataManager.OnGameLoadedNewSceneData -= GetWonRuns;
         PauseMenu.OnGameGiveUp -= PlayerDied;
@@ -80,10 +81,10 @@ public class RunsManager : MonoBehaviour
         OnUpdateBoss?.Invoke(bossesAndTheirBountyIndex.bossToSpawn[currentBossIndex]);
     }
 
-    private void RemoveRoomsList(Room room)
-    {
-        if(roomsLeftForPlayer.Count > 0) roomsLeftForPlayer.Remove(room);
-    }
+    // private void RemoveRoomsList(Room room)
+    // {
+    //     if(roomsLeftForPlayer.Count > 0) roomsLeftForPlayer.Remove(room);
+    // }
 
     private void GetWonRuns(PlayerData data)
     {
@@ -114,15 +115,18 @@ public class RunsManager : MonoBehaviour
         roomsLeftForPlayer.Remove(room);
         // room.OnPlayerFinishedRoom -= PlayerFinishedRoom;
         if(roomsLeftForPlayer.Count <= 0) return;
-        if(room.roomType == RoomType.Branching)
-        {
-            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
-            roomsLeftForPlayer[1].entrance.DOMoveY(-25, 1);
-        }
-        else
-        {
-            roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
-        }
+
+        // TODO: move doors down
+
+        // if(room.roomType == RoomType.Branching)
+        // {
+        //     roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
+        //     roomsLeftForPlayer[1].entrance.DOMoveY(-25, 1);
+        // }
+        // else
+        // {
+        //     roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
+        // }
     }
 
     // private void Update()
@@ -183,6 +187,9 @@ public class RunsManager : MonoBehaviour
         }
         OnRunStart?.Invoke();
         IsPlayerInRun = true;
+        // order the room list
+        roomsLeftForPlayer = roomsLeftForPlayer.OrderByDescending(child => child.GetSetRoomNode.TreeLayerIndex).ToList();
+        FindObjectOfType<PlayerMovement>().transform.position = roomsLeftForPlayer[0].transform.position + Vector3.up * 1.5f;
     }
 
     private void HeadEquipChange(Head head)

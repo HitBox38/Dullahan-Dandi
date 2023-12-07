@@ -5,6 +5,7 @@ using System;
 
 public class RunGenerator : MonoBehaviour
 {
+    /*
     public event Action<Room> OnRoomGenerated;
     public event Action<Room> OnBranchRoomAfterRemove;
     [SerializeField] private Room[] roomPrefabs;
@@ -258,4 +259,5 @@ public class RunGenerator : MonoBehaviour
             roomBag[randomIndex] = temp;
         }
     }
+    */
 }
