@@ -8,6 +8,8 @@ using UnityEngine;
 
 public class Data_Manager : MonoBehaviour
 {
+    
+
     private DataFromPlayer _data;
 
     private float timeGameStart = 0;
@@ -16,7 +18,17 @@ public class Data_Manager : MonoBehaviour
     private int tempRewardCoins = 0;
     private int huntDifficulty = 0;
 
+    private void OnEnable()
+    {
+        SceneController.DataStartHuntTime += DataStartHuntTime;
+        SceneController.DataStartHuntTime_ += DataStartHuntTime;
+    }
 
+    private void OnDisable()
+    {
+        SceneController.DataStartHuntTime -= DataStartHuntTime;
+        SceneController.DataStartHuntTime_ -= DataStartHuntTime;
+    }
 
 
     private void Awake()
@@ -31,19 +43,27 @@ public class Data_Manager : MonoBehaviour
         timeGameStart = 0;
     }
 
-    public void DataStartHuntTime()
+    public void DataOnReset()
+    {
+        float endTime = Time.time;
+        _data.TimeGameTotal = endTime - timeGameStart;
+        timeGameStart = 0;
+    }
+
+    private void DataStartHuntTime()
     {
         this.huntDifficulty = 0;
         float huntStart = Time.time;
         timeHuntStart = huntStart;
     }
 
-    public void DataStartHuntTime(int huntDifficulty)
+    private void DataStartHuntTime(int huntDifficulty)
     {
         this.huntDifficulty = huntDifficulty;
         float huntStart = Time.time;
         timeHuntStart = huntStart;
     }
+
 
     public void DataEndHuntTime()
     {

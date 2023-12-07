@@ -33,12 +33,19 @@ public class SceneController : MonoBehaviour
     public BountySO GetCurrentBounty => _currentBounty;
     public event Action<int> OnSceneCounter;
 
+    // Kirill's Data
+    public static event Action<int> DataStartHuntTime;
+    public static event Action DataStartHuntTime_;
+
+    // ******************************************
+
     private void OnEnable()
     {
         SceneManager.activeSceneChanged += SceneMoved;
         BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
         PlayerDataManager.OnGameLoadedPlayerData += LoadSceneCounter;
+        
     }
 
     private void OnDisable()
@@ -60,8 +67,8 @@ public class SceneController : MonoBehaviour
         {
             _currentBounty = bounty;
             _currentSceneIndex = gameRunsSceneIndex;
-            _dataManager.DataStartHuntTime(); // Kirill's Data - I need to be able to identify what difficulty the bounty is, talk to me about it when time comes
-            //_dataManager.DataStartHuntTime(difficulty); // Kirill's Data
+            //DataStartHuntTime?.Invoke(difficulty); // Kirill's Data
+            DataStartHuntTime_?.Invoke(); // Kirill's Data
             StartCoroutine(LoadSceneDelayed(.2f));
         }
     }
