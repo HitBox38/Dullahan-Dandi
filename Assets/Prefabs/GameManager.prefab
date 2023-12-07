@@ -404,6 +404,7 @@ MonoBehaviour:
   verticalWallOffset: 0.52
   verticalDoorOffset: 0.52
   RoomControllerPrefab: {fileID: 3766766309262921429, guid: c26449d6487ba874eb333a2756bace86, type: 3}
+  corridorPrefab: {fileID: 8772888392385538110, guid: 29a263ba350291c4d9c403765ee8d680, type: 3}
 --- !u!1 &3955079454858992395
 GameObject:
   m_ObjectHideFlags: 0

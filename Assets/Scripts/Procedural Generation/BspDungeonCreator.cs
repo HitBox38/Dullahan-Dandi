@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BspDungeonCreator : MonoBehaviour
@@ -25,12 +26,15 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField] private float horizontalWallOffset, horizontalDoorOffset;
     [SerializeField] private float verticalWallOffset, verticalDoorOffset;
 
-    [SerializeField] private GameObject RoomControllerPrefab;
+    [SerializeField] private GameObject RoomControllerPrefab, corridorPrefab;
     
     private List<PossibleExteriorPoint> possibleVerticalDoorPos, possibleHorizontalDoorPos, possibleVerticalWallPos, possibleHorizontalWallPos; 
 
     private List<Matrix4x4> wallMatricesN;
     private RenderParams wallRenderParamsN;
+
+    private List<Room> roomList;
+    private List<BspNode> bspRoomNodeList;
 
     private void OnEnable()
     {
@@ -67,6 +71,9 @@ public class BspDungeonCreator : MonoBehaviour
         possibleHorizontalWallPos = new();
         possibleVerticalWallPos = new();
 
+        roomList = new();
+        bspRoomNodeList = new();
+
         GameObject dungeonParent = new("Dungeon Parent");
         dungeonParent.transform.position = Vector3.zero;
         // GameObject wallParent = new("WallParnet");
@@ -82,22 +89,26 @@ public class BspDungeonCreator : MonoBehaviour
             //
             // TODO: Make the Room Script take the BspNode room and process it to make the game work
             //
+            Vector2 centerOfRoom = listOfRooms[i].ToRectInt().center;
             if(roomIndex != 0)
             {
-                Vector2 centerOfRoom = listOfRooms[i].ToRectInt().center;
                 newRoom = Instantiate(RoomControllerPrefab, new Vector3(centerOfRoom.x, 0, centerOfRoom.y), Quaternion.identity, dungeonParent.transform); //new("Room " + roomIndex, typeof(Room), typeof(RoomRewards), typeof(BoxCollider));
-                newRoom.GetComponent<Room>().GetSetRoomNode = (BspRoomNode)listOfRooms[i];
+                BspNode n = listOfRooms[i];
+                newRoom.GetComponent<Room>().GetSetRoomNode = n;
                 newRoom.name = "Room " + roomIndex;
                 isCorridor = false;
+                roomList.Add(newRoom.GetComponent<Room>());
+                bspRoomNodeList.Add(n);
             }
             else
             {
-                newRoom = new("Corridor"); // TODO: add processing
-                newRoom.transform.SetParent(transform);
+                newRoom = Instantiate(corridorPrefab, new Vector3(centerOfRoom.x, 0, centerOfRoom.y), Quaternion.identity, dungeonParent.transform); // new("Corridor"); // TODO: add processing
+                newRoom.GetComponent<Corridor>().GetSetCorridorNode = (BspCorridorNode)listOfRooms[i];
                 isCorridor = true;
             }
             CreateFloor(listOfRooms[i].BottomLeftPoint, listOfRooms[i].TopRightPoint, newRoom, isCorridor);
             if(roomIndex != 0) OnRoomGenerated?.Invoke(newRoom.GetComponent<Room>());
+            Debug.Log(listOfRooms[i].GetConnectedRooms);
         }
         CreateWalls();
         CreateDoors();
@@ -159,7 +170,11 @@ public class BspDungeonCreator : MonoBehaviour
             Quaternion rot = Quaternion.Euler(0, 90, 0);
             //Vector3 scale = new(corriderWidth, wallSize.y, wallSize.z);
 
-            Instantiate(doorPrefab, pos, rot, doorPos.ParentRoom.transform);//.transform.localScale = scale;
+            GameObject obj = Instantiate(doorPrefab, pos, rot, doorPos.ParentRoom.transform);//.transform.localScale = scale;
+            Corridor corr =  doorPos.ParentRoom.GetComponent<Corridor>();
+            corr.AddDoorToList(obj, doorPos.ConnectedRoom);
+            corr.AddConnectedRoom(doorPos.ConnectedRoom);
+            doorPos.ConnectedRoom.AddConnectedCorridor(corr);
         }
 
         foreach(PossibleExteriorPoint doorPos in possibleVerticalDoorPos)
@@ -168,7 +183,11 @@ public class BspDungeonCreator : MonoBehaviour
             Quaternion rot = Quaternion.identity;
             //Vector3 scale = new(corriderWidth, wallSize.y, wallSize.z);
 
-            Instantiate(doorPrefab, pos, rot, doorPos.ParentRoom.transform);//.transform.localScale = scale;
+            GameObject obj = Instantiate(doorPrefab, pos, rot, doorPos.ParentRoom.transform);//.transform.localScale = scale;
+            Corridor corr =  doorPos.ParentRoom.GetComponent<Corridor>();
+            corr.AddDoorToList(obj, doorPos.ConnectedRoom);
+            corr.AddConnectedRoom(doorPos.ConnectedRoom);
+            doorPos.ConnectedRoom.AddConnectedCorridor(corr);
         }
     }
 
@@ -197,7 +216,7 @@ public class BspDungeonCreator : MonoBehaviour
         };
         GameObject dungeonFloor;
         if(!isCorridor) dungeonFloor = room.transform.GetChild(1).gameObject;
-        else dungeonFloor = new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
+        else dungeonFloor = room.transform.GetChild(0).gameObject; //new("Floor Mesh " + bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer), typeof(MeshCollider));
         
         // dungeonFloor.transform.SetParent(null);
         dungeonFloor.transform.position = Vector3.zero;
@@ -210,33 +229,57 @@ public class BspDungeonCreator : MonoBehaviour
         for (int row = (int)bottomLeftVertexPoint.x; row < (int)bottomRightVertexPoint.x; row++)
         {
             var wallPosition = new Vector3(row, 0, bottomLeftVertexPoint.z);
-            AddWallPositionToLists(wallPosition, possibleHorizontalWallPos, possibleHorizontalDoorPos, room);
+            AddWallPositionToLists(wallPosition, possibleHorizontalWallPos, possibleHorizontalDoorPos, room, isCorridor, true);
         }
         for (int row = (int)topLeftVertexPoint.x; row < (int)topRightCorner.x; row++)
         {
             var wallPosition = new Vector3(row, 0, topRightVertexPoint.z);
-            AddWallPositionToLists(wallPosition, possibleHorizontalWallPos, possibleHorizontalDoorPos, room);
+            AddWallPositionToLists(wallPosition, possibleHorizontalWallPos, possibleHorizontalDoorPos, room, isCorridor, true);
         }
         for (int col = (int)bottomLeftVertexPoint.z; col < (int)topLeftVertexPoint.z; col++)
         {
             var wallPosition = new Vector3(bottomLeftVertexPoint.x, 0, col);
-            AddWallPositionToLists(wallPosition, possibleVerticalWallPos, possibleVerticalDoorPos, room);
+            AddWallPositionToLists(wallPosition, possibleVerticalWallPos, possibleVerticalDoorPos, room, isCorridor, false);
         }
         for (int col = (int)bottomRightVertexPoint.z; col < (int)topRightVertexPoint.z; col++)
         {
             var wallPosition = new Vector3(bottomRightVertexPoint.x, 0, col);
-            AddWallPositionToLists(wallPosition, possibleVerticalWallPos, possibleVerticalDoorPos, room);
+            AddWallPositionToLists(wallPosition, possibleVerticalWallPos, possibleVerticalDoorPos, room, isCorridor, false);
         }
     }
 
-    private void AddWallPositionToLists(Vector3 wallPosition, List<PossibleExteriorPoint> wallList, List<PossibleExteriorPoint> doorList, GameObject room)
+    private void AddWallPositionToLists(Vector3 wallPosition, List<PossibleExteriorPoint> wallList, List<PossibleExteriorPoint> doorList, GameObject room, bool isCorridor, bool isHorizontal) //, bool horizontal)
     {
         Vector3Int point = Vector3Int.CeilToInt(wallPosition);
-
-        PossibleExteriorPoint newPoint = new(point, room);
+        // BspNode node = bspRoomNodeList.FirstOrDefault(s => 
+        //     ((horizontal && (point.z >= s.ToRectInt().y && point.z <= s.ToRectInt().yMax)) || 
+        //     (!horizontal && (point.x >= s.ToRectInt().x && point.x <= s.ToRectInt().xMax))));
+        Room roomToReturn = room.GetComponent<Room>();
+        
+        PossibleExteriorPoint newPoint = new(point, room, roomToReturn);
         
         if(wallList.Contains(newPoint))
         {
+            if(isCorridor)
+            {
+                BspNode node = null; //= bspRoomNodeList.SingleOrDefault(s => (!isHorizontal && (s.TopRightPoint.x == point.x || s.BottomLeftPoint.x == point.x)) || (isHorizontal && (s.TopRightPoint.y == point.z || s.BottomLeftPoint.y == point.z)));
+                foreach(BspNode s in bspRoomNodeList)
+                {
+                    if((!isHorizontal && (s.TopRightPoint.x == point.x || s.BottomLeftPoint.x == point.x)) || (isHorizontal && (s.TopRightPoint.y == point.z || s.BottomLeftPoint.y == point.z)))
+                    {
+                        node = s;
+                    }
+                }
+                //roomToReturn = roomList.SingleOrDefault(s => s.GetSetRoomNode.CompareNodes(node));
+                foreach(Room roomFromList in roomList)
+                {
+                    if(roomFromList.GetSetRoomNode.IsOverlapping(node))
+                    {
+                        roomToReturn = roomFromList;
+                    }
+                }
+            }
+            newPoint.SetConnectedRoom(roomToReturn);
             doorList.Add(newPoint);
             wallList.Remove(newPoint);
         }
@@ -262,12 +305,19 @@ public class PossibleExteriorPoint
 {
     public Vector3Int Point { get; private set; }
     public GameObject ParentRoom { get; private set; }
-    public PossibleExteriorPoint(Vector3Int inPoint, GameObject room)
+    public Room ConnectedRoom { get; private set; }
+
+    public PossibleExteriorPoint(Vector3Int inPoint, GameObject room, Room node)
     {
         Point = inPoint;
         ParentRoom = room;
+        ConnectedRoom = node;
     }
 
+    public void SetConnectedRoom(Room room)
+    {
+        ConnectedRoom = room;
+    }
     public override bool Equals(object obj)
     {
         if (obj == null || GetType() != obj.GetType())

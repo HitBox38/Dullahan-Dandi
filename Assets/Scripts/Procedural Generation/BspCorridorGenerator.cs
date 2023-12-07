@@ -20,10 +20,10 @@ public class BpsCorridorGenerator
                 continue;
             }
             BspCorridorNode corridorNode = new(node.GetChildrenNodeList[0], node.GetChildrenNodeList[1], corriderWidth);
-            node.GetChildrenNodeList[0].AddConnectedCorridor(corridorNode);
-            node.GetChildrenNodeList[0].AddConnectedRoom((BspRoomNode)node.GetChildrenNodeList[1]);
-            node.GetChildrenNodeList[1].AddConnectedCorridor(corridorNode);
-            node.GetChildrenNodeList[1].AddConnectedRoom((BspRoomNode)node.GetChildrenNodeList[0]);
+            // node.GetChildrenNodeList[0].AddConnectedCorridor(corridorNode);
+            // node.GetChildrenNodeList[0].AddConnectedRoom((BspRoomNode)node.GetChildrenNodeList[1]);
+            // node.GetChildrenNodeList[1].AddConnectedCorridor(corridorNode);
+            // node.GetChildrenNodeList[1].AddConnectedRoom((BspRoomNode)node.GetChildrenNodeList[0]);
             corridorList.Add(corridorNode);
         }
         return corridorList;

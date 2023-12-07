@@ -16,7 +16,7 @@ using Unity.AI.Navigation;
 
 public class Room : MonoBehaviour
 {
-    public BspRoomNode GetSetRoomNode { get => roomNode; set => roomNode = value; }
+    public BspNode GetSetRoomNode { get => roomNode; set => roomNode = value; }
 
     public static event Action<List<EnemyStatType>, float, Enemy> OnModifierForEnemy;
     public static event Action<Room> OnPlayerEnterRoom;
@@ -58,7 +58,10 @@ public class Room : MonoBehaviour
     private NavMeshSurface groundSurface;
     private float enemiesToSpawnMultiplier = 1;
 
-    private BspRoomNode roomNode;
+    private BspNode roomNode;
+
+    private List<Corridor> roomCorridors = new();
+    public List<Corridor> GetRoomCorridors => roomCorridors;
 
     private void OnEnable()
     {
@@ -72,6 +75,7 @@ public class Room : MonoBehaviour
         {
             yield return null;
         }
+        roomIndex = roomNode.TreeLayerIndex;
         // start the room calculation
         CalculateRoom();
         // get modifiers and boss if necessary
@@ -109,14 +113,14 @@ public class Room : MonoBehaviour
         enemyModifierValue = modifierValue;
     }
 
-    public void SetRoomIndex(int index)
-    {
-        if(index > 1) roomIndex = index;
-    }
-
     private void SetEnemiesCountMultiplier(float multiplier)
     {
         enemiesToSpawnMultiplier = enemiesToSpawnMultiplierBase * multiplier;
+    }
+
+    public void AddConnectedCorridor(Corridor corr)
+    {
+        roomCorridors.Add(corr);
     }
 
     private IEnumerator Start()

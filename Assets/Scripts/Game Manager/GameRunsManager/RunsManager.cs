@@ -117,7 +117,13 @@ public class RunsManager : MonoBehaviour
         if(roomsLeftForPlayer.Count <= 0) return;
 
         // TODO: move doors down
-
+        foreach(Corridor corridor in room.GetRoomCorridors)
+        {
+            foreach(DungeonDoor door in corridor.Doors)
+            {
+                if(door.ConnectedRoom == room) door.doorObject.transform.DOMoveY(-5f, 1);
+            }
+        }
         // if(room.roomType == RoomType.Branching)
         // {
         //     roomsLeftForPlayer[0].entrance.DOMoveY(-25, 1);
@@ -129,18 +135,17 @@ public class RunsManager : MonoBehaviour
         // }
     }
 
-    // private void Update()
-    // {
-    //     if(IsPlayerInRun)
-    //     {
-    //         if(roomsLeftForPlayer.Count <= 0)
-    //         {
-    //             //OnPlayerWonRun?.Invoke(_currentBounty.coinsReward);
-    //             OnPlayerWonRun?.Invoke(_currentBounty, true);
-    //             IsPlayerInRun = false;
-    //         }
-    //     }
-    // }
+    private void Update()
+    {
+        if(IsPlayerInRun)
+        {
+            if(roomsLeftForPlayer.Count <= 0)
+            {
+                OnPlayerWonRun?.Invoke(_currentBounty, true);
+                IsPlayerInRun = false;
+            }
+        }
+    }
 
     private void PlayerLoadedData()
     {

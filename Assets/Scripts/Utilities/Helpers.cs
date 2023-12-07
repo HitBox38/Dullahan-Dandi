@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public static class Helpers
@@ -19,6 +20,7 @@ public static class Helpers
     {
         return Vector3.SqrMagnitude(a - b) < comparisonNumber;
     }
+
     public static string RemoveEmptyLines(string linesInput)
     {
         string[] lines = linesInput.Split(new[] { '\n', '\r' }, StringSplitOptions.RemoveEmptyEntries);

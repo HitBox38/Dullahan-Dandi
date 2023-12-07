@@ -47,6 +47,7 @@ public abstract class BspNode
     public void AddConnectedCorridor(BspCorridorNode corridorNode)
     {
         connectedCorridors.Add(corridorNode);
+        corridorNode.AddConnectedRoom((BspRoomNode)this);
     }
 
     public void RemoveConnectedCorridor(BspCorridorNode corridorNode)
@@ -82,4 +83,11 @@ public abstract class BspNode
         RectInt room2 = other.ToRectInt();
         return room1.Overlaps(room2);
     }
+    public bool CompareNodes(BspNode otherNode)
+    {
+        RectInt rect1 = this.ToRectInt();
+        RectInt rect2 = otherNode.ToRectInt();
+        return rect1.Equals(rect2);
+    }
+
 }

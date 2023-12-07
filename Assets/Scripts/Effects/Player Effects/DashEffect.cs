@@ -12,13 +12,13 @@ public class DashEffect : MonoBehaviour
     [SerializeField] private Color OutlineDashColor;
 
     [SerializeField] private bool ChangeOutline;
-    private void Update()
-    {
-        if(Helpers.V3AlmostEqual(transform.parent.forward, Vector3.forward.ToIso(), 0.001f) || Helpers.V3AlmostEqual(transform.parent.forward, Vector3.forward.ToIso(), 0.001f))
-        {
-            Debug.Log("is forward");
-        }
-    }
+    // private void Update()
+    // {
+    //     if(Helpers.V3AlmostEqual(transform.parent.forward, Vector3.forward.ToIso(), 0.001f) || Helpers.V3AlmostEqual(transform.parent.forward, Vector3.forward.ToIso(), 0.001f))
+    //     {
+    //         Debug.Log("is forward");
+    //     }
+    // }
 
     private void OnEnable()
     {

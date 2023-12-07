@@ -14,4 +14,6 @@ public class BspRoomNode : BspNode
 
     public int Width => (int)(TopRightPoint.x - BottomLeftPoint.x);
     public int Length => (int)(TopRightPoint.y - BottomLeftPoint.y);
+
+    public Room ParentRoom;
 }

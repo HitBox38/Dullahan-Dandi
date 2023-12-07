@@ -18,8 +18,8 @@ public class BspCorridorNode : BspNode
         structure1 = node1;
         // node1.AddConnectedCorridor(this);
         structure2 = node2;
-        AddConnectedRoom((BspRoomNode)structure1);
-        AddConnectedRoom((BspRoomNode)structure2);
+        //AddConnectedRoom((BspRoomNode)structure1);
+        //AddConnectedRoom((BspRoomNode)structure2);
         // node2.AddConnectedCorridor(this);
         GenerateCorridor();
     }
