@@ -6,7 +6,7 @@ public class RoomRewards : MonoBehaviour
 
     public static event Action<Room> OnRoomRewardTaken;
     [SerializeField] private GameObject rewardsToSpawn;
-    private Data_Manager _dataManager; // Kirill's Data
+    public static event Action DataOfRoomsCompleted; // Kirill's Data
 
     private Room room;
     private Reward reward;
@@ -35,8 +35,7 @@ public class RoomRewards : MonoBehaviour
         ranPosNearPlayer.y = 1.5f;
         reward = Instantiate(rewardsToSpawn, ranPosNearPlayer, Quaternion.identity).GetComponent<Reward>();
         reward.OnRewardGiven += RewardTaken;
-        _dataManager.DataOfRoomsCompleted(); // Kirill's Data, need difficulty
-        //_dataManager.DataOfRoomsCompleted(difficuty); // Kirill's Data
+        DataOfRoomsCompleted?.Invoke(); // Kirill's Data
     }
 
     private void RewardTaken()

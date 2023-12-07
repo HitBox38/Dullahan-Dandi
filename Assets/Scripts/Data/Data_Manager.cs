@@ -1,17 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.Android.Types;
-using Unity.Burst.CompilerServices;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class Data_Manager : MonoBehaviour
 {
-    
-
-    private DataFromPlayer _data;
-
+    private Data_Player _data;
     private float timeGameStart = 0;
     private float timeHuntStart = 0;
     private float timeHuntCurrent = 0;
@@ -20,14 +14,34 @@ public class Data_Manager : MonoBehaviour
 
     private void OnEnable()
     {
+        Data_Player.ClearPlayerData += ClearPlayerData;
+        Data_Player.AddDataToClear += AddDataToClear;
         SceneController.DataStartHuntTime += DataStartHuntTime;
-        SceneController.DataStartHuntTime_ += DataStartHuntTime;
+        SceneController.DataEndHuntTime += DataEndHuntTime;
+        SceneController.DataOfDifficulty += DataOfDifficulty;
+        PauseMenu.DataOnReset += DataOnReset;
+        PlayerCoinsPocket.DataOfCoins += DataOfCoins;
+        PlayerCoinsPocket.DataOfHubUpgrades += DataOfHubUpgrades;
+        GameRunStatistics.DataOfHuntsWinRate += DataOfHuntsWinRate;
+        Reward.DataOfRewards += DataOfRewards;
+        RoomRewards.DataOfRoomsCompleted += DataOfRoomsCompleted;
+        PlayerDialog.DataOfInteractionsNPC += DataOfInteractionsNPC;
     }
 
     private void OnDisable()
     {
+        Data_Player.ClearPlayerData -= ClearPlayerData;
+        Data_Player.AddDataToClear -= AddDataToClear;
         SceneController.DataStartHuntTime -= DataStartHuntTime;
-        SceneController.DataStartHuntTime_ -= DataStartHuntTime;
+        SceneController.DataEndHuntTime -= DataEndHuntTime;
+        SceneController.DataOfDifficulty -= DataOfDifficulty;
+        PauseMenu.DataOnReset += DataOnReset;
+        PlayerCoinsPocket.DataOfCoins -= DataOfCoins;
+        PlayerCoinsPocket.DataOfHubUpgrades -= DataOfHubUpgrades;
+        GameRunStatistics.DataOfHuntsWinRate -= DataOfHuntsWinRate;
+        Reward.DataOfRewards -= DataOfRewards;
+        RoomRewards.DataOfRoomsCompleted -= DataOfRoomsCompleted;
+        PlayerDialog.DataOfInteractionsNPC -= DataOfInteractionsNPC;
     }
 
 
@@ -43,7 +57,7 @@ public class Data_Manager : MonoBehaviour
         timeGameStart = 0;
     }
 
-    public void DataOnReset()
+    private void DataOnReset()
     {
         float endTime = Time.time;
         _data.TimeGameTotal = endTime - timeGameStart;
@@ -52,20 +66,11 @@ public class Data_Manager : MonoBehaviour
 
     private void DataStartHuntTime()
     {
-        this.huntDifficulty = 0;
         float huntStart = Time.time;
         timeHuntStart = huntStart;
     }
 
-    private void DataStartHuntTime(int huntDifficulty)
-    {
-        this.huntDifficulty = huntDifficulty;
-        float huntStart = Time.time;
-        timeHuntStart = huntStart;
-    }
-
-
-    public void DataEndHuntTime()
+    private void DataEndHuntTime()
     {
         float endTime = Time.time;
         timeHuntCurrent = endTime - timeHuntStart;
@@ -75,7 +80,7 @@ public class Data_Manager : MonoBehaviour
         timeHuntCurrent = 0;
     }
 
-    public void DataOfCoins(int bountyCoins, int rewardCoins, int huntDifficulty)
+    private void DataOfCoins(int bountyCoins, int rewardCoins)
     {
         int i = huntDifficulty;
         if (rewardCoins > 0) 
@@ -91,23 +96,7 @@ public class Data_Manager : MonoBehaviour
         }
     }
 
-    public void DataOfCoins(int bountyCoins, int rewardCoins)
-    {
-        int i = 0;
-        if (rewardCoins > 0)
-        {
-            tempRewardCoins += rewardCoins;
-            _data.HuntsCoinsFromRewards[i] += rewardCoins;
-        }
-
-        if (bountyCoins > 0)
-        {
-            _data.HuntsCoinsTotal[i] += (bountyCoins + tempRewardCoins);
-            tempRewardCoins = 0;
-        }
-    }
-
-    public void DataOfHuntsWinRate(bool wonRun, int huntDifficulty)
+    private void DataOfHuntsWinRate(bool wonRun)
     {
         int i = huntDifficulty;
         _data.HuntsTried[i] += 1;
@@ -117,45 +106,24 @@ public class Data_Manager : MonoBehaviour
         }
     }
 
-    public void DataOfHuntsWinRate(bool wonRun)
-    {
-        int i = 0;
-        _data.HuntsTried[i] += 1;
-        if (wonRun)
-        {
-            _data.HuntsCompleted[i] += 1;
-        }
-    }
-
-    public void  DataOfRewards(PlayerStatsType rewardType, int huntDifficulty)
+    private void DataOfRewards(PlayerStatsType rewardType)
     {
         int i = huntDifficulty;
         _data.HuntsBuffsFromRewards[i, (int)rewardType] += 1;
     }
-    public void DataOfRewards(PlayerStatsType rewardType)
-    {
-        int i = 0;
-        _data.HuntsBuffsFromRewards[i, (int)rewardType] += 1;
-    }
 
-    public void DataOfRoomsCompleted()
-    {
-        int i = 0;
-        _data.HuntsRoomsCompleted[i] += 1;
-    }
-
-    public void DataOfRoomsCompleted(int huntDifficulty)
+    private void DataOfRoomsCompleted()
     {
         int i = huntDifficulty;
         _data.HuntsRoomsCompleted[i] += 1;
     }
 
-    public void DataOfHubUpgrades()
+    private void DataOfHubUpgrades()
     {
         _data.HubUpgrades += 1;
     }
 
-    public void DataOfInteractionsNPC(DialogNPC npc)
+    private void DataOfInteractionsNPC(DialogNPC npc)
     {
         if(npc.GetNpcName == "Edern") { _data.HubInteractions[0] += 1; }
         else if(npc.GetNpcName == "Lorcan") { _data.HubInteractions[1] += 1; }
@@ -163,10 +131,15 @@ public class Data_Manager : MonoBehaviour
         else if(npc.GetNpcName == "Eamon") { _data.HubInteractions[3] += 1; }
     }
 
+    private void DataOfDifficulty(int huntDifficulty)
+    {
+        this.huntDifficulty = huntDifficulty;
+    }
+
     /// <summary>
     /// Clear Data to initialize at new player encounter
     /// </summary>
-    public void AddDataToClear()
+    private void AddDataToClear()
     {
         _data.DataToClear.Add(_data.HuntsTried);
         _data.DataToClear.Add(_data.HuntsCompleted);
@@ -175,7 +148,7 @@ public class Data_Manager : MonoBehaviour
         _data.DataToClear.Add(_data.HuntsCoinsTotal);
         _data.DataToClear.Add(_data.HubInteractions);
     }
-    public void ClearPlayerData()
+    private void ClearPlayerData()
     {
         foreach (var a in _data.DataToClear) // Clears the arrays in the list dataToClear
         {

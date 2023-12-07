@@ -4,7 +4,8 @@ using System;
 public class PlayerCoinsPocket : MonoBehaviour
 {
     public static event Action<int> OnPlayerCoinsChange;
-    private Data_Manager _dataManager; // Kirill's Data
+    public static event Action<int, int> DataOfCoins; // Kirill's Data
+    public static event Action DataOfHubUpgrades;
     public int PlayerCoinsCounter {get; private set;} = 0;
 
     private void Awake()
@@ -26,17 +27,14 @@ public class PlayerCoinsPocket : MonoBehaviour
 
     private void CoinsGainFromRun(BountySO bounty, bool _)
     {
-        _dataManager.DataOfCoins(bounty.coinsReward, 0); // Kirill's Data, need difficulty
-        //_dataManager.DataOfCoins(bounty.coinsReward, 0, difficulty); // Kirill's Data
+        DataOfCoins?.Invoke(bounty.coinsReward,0); // Kirill's Data
         PlayerCoinsCounter += bounty.coinsReward;
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
     }
 
     private void CoinsGainFromRoomRewards(int amount)
     {
-        _dataManager.DataOfCoins(0,amount); // Kirill's Data, need difficulty
-        //_dataManager.DataOfCoins(0, amount, difficulty); // Kirill's Data
-        PlayerCoinsCounter += amount;
+        DataOfCoins?.Invoke(0, amount); // Kirill's Data
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
     }
 
@@ -45,7 +43,7 @@ public class PlayerCoinsPocket : MonoBehaviour
         if (PlayerCoinsCounter > 0)
         {
             PlayerCoinsCounter -= loseValue;
-            _dataManager.DataOfHubUpgrades(); // KIrill's Data
+            DataOfHubUpgrades?.Invoke(); // KIrill's Data
             OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
         }
     }

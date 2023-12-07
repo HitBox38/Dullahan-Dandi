@@ -4,9 +4,10 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-[Serializable] public class DataFromPlayer
+[Serializable] public class Data_Player
 {
-    private Data_Manager _manager;
+    public static event Action AddDataToClear;
+    public static event Action ClearPlayerData;
     // General
     private List<int[]> dataToClear = new List<int[]>();
 
@@ -43,7 +44,7 @@ using UnityEngine;
     public List<int[]> DataToClear { get => dataToClear; set => dataToClear = value; }
 
 //*******************************************************************
-    public DataFromPlayer()
+    public Data_Player()
     {
         timeGameTotal = 0;
         timeHuntTotal = 0;
@@ -59,11 +60,11 @@ using UnityEngine;
         hubInteractions = new int[4];
         hubUpgrades = 0;
 
-        _manager.AddDataToClear();
-        _manager.ClearPlayerData();
+        AddDataToClear?.Invoke();
+        ClearPlayerData?.Invoke();
     }
 
-    public DataFromPlayer(float timeGameTotal, float timeHuntTotal, float[] huntsTimeTotal, int[] huntsTried,
+    public Data_Player(float timeGameTotal, float timeHuntTotal, float[] huntsTimeTotal, int[] huntsTried,
         int[] huntsCompleted, int[,] huntsBuffsFromRewards, int[] huntsCoinsFromRewards,
         int[] huntsRoomsCompleted, int[] huntsCoinsTotal, int[] hubInteractions, int hubUpgrades)
     {

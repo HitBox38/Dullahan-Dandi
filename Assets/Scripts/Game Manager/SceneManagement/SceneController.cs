@@ -20,8 +20,6 @@ public class SceneController : MonoBehaviour
     private int _sceneCounter = 0;
     private BountySO _currentBounty = null;
 
-    private Data_Manager _dataManager; // Kirill's Data
-
     public static event Action<int> OnSceneMove;
     public static bool GameUI = false;
     public static bool GamePaused = false;
@@ -34,9 +32,9 @@ public class SceneController : MonoBehaviour
     public event Action<int> OnSceneCounter;
 
     // Kirill's Data
-    public static event Action<int> DataStartHuntTime;
-    public static event Action DataStartHuntTime_;
-
+    public static event Action DataStartHuntTime; // Kirill's Data
+    public static event Action DataEndHuntTime; // Kirill's Data
+    public static event Action<int> DataOfDifficulty; // Kirill's Data
     // ******************************************
 
     private void OnEnable()
@@ -67,8 +65,8 @@ public class SceneController : MonoBehaviour
         {
             _currentBounty = bounty;
             _currentSceneIndex = gameRunsSceneIndex;
-            //DataStartHuntTime?.Invoke(difficulty); // Kirill's Data
-            DataStartHuntTime_?.Invoke(); // Kirill's Data
+            DataStartHuntTime?.Invoke(); // Kirill's Data
+            DataOfDifficulty?.Invoke(bounty.huntDifficulty);
             StartCoroutine(LoadSceneDelayed(.2f));
         }
     }
@@ -116,7 +114,7 @@ public class SceneController : MonoBehaviour
         if(hamletSceneIndex != _currentSceneIndex)
         {
             _currentSceneIndex = hamletSceneIndex;
-            _dataManager.DataEndHuntTime(); // Kirill's Data
+            DataEndHuntTime?.Invoke(); // Kirill's Data
             StartCoroutine(LoadSceneDelayed(.2f));
         }
     }
