@@ -40,13 +40,19 @@ public class BspDungeonCreator : MonoBehaviour
     {
         RunsManager.OnRunStart += CreateDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
+        SceneController.OnSceneMove += ResetWalls;
     }
 
     private void OnDisable()
     {
         RunsManager.OnRunStart -= CreateDungeon;
         RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
+        SceneController.OnSceneMove -= ResetWalls;
+    }
 
+    private void ResetWalls(int obj)
+    {
+        wallMatricesN = null;
     }
 
     public void ReMakeDungeon()
@@ -61,7 +67,6 @@ public class BspDungeonCreator : MonoBehaviour
 
     private void CreateDungeon()
     {
-        DestroyAllChildren();
         BspDungeonGenerator generator = new(dungeonWidth, dungeonLength);
         List<BspNode> listOfRooms = generator.CalculateDungeon(maxIterations,
             minRoomWidth, minRoomLength, roomBottomCornersModifier, roomTopCornersModifier, roomOffset, corriderWidth);
@@ -286,17 +291,6 @@ public class BspDungeonCreator : MonoBehaviour
         else
         {
             wallList.Add(newPoint);
-        }
-    }
-
-    private void DestroyAllChildren()
-    {
-        while(transform.childCount != 0)
-        {
-            foreach(Transform item in transform)
-            {
-                DestroyImmediate(item.gameObject);
-            }
         }
     }
 }

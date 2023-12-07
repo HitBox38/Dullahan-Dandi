@@ -384,11 +384,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2d69b2bcce1aa841a75daf9c5f1a89a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dungeonWidth: 75
-  dungeonLength: 75
-  minRoomWidth: 15
-  minRoomLength: 15
-  maxIterations: 15
+  dungeonWidth: 100
+  dungeonLength: 100
+  minRoomWidth: 25
+  minRoomLength: 25
+  maxIterations: 10
   roomBottomCornersModifier: 0.101
   roomTopCornersModifier: 0.801
   roomOffset: 1
