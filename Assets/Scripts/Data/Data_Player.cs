@@ -25,7 +25,7 @@ using UnityEngine;
 
     // Town/Hub
 
-    private int[] hubInteractions; // Interaction cont with NPC's [Edern, Lorcan, Bert, Eamon]
+    private int[] hubInteractions; // Interaction count with NPC's [Edern, Lorcan, Bert, Eamon]
     private int hubUpgrades;
 
     // Getter Setter
@@ -63,8 +63,7 @@ using UnityEngine;
         _manager.ClearPlayerData();
     }
 
-    public DataFromPlayer(float timeGameTotal, float timeGameStart, float timeHuntTotal,
-        float timeHuntStart, float[] huntsTimeTotal, int[] huntsTried,
+    public DataFromPlayer(float timeGameTotal, float timeHuntTotal, float[] huntsTimeTotal, int[] huntsTried,
         int[] huntsCompleted, int[,] huntsBuffsFromRewards, int[] huntsCoinsFromRewards,
         int[] huntsRoomsCompleted, int[] huntsCoinsTotal, int[] hubInteractions, int hubUpgrades)
     {

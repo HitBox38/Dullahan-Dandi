@@ -45,6 +45,7 @@ public class PlayerCoinsPocket : MonoBehaviour
         if (PlayerCoinsCounter > 0)
         {
             PlayerCoinsCounter -= loseValue;
+            _dataManager.DataOfHubUpgrades(); // KIrill's Data
             OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
         }
     }

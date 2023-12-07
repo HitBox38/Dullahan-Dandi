@@ -9,6 +9,8 @@ public class PlayerDialog : MonoBehaviour
 
     private PlayerInteraction playerInteraction;
 
+    private Data_Manager _dataManager; // Kirill's Data
+
     // Start is called before the first frame update
     void Awake()
     {
@@ -35,6 +37,7 @@ public class PlayerDialog : MonoBehaviour
             //     OnPlayerNPCInteract?.Invoke(null, false);
             // }
             _currentNpc = npc;
+            _dataManager.DataOfInteractionsNPC(_currentNpc); // Kirill's Data
             OnPlayerNPCInteract?.Invoke(npc, true);
         }
         else

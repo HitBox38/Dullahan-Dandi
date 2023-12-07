@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Android.Types;
 using Unity.Burst.CompilerServices;
 using UnityEditorInternal;
 using UnityEngine;
@@ -129,6 +130,19 @@ public class Data_Manager : MonoBehaviour
         _data.HuntsRoomsCompleted[i] += 1;
     }
 
+    public void DataOfHubUpgrades()
+    {
+        _data.HubUpgrades += 1;
+    }
+
+    public void DataOfInteractionsNPC(DialogNPC npc)
+    {
+        if(npc.GetNpcName == "Edern") { _data.HubInteractions[0] += 1; }
+        else if(npc.GetNpcName == "Lorcan") { _data.HubInteractions[1] += 1; }
+        else if (npc.GetNpcName == "Bert") { _data.HubInteractions[2] += 1; }
+        else if(npc.GetNpcName == "Eamon") { _data.HubInteractions[3] += 1; }
+    }
+
     /// <summary>
     /// Clear Data to initialize at new player encounter
     /// </summary>
@@ -141,8 +155,6 @@ public class Data_Manager : MonoBehaviour
         _data.DataToClear.Add(_data.HuntsCoinsTotal);
         _data.DataToClear.Add(_data.HubInteractions);
     }
-
-    
     public void ClearPlayerData()
     {
         foreach (var a in _data.DataToClear) // Clears the arrays in the list dataToClear
