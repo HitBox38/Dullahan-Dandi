@@ -25,6 +25,8 @@ public class Reward : MonoBehaviour
     [SerializeField] private int maxGoldToGive = 100;
     [SerializeField] private int minGoldToGive = 25;
 
+    public static event Action<PlayerStatsType> DataOfRewards; // Kirill's Data
+
     private void OnEnable()
     {
         PlayerInteraction.OnPlayerInteractWithRoomReward += InteractWithReward;
@@ -108,6 +110,7 @@ public class Reward : MonoBehaviour
                 break;
         }
         OnRewardGiveEssence?.Invoke(type);
+        DataOfRewards?.Invoke(type); // Kirill's Data
         OnRewardGiven?.Invoke();
         Destroy(gameObject);
     }
@@ -141,6 +144,7 @@ public class Reward : MonoBehaviour
                 break;
         }
         OnRewardGiveRandomBuff?.Invoke(type);
+        DataOfRewards?.Invoke(type); // Kirill's Data
         OnRewardGiven?.Invoke();
         Destroy(gameObject);
     }

@@ -8,6 +8,8 @@ public class PauseMenu : MonoBehaviour
 
     [SerializeField] private GameObject pauseMenuParent;
 
+    public static event Action DataOnReset; // Kirill's Data
+
     private bool isMenuActive = false;
     private SceneController sc;
 
@@ -53,6 +55,7 @@ public class PauseMenu : MonoBehaviour
 
     public void ResetGame()
     {
+        DataOnReset?.Invoke(); // Kirill's Data
         SceneController.GamePaused = false;
         PlayerDataManager.Instance.DeleteSaveFile();
         Destroy(PlayerDataManager.Instance.gameObject);
