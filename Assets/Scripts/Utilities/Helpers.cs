@@ -67,16 +67,8 @@ public static class Helpers
 
         return filteredPositions;
     }
-
-    public static Vector2 GetRandomPositionInRectTransform(this RectTransform parent, int multiplier)
-    {
-        float rectWidth = (parent.anchorMax.x - parent.anchorMin.x)*Screen.width;
-        float rectHeight =(parent.anchorMax.y - parent.anchorMin.y)*Screen.height;
-        Vector2 extents = new Vector2(rectWidth, rectHeight) / multiplier;
-        Vector2 point = new(
-            UnityEngine.Random.Range( -extents.x, extents.x ),
-            UnityEngine.Random.Range( -extents.y, extents.y )
-        );
-        return point;
+    
+    public static Vector3 GetTranslation(this Matrix4x4 matrix) { 
+        return matrix.GetColumn(3); 
     }
 }
