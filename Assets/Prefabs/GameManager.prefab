@@ -396,7 +396,7 @@ MonoBehaviour:
   floorMaterial: {fileID: 2100000, guid: a5500a1cae97df24d904b523a65968c5, type: 2}
   wallMesh: {fileID: 2075620954881338849, guid: c62134c285f89f2469f8ab8a80a3022a, type: 3}
   wallMaterial: {fileID: 2100000, guid: 258e3553b73c092458bd20ae21b58c53, type: 2}
-  wallSize: {x: 1, y: 1, z: 0.66}
+  wallSize: {x: 2, y: 1, z: 0.66}
   wallColliderPrefab: {fileID: 2218054757766664204, guid: 179dfce690225e1408d513ae22fbc501, type: 3}
   doorPrefab: {fileID: 7213236087411273340, guid: 473aec006560c804898b90ed2091d1b6, type: 3}
   horizontalWallOffset: 0.52

@@ -36,11 +36,14 @@ public class BspDungeonCreator : MonoBehaviour
     private List<Room> roomList;
     private List<BspNode> bspRoomNodeList;
 
+    private Enemy currentBossToSpawn;
+
     private void OnEnable()
     {
         RunsManager.OnRunStart += CreateDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
         SceneController.OnSceneMove += ResetWalls;
+        RunsManager.OnUpdateBoss += ChangeBoss;
     }
 
     private void OnDisable()
@@ -48,11 +51,17 @@ public class BspDungeonCreator : MonoBehaviour
         RunsManager.OnRunStart -= CreateDungeon;
         RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
         SceneController.OnSceneMove -= ResetWalls;
+        RunsManager.OnUpdateBoss -= ChangeBoss;
     }
 
     private void ResetWalls(int obj)
     {
         wallMatricesN = null;
+    }
+
+    private void ChangeBoss(Enemy boss)
+    {
+        currentBossToSpawn = boss;
     }
 
     public void ReMakeDungeon()
@@ -115,6 +124,7 @@ public class BspDungeonCreator : MonoBehaviour
             if(roomIndex != 0) OnRoomGenerated?.Invoke(newRoom.GetComponent<Room>());
             Debug.Log(listOfRooms[i].GetConnectedRooms);
         }
+        roomList[^1].GetComponent<Room>().SetIsBossRoom(currentBossToSpawn);
         CreateWalls();
         CreateDoors();
     }

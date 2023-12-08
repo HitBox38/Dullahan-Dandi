@@ -81,14 +81,18 @@ public class Room : MonoBehaviour
         // get modifiers and boss if necessary
         RunsManager.OnModifierForEnemy += EnemyModifiersGetter;
         RunsManager.OnModifierForRoom += SetEnemiesCountMultiplier;
-        if(isBossRoom) RunsManager.OnUpdateBoss += ChangeBoss;
     }
 
     private void OnDisable()
     {
         RunsManager.OnModifierForEnemy -= EnemyModifiersGetter;
         RunsManager.OnModifierForRoom -= SetEnemiesCountMultiplier;
-        if(isBossRoom) RunsManager.OnUpdateBoss -= ChangeBoss;
+    }
+
+    public void SetIsBossRoom(Enemy boss)
+    {
+        isBossRoom = true;
+        enemiesToSpawn[0] = boss.gameObject;
     }
 
     private void CalculateRoom()
@@ -96,17 +100,11 @@ public class Room : MonoBehaviour
         Vector2 centerOfRoom = roomNode.ToRectInt().center;
         Vector2 sizeOfRoom = roomNode.ToRectInt().size;
         col.size = new(sizeOfRoom.x, 10, sizeOfRoom.y);
-        spawnAreaCollider.size  = new(col.size.x - 1f, 8.5f, col.size.z - 1f);
+        spawnAreaCollider.size  = new(col.size.x - 2f, 8.5f, col.size.z - 2f);
         groundSurface = GetComponentInChildren<NavMeshSurface>();
         groundSurface.size = new(col.size.x, 10, col.size.z);
         groundSurface.center = new(centerOfRoom.x, 0, centerOfRoom.y);
     }
-
-    private void ChangeBoss(Enemy boss)
-    {
-        enemiesToSpawn[0] = boss.gameObject;
-    }
-
     private void EnemyModifiersGetter(List<EnemyStatType> statModifiers, float modifierValue)
     {
         enemyStatModifiers = statModifiers;
@@ -207,7 +205,8 @@ public class Room : MonoBehaviour
 
     private IEnumerator SpawnBoss(Transform transform)
     {
-        bossEnemy = Instantiate(enemiesToSpawn[0], transform.position + Vector3.up * .2f, Quaternion.identity).GetComponent<Enemy>();
+        Vector2 roomCenter = roomNode.ToRectInt().center;
+        bossEnemy = Instantiate(enemiesToSpawn[0], new(roomCenter.x, 2, roomCenter.y), Quaternion.identity).GetComponent<Enemy>();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         bossEnemy.OnEnemyDeath += BossDead;
         OnPlayerEnterBossRoom?.Invoke(transform, spawnAreaCollider);
