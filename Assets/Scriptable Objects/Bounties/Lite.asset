@@ -27,3 +27,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d456ea60940593d4ebc6e14d1695662c, type: 2}
   bountyModifiers:
   - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
+  huntDifficulty: 1
+  huntLength: 4

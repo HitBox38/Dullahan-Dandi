@@ -14,6 +14,7 @@ public class BountySO : ScriptableObject
     public List<BountyModifierSO> bountyPredefinedModifiers = new();
     public List<BountyModifierSO> bountyModifiers = new();
     public int huntDifficulty;
+    public int huntLength;
 
     public void SetModifiers(List<BountyModifierSO> modifiers)
     {

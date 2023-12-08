@@ -15,7 +15,6 @@ public abstract class BspNode
     private List<BspRoomNode> connectedRooms;
     public List<BspRoomNode> GetConnectedRooms => connectedRooms;
 
-    public bool visited = false;
     public Vector2Int BottomLeftPoint;
     public Vector2Int BottomRightPoint;
     public Vector2Int TopLeftPoint;

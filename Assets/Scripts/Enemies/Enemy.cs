@@ -133,7 +133,7 @@ public class Enemy : MonoBehaviour
                 }
                 else 
                 {
-                    navAgent.SetDestination(targetPosition);
+                    if(targetPosition != null) navAgent.SetDestination(targetPosition);
                     rb.velocity = Vector3.zero;
                     yield return new WaitForSeconds(targetUpdateDelay);
                 }

@@ -25,16 +25,11 @@ public class Room : MonoBehaviour
 
     public event Action<Room> OnPlayerFinishedRoom;
 
-    // public Transform entrance;
-    // public Transform exit;
-    // public Transform[] exitPoints;
-    // public Transform enterPoint;
-    //public Transform anchorPoint;
-    // public RoomType roomType;
+    public bool Visited { get; private set; } = false;
+
     public bool isFirstRoom;
 
     public bool GetIsBossRoom => isBossRoom;
-    // public bool GetIsBranchingRoom => isBranchingRoom;
     public int GetRoomIndex => roomIndex;
 
     [SerializeField] private GameObject[] enemiesToSpawn;
@@ -62,7 +57,7 @@ public class Room : MonoBehaviour
 
     private List<Corridor> roomCorridors = new();
     public List<Corridor> GetRoomCorridors => roomCorridors;
-
+    
     private void OnEnable()
     {
         col = GetComponent<BoxCollider>();
@@ -140,6 +135,7 @@ public class Room : MonoBehaviour
         if(isFirstRoom)
         {
             didPlayerEnter = true;
+            Visited = true;
             StartCoroutine(SpawnEnemies());
             groundSurface.BuildNavMesh();
         }
@@ -187,10 +183,12 @@ public class Room : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(!didPlayerEnter && other.CompareTag("Player"))
+        if(!didPlayerEnter && other.CompareTag("Player") && !Visited)
         {
+            StartCoroutine(MoveDoorsUp());
             StartCoroutine(BuildNavMeshDelayed());
             didPlayerEnter = true;
+            Visited = true;
             OnPlayerEnterRoom?.Invoke(this);
             if(!isBossRoom && !isFirstRoom)
             {
@@ -199,6 +197,18 @@ public class Room : MonoBehaviour
             else if(isBossRoom)
             {
                 StartCoroutine(SpawnBoss(other.transform));
+            }
+        }
+    }
+
+    private IEnumerator MoveDoorsUp()
+    {
+        yield return new WaitForSeconds(1f);
+        foreach(Corridor corridor in GetRoomCorridors)
+        {
+            foreach(DungeonDoor door in corridor.Doors)
+            {
+                if(door.ConnectedRoom == this) door.doorObject.transform.DOMoveY(0f, .75f);
             }
         }
     }
@@ -250,19 +260,5 @@ public class Room : MonoBehaviour
             OnModifierForEnemy?.Invoke(enemyStatModifiers, enemyModifierValue, enemy);
         }
         didSpawnEnemies = true;
-    }
-
-    private Vector3 PositionInBounds()
-    {
-        Bounds bounds = col.bounds;
-        Vector3 randomPosition = new(
-            UnityEngine.Random.Range(bounds.min.x, bounds.max.x),
-            1.5f,
-            UnityEngine.Random.Range(bounds.min.z, bounds.max.z)
-        );
-        
-        // Vector3 closestPoint = col.ClosestPoint(randomPosition);
-        // return closestPoint;
-        return randomPosition;
     }
 }

@@ -188,7 +188,7 @@ public class RunsManager : MonoBehaviour
             if(modifier.modifierEffects.enemiesSpawnerModifier && modifier.modifierVariable != 0)
                 OnModifierForRoom?.Invoke(modifier.modifierVariable);
             if(modifier.modifierEffects.runsLengthModifier && modifier.modifierVariable != 0)
-                OnModifierForRoomGenerator?.Invoke(modifier.modifierVariable);
+                OnModifierForRoomGenerator?.Invoke(modifier.modifierVariable * _currentBounty.huntLength);
         }
         OnRunStart?.Invoke();
         IsPlayerInRun = true;

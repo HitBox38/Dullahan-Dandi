@@ -59,17 +59,17 @@ public class Corridor : MonoBehaviour
         }
     }
 
-    private void OnTriggerExit(Collider col)
-    {
-        if(col.CompareTag("Player"))
-        {
-            // player exited the corridor into a room
-            foreach(DungeonDoor door in Doors)
-            {
-                door.doorObject.transform.DOMoveY(0f, .75f);
-            }
-        }
-    }
+    // private void OnTriggerExit(Collider col)
+    // {
+    //     if(col.CompareTag("Player"))
+    //     {
+    //         // player exited the corridor into a room
+    //         foreach(DungeonDoor door in Doors)
+    //         {
+    //             door.doorObject.transform.DOMoveY(0f, .75f);
+    //         }
+    //     }
+    // }
 }
 
 public class DungeonDoor

@@ -22,3 +22,5 @@ MonoBehaviour:
   bountyPredefinedModifiers:
   - {fileID: 11400000, guid: 4c6215cff07024d4ca4489d48f079fcc, type: 2}
   bountyModifiers: []
+  huntDifficulty: 2
+  huntLength: 7

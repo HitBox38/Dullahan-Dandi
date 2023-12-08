@@ -392,7 +392,7 @@ MonoBehaviour:
   roomBottomCornersModifier: 0.101
   roomTopCornersModifier: 0.801
   roomOffset: 1
-  corriderWidth: 3
+  corriderWidth: 4
   floorMaterial: {fileID: 2100000, guid: a5500a1cae97df24d904b523a65968c5, type: 2}
   wallMesh: {fileID: 2075620954881338849, guid: c62134c285f89f2469f8ab8a80a3022a, type: 3}
   wallMaterial: {fileID: 2100000, guid: 258e3553b73c092458bd20ae21b58c53, type: 2}

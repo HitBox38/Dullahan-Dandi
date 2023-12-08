@@ -37,3 +37,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
   - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
+  huntDifficulty: 3
+  huntLength: 10
