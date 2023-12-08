@@ -20,6 +20,7 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField] private Mesh wallMesh;
     [SerializeField] private Material wallMaterial;
     [SerializeField] private Vector3 wallSize;
+    [SerializeField, Min(1)] private int wallsSpacing;
     
     [SerializeField] private GameObject wallColliderPrefab, doorPrefab;
 
@@ -148,32 +149,32 @@ public class BspDungeonCreator : MonoBehaviour
         wallMatricesN = new List<Matrix4x4>(); 
         wallRenderParamsN = new(wallMaterial);
 
-        foreach(PossibleExteriorPoint wallPos in possibleHorizontalWallPos)
+        foreach(PossibleExteriorPoint wallPos in possibleHorizontalWallPos.FilterPositions(wallsSpacing))
         {
             // meshes
             Vector3 t = wallPos.Point + Vector3.right * horizontalWallOffset;
             Quaternion r = Quaternion.Euler(0, 90, 0);
-            Vector3 s = new(wallSize.x, wallSize.y, wallSize.z);
+            Vector3 s = Vector3.one;
 
             Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
             wallMatricesN.Add(mat);
             
             // collider object
-            Instantiate(wallColliderPrefab, t, r, wallPos.ParentRoom.transform).transform.localScale = s;
+            Instantiate(wallColliderPrefab, t, r, wallPos.ParentRoom.transform).transform.localScale = new(wallSize.x, wallSize.y, wallSize.z);
         }
 
-        foreach(PossibleExteriorPoint wallPos in possibleVerticalWallPos)
+        foreach(PossibleExteriorPoint wallPos in possibleVerticalWallPos.FilterPositions(wallsSpacing))
         {
             // meshes
             Vector3 t = wallPos.Point + Vector3.forward * verticalWallOffset;
             Quaternion r = Quaternion.identity;
-            Vector3 s = new(wallSize.x, wallSize.y, wallSize.z);
+            Vector3 s = Vector3.one;
 
             Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
             wallMatricesN.Add(mat);
 
             // collider object
-            Instantiate(wallColliderPrefab, t, r, wallPos.ParentRoom.transform).transform.localScale = s;
+            Instantiate(wallColliderPrefab, t, r, wallPos.ParentRoom.transform).transform.localScale = new(wallSize.x, wallSize.y, wallSize.z);
         }
     }
 

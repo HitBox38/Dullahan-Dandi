@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -39,6 +40,32 @@ public static class Helpers
             UnityEngine.Random.Range( -extents.z, extents.z )
         ) + boxCollider.center;
         return boxCollider.transform.TransformPoint( point );
+    }
+    public static List<PossibleExteriorPoint> FilterPositions(this List<PossibleExteriorPoint> positions, int distance)
+    {
+        List<PossibleExteriorPoint> filteredPositions = new();
+
+        for (int i = 0; i < positions.Count; i++)
+        {
+            bool isValid = true;
+
+            // Check against other positions
+            for (int j = 0; j < filteredPositions.Count; j++)
+            {
+                if (Vector3.Distance(positions[i].Point, filteredPositions[j].Point) < distance)
+                {
+                    isValid = false;
+                    break;
+                }
+            }
+
+            if (isValid)
+            {
+                filteredPositions.Add(positions[i]);
+            }
+        }
+
+        return filteredPositions;
     }
 
     public static Vector2 GetRandomPositionInRectTransform(this RectTransform parent, int multiplier)
