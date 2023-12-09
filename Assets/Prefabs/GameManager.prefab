@@ -392,19 +392,19 @@ MonoBehaviour:
   roomBottomCornersModifier: 0.101
   roomTopCornersModifier: 0.801
   roomOffset: 1
-  corriderWidth: 4
+  corriderWidth: 6
   floorMaterial: {fileID: 2100000, guid: 832597299c838bc41a4d720329a6c9d4, type: 2}
   wallMesh: {fileID: 4300000, guid: 0ddb82da3485fac4dbfe187acb70a610, type: 3}
   wallLowerMesh: {fileID: 4300000, guid: d2821924b86cff5439f12b0289585dbf, type: 3}
   wallMaterial: {fileID: 2100000, guid: d945c681c4504df439962c1a6f33d8af, type: 2}
   wallLowerMaterial: {fileID: 2100000, guid: fe3e3b8ebc1a32647b48b7ea88f534a8, type: 2}
-  wallSize: {x: 5, y: 5, z: 1.5}
-  wallsSpacing: 3
+  wallSize: {x: 3, y: 10, z: 2}
+  wallsSpacing: 2
   wallPositionNoiseRange: {x: 0.25, y: 0.05, z: 0.25}
-  wallRotationNoiseRange: {x: 15, y: 15, z: 15}
-  wallScaleNoiseRange: {x: 0.15, y: 0.15, z: 0.15}
-  wallRenderingBoxSize: {x: 3, y: 3, z: 1}
-  wallRenderSize: 0.73
+  wallRotationNoiseRange: {x: 10, y: 3, z: 10}
+  wallScaleNoiseRange: {x: 0.25, y: 0.25, z: 0.25}
+  wallRenderingBoxSize: {x: 3, y: 10, z: 3}
+  wallNonRenderCameraSize: 0.1
   wallColliderPrefab: {fileID: 2218054757766664204, guid: 179dfce690225e1408d513ae22fbc501, type: 3}
   doorPrefab: {fileID: 7213236087411273340, guid: 473aec006560c804898b90ed2091d1b6, type: 3}
   horizontalWallOffset: 0.52

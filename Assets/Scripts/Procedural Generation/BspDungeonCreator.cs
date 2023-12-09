@@ -23,7 +23,7 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField] private Vector3 wallSize;
     [SerializeField, Min(1)] private int wallsSpacing;
     [SerializeField] private Vector3 wallPositionNoiseRange, wallRotationNoiseRange, wallScaleNoiseRange, wallRenderingBoxSize;
-    [SerializeField, Range(.1f, 3)] private float wallRenderSize = 1;
+    [SerializeField, Range(.1f, 3)] private float wallNonRenderCameraSize = 1;
     [SerializeField] private GameObject wallColliderPrefab, doorPrefab;
     
     [SerializeField] private float horizontalWallOffset, horizontalDoorOffset;
@@ -41,6 +41,7 @@ public class BspDungeonCreator : MonoBehaviour
 
     private Enemy currentBossToSpawn;
     private Plane[] prevPlanes;
+    private Camera expandedCamera;
 
     private void OnEnable()
     {
@@ -96,6 +97,10 @@ public class BspDungeonCreator : MonoBehaviour
         GameObject dungeonParent = new("Dungeon Parent");
         dungeonParent.transform.position = Vector3.zero;
 
+        expandedCamera = new GameObject("Expanded Camera").AddComponent<Camera>();
+        RenderTexture rt = new(1, 1, 1, RenderTextureFormat.Default);
+        expandedCamera.targetTexture = rt;
+
         for(int i = 0; i < listOfRooms.Count; i++)
         {
             int roomIndex = listOfRooms[i].TreeLayerIndex;
@@ -124,7 +129,20 @@ public class BspDungeonCreator : MonoBehaviour
             CreateFloor(listOfRooms[i].BottomLeftPoint, listOfRooms[i].TopRightPoint, newRoom, isCorridor);
             if(roomIndex != 0) OnRoomGenerated?.Invoke(newRoom.GetComponent<Room>());
         }
-        roomList[^1].GetComponent<Room>().SetIsBossRoom(currentBossToSpawn);
+        Room bossRoom = null;
+        float distFromStartNode = 0;
+        Vector2 firstRoomPosition = roomList[0].GetSetRoomNode.ToRectInt().center;
+        for(int i = 1; i < roomList.Count; i++)
+        {
+            Room roomToCheck = roomList[i];
+            float dist = Vector2.Distance(firstRoomPosition, roomToCheck.GetSetRoomNode.ToRectInt().center);
+            if(distFromStartNode < dist)
+            {
+                bossRoom = roomToCheck;
+                distFromStartNode = dist;
+            }
+        }
+        bossRoom.SetIsBossRoom(currentBossToSpawn); // set the room
         CreateWalls();
         CreateDoors();
     }
@@ -149,22 +167,30 @@ public class BspDungeonCreator : MonoBehaviour
                 prevPlanes = planes;
                 return;
             }
+            expandedCamera.CopyFrom(Camera.main);
+            expandedCamera.aspect = Camera.main.aspect * wallNonRenderCameraSize;
+            Plane[] expandedPlanes = GeometryUtility.CalculateFrustumPlanes(expandedCamera);
+            // trees
             foreach (var matrix in wallUpperMatrices)
             {
-                Bounds bounds = new Bounds(matrix.GetColumn(3), wallRenderingBoxSize);
+                Bounds bounds = new(matrix.GetColumn(3), wallRenderingBoxSize);
 
-                if (GeometryUtility.TestPlanesAABB(planes, bounds) && !wallUpperMatricesRenderable.Contains(matrix))
+                if (GeometryUtility.TestPlanesAABB(planes, bounds) && 
+                !wallUpperMatricesRenderable.Contains(matrix) && 
+                !GeometryUtility.TestPlanesAABB(expandedPlanes, bounds))
                 {
                     wallUpperMatricesRenderable.Add(matrix);
                 }
-                else if(wallUpperMatricesRenderable.Contains(matrix) && !GeometryUtility.TestPlanesAABB(planes, bounds))
+                else if(wallUpperMatricesRenderable.Contains(matrix) && 
+                (!GeometryUtility.TestPlanesAABB(planes, bounds) || GeometryUtility.TestPlanesAABB(expandedPlanes, bounds)))
                 {
                     wallUpperMatricesRenderable.Remove(matrix);
                 }
             }
+            // bushes
             foreach (var matrix in wallLowerMatrices)
             {
-                Bounds bounds = new Bounds(matrix.GetColumn(3), wallRenderingBoxSize);
+                Bounds bounds = new(matrix.GetColumn(3), wallRenderingBoxSize);
 
                 if (GeometryUtility.TestPlanesAABB(planes, bounds) && !wallLowerMatricesRenderable.Contains(matrix))
                 {
@@ -190,10 +216,14 @@ public class BspDungeonCreator : MonoBehaviour
 
         foreach(PossibleExteriorPoint wallPos in possibleHorizontalWallPos.FilterPositions(wallsSpacing))
         {
+            if(wallPos.ParentRoom.TryGetComponent<Corridor>(out _))
+            {
+                // collider object
+                Instantiate(wallColliderPrefab, wallPos.Point + Vector3.right * horizontalWallOffset, Quaternion.Euler(0, 90, 0), wallPos.ParentRoom.transform).transform.localScale = new(wallSize.x / wallSize.x, wallSize.y, wallSize.z);
+                continue; // making corridors not render walls / trees
+            } 
             // collider object
             Instantiate(wallColliderPrefab, wallPos.Point + Vector3.right * horizontalWallOffset, Quaternion.Euler(0, 90, 0), wallPos.ParentRoom.transform).transform.localScale = new(wallSize.x, wallSize.y, wallSize.z);
-
-            if(wallPos.ParentRoom.TryGetComponent<Corridor>(out _)) continue; // making corridors not render walls / trees
             // meshes
             Vector3 t = wallPos.Point + Vector3.right * horizontalWallOffset;
             // add randomness to position
@@ -214,10 +244,15 @@ public class BspDungeonCreator : MonoBehaviour
 
         foreach(PossibleExteriorPoint wallPos in possibleVerticalWallPos.FilterPositions(wallsSpacing))
         {
-             // collider object
+            if(wallPos.ParentRoom.TryGetComponent<Corridor>(out _))
+            {
+                // collider object
+                Instantiate(wallColliderPrefab, wallPos.Point + Vector3.forward * verticalWallOffset, Quaternion.identity, wallPos.ParentRoom.transform).transform.localScale = new(wallSize.x / wallSize.x, wallSize.y, wallSize.z);
+                continue;
+            }
+            // collider object
             Instantiate(wallColliderPrefab, wallPos.Point + Vector3.forward * verticalWallOffset, Quaternion.identity, wallPos.ParentRoom.transform).transform.localScale = new(wallSize.x, wallSize.y, wallSize.z);
 
-            if(wallPos.ParentRoom.TryGetComponent<Corridor>(out _)) continue;
             // meshes
             Vector3 t = wallPos.Point + Vector3.forward * verticalWallOffset;
             t += new Vector3(UnityEngine.Random.Range(-wallPositionNoiseRange.x, wallPositionNoiseRange.x), 

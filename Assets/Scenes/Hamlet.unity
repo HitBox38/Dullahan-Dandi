@@ -5615,8 +5615,8 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 706075830}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 1
@@ -5886,31 +5886,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9999347
+      value: 0.99013317
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.008563453
+      value: 0.095856905
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.0054698316
+      value: -0.009849582
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.0052410467
+      value: 0.10173918
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: -0.978
+      value: 11.059
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 0.632
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2041540783931613915, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: -0.606
+      value: 11.733
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
