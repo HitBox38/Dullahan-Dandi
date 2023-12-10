@@ -22,7 +22,6 @@ public class DialogUIManager : MonoBehaviour
 
     private Node _currentNode = null;
     private DialogNPC _currentNpc = null;
-    private Coroutine typingCoroutine;
     //private string currentlyViewed = "";
     private Tweener textTweener = null;
     private void OnEnable()
@@ -74,7 +73,7 @@ public class DialogUIManager : MonoBehaviour
             GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
             choiseButton.GetComponent<DialogChoise>().SetChoice(choice);
             // Visualize the option not available
-            if (_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).affectionRequired)
+            if (_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.affectionRequired)
             {
                 choiseButton.GetComponent<DialogChoise>().MarkOutChoice();
             }
@@ -103,11 +102,11 @@ public class DialogUIManager : MonoBehaviour
             dialogNpcText.text = "";
             for (int i = 0; i < nodeContent.Length; i++)
             {
-                if (i == 0)
-                {
-                    additive = nodeContent[i];
-                    // continue;
-                }
+                // if (i == 0)
+                // {
+                //     additive = nodeContent[i];
+                //     // continue;
+                // }
                 if (i < nodeContent.Length)
                 {
                     additive += '\n' + "...";

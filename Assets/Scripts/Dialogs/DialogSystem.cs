@@ -15,12 +15,9 @@ public class DialogData
 public class Node
 {
     public string name;
-    public int affectionToAdd;
-    public int affectionRequired;
-    public bool giveBlessing;
-    public bool giveHead;
     public List<Choice> choices;
     public List<string> content;
+    public Metadata metadata;
 }
 
 [System.Serializable]
@@ -30,6 +27,14 @@ public class Choice
     public string destination;
 }
 
+[System.Serializable]
+public class Metadata
+{
+    public int affectionToAdd;
+    public int affectionRequired;
+    public bool giveBlessing;
+    public bool giveHead;
+}
 public class DialogSystem : MonoBehaviour
 {
     public static Node GetFirstNode(DialogData data) 
@@ -59,17 +64,18 @@ public class DialogSystem : MonoBehaviour
 
     public static string[] GetNodeContent(Node currentNode) 
     {
-        List<string> currentContent = currentNode.content;
-        string stringToCut = "";
-        foreach(string str in currentContent)
-        {
-            stringToCut += '\n' + str;
-        }
-        // List<string> linesWithDupes = SplitIntoChunks(stringToCut, 3); // Your method to get the lines
-        // HashSet<string> seenLines = new();
-        // List<string> linesNoDupes = linesWithDupes.Where(x => seenLines.Add(x)).ToList();
-        // return linesNoDupes.ToArray();
-        return SplitIntoChunks(Helpers.RemoveEmptyLines(stringToCut), 3).ToArray();
+        return currentNode.content.ToArray();
+        // List<string> currentContent = currentNode.content;
+        // string stringToCut = "";
+        // foreach(string str in currentContent)
+        // {
+        //     stringToCut += '\n' + str;
+        // }
+        // // List<string> linesWithDupes = SplitIntoChunks(stringToCut, 3); // Your method to get the lines
+        // // HashSet<string> seenLines = new();
+        // // List<string> linesNoDupes = linesWithDupes.Where(x => seenLines.Add(x)).ToList();
+        // // return linesNoDupes.ToArray();
+        // return SplitIntoChunks(Helpers.RemoveEmptyLines(stringToCut), 3).ToArray();
     }
 
     public static Node GetNextNode(Choice choice, DialogData currentDialog)
@@ -85,24 +91,24 @@ public class DialogSystem : MonoBehaviour
         return toReturn;
     }
 
-    private static List<string> SplitIntoChunks(string input, int chunkSize)
-    {
-        // Split the input into lines
-        string[] lines = input.Split(new[] { '\n' }, StringSplitOptions.None);
+    // private static List<string> SplitIntoChunks(string input, int chunkSize)
+    // {
+    //     // Split the input into lines
+    //     string[] lines = input.Split(new[] { '\n' }, StringSplitOptions.None);
 
-        // Prepare a list to hold the chunks
-        List<string> chunks = new();
+    //     // Prepare a list to hold the chunks
+    //     List<string> chunks = new();
 
-        // Iterate over the lines and group them into chunks
-        for (int i = 0; i < lines.Length; i += chunkSize)
-        {
-            // Get the current chunk
-            string chunk = string.Join( '\n' , lines.Skip(i).Take(chunkSize));
+    //     // Iterate over the lines and group them into chunks
+    //     for (int i = 0; i < lines.Length; i += chunkSize)
+    //     {
+    //         // Get the current chunk
+    //         string chunk = string.Join( '\n' , lines.Skip(i).Take(chunkSize));
 
-            // Add the chunk to the list
-            chunks.Add(chunk);
-        }
+    //         // Add the chunk to the list
+    //         chunks.Add(chunk);
+    //     }
 
-        return chunks;
-    }
+    //     return chunks;
+    // }
 }

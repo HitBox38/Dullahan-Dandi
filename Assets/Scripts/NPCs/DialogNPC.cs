@@ -137,21 +137,21 @@ public class DialogNPC : MonoBehaviour
     {
         foreach (Node node in _currentDialog.nodes)
         {
-            if (playerChoice.destination == node.name && AffectionForPlayer >= node.affectionRequired)
+            if (playerChoice.destination == node.name && AffectionForPlayer >= node.metadata.affectionRequired)
             {
                 //choice
                 _currentNode = node;
                 // Add affection based on the affectionToAdd value
-                AffectionForPlayer += node.affectionToAdd;
+                AffectionForPlayer += node.metadata.affectionToAdd;
                 // And making sure it never goes below 0 so that it doesnt close all options that require 0 affection
                 if (AffectionForPlayer < 0) AffectionForPlayer = 0;
 
                 OnPlayerChooseAnswer?.Invoke();
 
                 // if the next node has an effection required
-                if (node.affectionRequired <= AffectionForPlayer)
+                if (node.metadata.affectionRequired <= AffectionForPlayer)
                 {
-                    if (node.giveBlessing)
+                    if (node.metadata.giveBlessing)
                     {
                         if (npcBlessings.Length <= 0) return;
                         OnNpcGiveBlessing?.Invoke(npcBlessings[CurrentBlessingIndex]);
@@ -160,7 +160,7 @@ public class DialogNPC : MonoBehaviour
                             CurrentBlessingIndex++;
                         }
                     }
-                    if (node.giveHead && npcHeadToGivePrefab != null && !GaveHead)
+                    if (node.metadata.giveHead && npcHeadToGivePrefab != null && !GaveHead)
                     {
                         OnNpcGiveHead?.Invoke(npcHeadToGivePrefab);
                         GaveHead = true;
