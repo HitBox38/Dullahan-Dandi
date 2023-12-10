@@ -102,11 +102,6 @@ public class DialogUIManager : MonoBehaviour
             dialogNpcText.text = "";
             for (int i = 0; i < nodeContent.Length; i++)
             {
-                // if (i == 0)
-                // {
-                //     additive = nodeContent[i];
-                //     // continue;
-                // }
                 if (i < nodeContent.Length && i > 0)
                 {
                     additive += '\n' + "...";

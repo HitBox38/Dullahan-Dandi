@@ -23,7 +23,7 @@ public class PlayerStat
             if(MultiplicativeModifier == 0) return statBaseValue + AdditiveModifier;
             float newStatValue = (statBaseValue + AdditiveModifier) * MultiplicativeModifier;
             if(newStatValue >= statMaxValue) return statMaxValue;
-            else if(newStatValue < statMinValue) return statMinValue;
+            if(newStatValue < statMinValue) return statMinValue;
             return newStatValue;
         }
     }
@@ -355,20 +355,16 @@ public class PlayerStatsManager : MonoBehaviour
 
     private IEnumerator StatsValueCalculator()
     {
-        // StartCoroutine(CheckForExpiredBuffsOrModifiers());
         foreach(PlayerStat stat in AllPlayerStats)
         {
             stat.AdditiveModifier = 0;
             stat.MultiplicativeModifier = 1;
-            //float newStatValue = stat.statBaseValue;
             if(stat.activeModifiers.Count > 0)
             {
                 foreach(PlayerStatModifier modifier in stat.activeModifiers)
                 {
-                    // if(appliedModifiers.Contains(modifier)) continue;
                     if(modifier.modifierStatType == stat.statType)
                     {
-                        //appliedModifiers.Add(modifier);
                         if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers || modifier.modifierType == StatModifierType.RewardModifers)
                         {
                             stat.AdditiveModifier += modifier.modifierValue;
