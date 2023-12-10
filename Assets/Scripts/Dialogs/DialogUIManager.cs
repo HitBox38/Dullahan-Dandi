@@ -107,7 +107,7 @@ public class DialogUIManager : MonoBehaviour
                 //     additive = nodeContent[i];
                 //     // continue;
                 // }
-                if (i < nodeContent.Length)
+                if (i < nodeContent.Length && i > 0)
                 {
                     additive += '\n' + "...";
                     textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
@@ -119,8 +119,8 @@ public class DialogUIManager : MonoBehaviour
                         npcTextScrollRect.verticalNormalizedPosition = 0;
                         yield return new WaitForSeconds(.1f);
                     }
+                    yield return StartCoroutine(WaitForAnyKey());
                 }
-                yield return StartCoroutine(WaitForAnyKey());
                 dialogNpcText.text = "";
                 additive = nodeContent[i];
                 textTweener = dialogNpcText.DOText(additive, typingTime * additive.Length);
