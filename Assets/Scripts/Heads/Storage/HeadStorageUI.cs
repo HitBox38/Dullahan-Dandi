@@ -55,6 +55,7 @@ public class HeadStorageUI : MonoBehaviour
         HeadAbilityBase hab = head.GetComponent<HeadAbilityBase>();
         headInfoHeaderText.text = head.GetHeadName;
         headInfoContentText.text = "•" + head.GetHeadDescription + "\n\n•" + hab.GetActiveAbilityDescription + "\n\n•" + hab.GetPassiveAbilityDescription;
+        selectHeadButton.onClick.RemoveAllListeners();
         selectHeadButton.onClick.AddListener(() => HeadSelected(head));
     }
 
