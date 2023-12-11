@@ -32,9 +32,9 @@ public class Room : MonoBehaviour
     public bool GetIsBossRoom => isBossRoom;
     public int GetRoomIndex => roomIndex;
 
-    [SerializeField] private GameObject[] enemiesToSpawn;
-    [SerializeField, Min(1)] private float enemiesToSpawnMultiplierBase;
-    [SerializeField] private int maxEnemiesToSpawn;
+    [SerializeField] private GameObject bossToSpawn;
+    //[SerializeField, Min(1)] private float enemiesToSpawnMultiplierBase;
+    //[SerializeField] private int maxEnemiesToSpawn;
     [SerializeField] private BoxCollider spawnAreaCollider;
     // [SerializeField] private bool isBranchingRoom = false;
     [SerializeField] private LayerMask wallsLayers;
@@ -45,11 +45,13 @@ public class Room : MonoBehaviour
     private bool didRoomStart = false;
     private bool didRoomEnded = false;
     private bool didSpawnEnemies = false;
+    private List<EnemyWave> roomWaves;
+    private float timeBetweenWaves;
     private List<Enemy> enemiesSpawned = new();
     private BoxCollider col;
     private List<EnemyStatType> enemyStatModifiers = new();
     private float enemyModifierValue = new();
-    private int roomIndex = 1;
+    private int roomIndex = 0;
     private NavMeshSurface groundSurface;
     private float enemiesToSpawnMultiplier = 1;
 
@@ -58,9 +60,12 @@ public class Room : MonoBehaviour
     private List<Corridor> roomCorridors = new();
     public List<Corridor> GetRoomCorridors => roomCorridors;
     
+    // private RunsManager runManager;
+
     private void OnEnable()
     {
         col = GetComponent<BoxCollider>();
+        // runManager = FindObjectOfType<RunsManager>();
         StartCoroutine(EnableCoroutine());
     }
 
@@ -70,24 +75,58 @@ public class Room : MonoBehaviour
         {
             yield return null;
         }
-        roomIndex = roomNode.TreeLayerIndex;
         // start the room calculation
         CalculateRoom();
         // get modifiers and boss if necessary
         RunsManager.OnModifierForEnemy += EnemyModifiersGetter;
         RunsManager.OnModifierForRoom += SetEnemiesCountMultiplier;
+        RunsManager.OnWaveLevelForRoom += SetLevelsWaves;
+        // List<Room> roomsLeftForPlayer = runManager.GetRoomsLeftForPlayer;
+        // for(int i = 0; i < roomsLeftForPlayer.Count; i++)
+        // {
+        //     if(roomsLeftForPlayer[i] == this) roomIndex = i;
+        // }
     }
 
     private void OnDisable()
     {
         RunsManager.OnModifierForEnemy -= EnemyModifiersGetter;
         RunsManager.OnModifierForRoom -= SetEnemiesCountMultiplier;
+        RunsManager.OnWaveLevelForRoom -= SetLevelsWaves;
     }
 
     public void SetIsBossRoom(Enemy boss)
     {
         isBossRoom = true;
-        enemiesToSpawn[0] = boss.gameObject;
+        bossToSpawn = boss.gameObject;
+    }
+    
+    public void SetRoomIndex(int index)
+    {
+        roomIndex = index;
+    }
+
+    private void SetLevelsWaves(List<EnemyWaveLevel> waveList, int roomCount)
+    {
+        // Debug.Log($"roomIndex: {roomIndex}, roomSizeMagnitude: {col.size.magnitude}");
+        // Normalize the room index and room size
+        float normalizedIndex = (float)roomIndex / roomCount;
+        float normalizedSize = col.size.normalized.magnitude;
+        // Calculate a base level using normalized values
+        float baseLevel = normalizedIndex * normalizedSize * roomCount;
+        float roomLevel = Mathf.Clamp(baseLevel, 0, roomCount);
+        // Debug.Log(roomLevel.ToString());
+        List<EnemyWaveLevel> newWaveList = waveList.FindAll(s => roomLevel >= s.minAcceptableRoomLevel && roomLevel <= s.maxAcceptableRoomLevel);
+        if(newWaveList.Count <= 0)
+        {
+            EnemyWaveLevel firstWaveLevel = waveList[0];
+            roomWaves = firstWaveLevel.waves;
+            timeBetweenWaves = firstWaveLevel.timeBetweenWaves;
+            return;
+        }
+        EnemyWaveLevel waveLevel = newWaveList[UnityEngine.Random.Range(0, newWaveList.Count)];
+        roomWaves = waveLevel.waves;
+        timeBetweenWaves = waveLevel.timeBetweenWaves;
     }
 
     private void CalculateRoom()
@@ -108,7 +147,7 @@ public class Room : MonoBehaviour
 
     private void SetEnemiesCountMultiplier(float multiplier)
     {
-        enemiesToSpawnMultiplier = enemiesToSpawnMultiplierBase * multiplier;
+        enemiesToSpawnMultiplier = multiplier;
     }
 
     public void AddConnectedCorridor(Corridor corr)
@@ -216,7 +255,7 @@ public class Room : MonoBehaviour
     private IEnumerator SpawnBoss(Transform transform)
     {
         Vector2 roomCenter = roomNode.ToRectInt().center;
-        bossEnemy = Instantiate(enemiesToSpawn[0], new(roomCenter.x, 2, roomCenter.y), Quaternion.identity).GetComponent<Enemy>();
+        bossEnemy = Instantiate(bossToSpawn, new(roomCenter.x, 2, roomCenter.y), Quaternion.identity).GetComponent<Enemy>();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         bossEnemy.OnEnemyDeath += BossDead;
         OnPlayerEnterBossRoom?.Invoke(transform, spawnAreaCollider);
@@ -240,25 +279,55 @@ public class Room : MonoBehaviour
     private IEnumerator SpawnEnemies()
     {
         yield return new WaitForSeconds(2f);
-        int amount = Mathf.RoundToInt(enemiesToSpawnMultiplier * roomIndex);
-        if(amount >= maxEnemiesToSpawn) amount = maxEnemiesToSpawn;
         didRoomStart = true;
-        for(int i = 0; i < amount; i++)
+
+        foreach(EnemyWave wave in roomWaves)
         {
-            int index = UnityEngine.Random.Range(0, enemiesToSpawn.Length);
-            Vector3 pos = spawnAreaCollider.GetRandomPointInsideCollider();
-            pos.y = 2f;
-            while(Physics.OverlapSphere(pos, 1, wallsLayers).Length > 0)
+            int amount = Mathf.RoundToInt(UnityEngine.Random.Range(wave.amountOfEnemiesMin, wave.amountOfEnemiesMax) * enemiesToSpawnMultiplier);
+            for(int i = 0; i < amount; i++)
             {
-                pos = spawnAreaCollider.GetRandomPointInsideCollider();
+                int index = UnityEngine.Random.Range(0, wave.enemiesToSpawnInWave.Count);
+                Vector3 pos = spawnAreaCollider.GetRandomPointInsideCollider();
                 pos.y = 2f;
+                while(Physics.OverlapSphere(pos, 1, wallsLayers).Length > 0)
+                {
+                    pos = spawnAreaCollider.GetRandomPointInsideCollider();
+                    pos.y = 2f;
+                    yield return null;
+                }
+                Enemy enemy = Instantiate(wave.enemiesToSpawnInWave[index], pos, Quaternion.identity).GetComponent<Enemy>();
+                enemiesSpawned.Add(enemy);
+                enemy.OnEnemyDeath += EnemyDead;
+                OnModifierForEnemy?.Invoke(enemyStatModifiers, enemyModifierValue, enemy);
+                yield return new WaitForSeconds(wave.timeBetweenSpawns);
+            }
+            while(enemiesSpawned.Count > 0)
+            {
                 yield return null;
             }
-            Enemy enemy = Instantiate(enemiesToSpawn[index], pos, Quaternion.identity).GetComponent<Enemy>();
-            enemiesSpawned.Add(enemy);
-            enemy.OnEnemyDeath += EnemyDead;
-            OnModifierForEnemy?.Invoke(enemyStatModifiers, enemyModifierValue, enemy);
+            yield return new WaitForSeconds(timeBetweenWaves);
         }
         didSpawnEnemies = true;
+
+
+        // int amount = Mathf.RoundToInt(enemiesToSpawnMultiplier);// * roomIndex);
+        // if(amount >= maxEnemiesToSpawn) amount = maxEnemiesToSpawn;
+        // for(int i = 0; i < amount; i++)
+        // {
+        //     int index = UnityEngine.Random.Range(0, enemiesToSpawn.Length);
+        //     Vector3 pos = spawnAreaCollider.GetRandomPointInsideCollider();
+        //     pos.y = 2f;
+        //     while(Physics.OverlapSphere(pos, 1, wallsLayers).Length > 0)
+        //     {
+        //         pos = spawnAreaCollider.GetRandomPointInsideCollider();
+        //         pos.y = 2f;
+        //         yield return null;
+        //     }
+        //     Enemy enemy = Instantiate(enemiesToSpawn[index], pos, Quaternion.identity).GetComponent<Enemy>();
+        //     enemiesSpawned.Add(enemy);
+        //     enemy.OnEnemyDeath += EnemyDead;
+        //     OnModifierForEnemy?.Invoke(enemyStatModifiers, enemyModifierValue, enemy);
+        // }
+        // didSpawnEnemies = true;
     }
 }

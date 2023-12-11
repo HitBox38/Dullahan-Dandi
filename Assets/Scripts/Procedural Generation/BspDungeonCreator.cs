@@ -7,7 +7,9 @@ using UnityEngine;
 public class BspDungeonCreator : MonoBehaviour
 {
     public event Action<Room> OnRoomGenerated;
+    public event Action OnBspGenerationDone;
 
+    [Header("Rooms Division")]
     [SerializeField] private int dungeonWidth, dungeonLength, minRoomWidth, minRoomLength, maxIterations;
 
     [SerializeField, Range(0.0f, 0.3f)] private float roomBottomCornersModifier;
@@ -16,6 +18,7 @@ public class BspDungeonCreator : MonoBehaviour
 
     [SerializeField] private int corriderWidth;
 
+    [Header("Rooms Visuality")]
     [SerializeField] private Material floorMaterial;
 
     [SerializeField] private Mesh wallMesh, wallLowerMesh;
@@ -29,6 +32,7 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField] private float horizontalWallOffset, horizontalDoorOffset;
     [SerializeField] private float verticalWallOffset, verticalDoorOffset;
     
+    [Header("Rooms Functionality")]
     [SerializeField] private GameObject RoomControllerPrefab, corridorPrefab;
     
     private List<PossibleExteriorPoint> possibleVerticalDoorPos, possibleHorizontalDoorPos, possibleVerticalWallPos, possibleHorizontalWallPos; 
@@ -45,7 +49,7 @@ public class BspDungeonCreator : MonoBehaviour
 
     private void OnEnable()
     {
-        RunsManager.OnRunStart += CreateDungeon;
+        RunsManager.OnCallGeneration += CreateDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
         SceneController.OnSceneMove += ResetWalls;
         RunsManager.OnUpdateBoss += ChangeBoss;
@@ -53,7 +57,7 @@ public class BspDungeonCreator : MonoBehaviour
 
     private void OnDisable()
     {
-        RunsManager.OnRunStart -= CreateDungeon;
+        RunsManager.OnCallGeneration -= CreateDungeon;
         RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
         SceneController.OnSceneMove -= ResetWalls;
         RunsManager.OnUpdateBoss -= ChangeBoss;
@@ -115,6 +119,7 @@ public class BspDungeonCreator : MonoBehaviour
                 newRoom = Instantiate(RoomControllerPrefab, new Vector3(centerOfRoom.x, 0, centerOfRoom.y), Quaternion.identity, dungeonParent.transform); //new("Room " + roomIndex, typeof(Room), typeof(RoomRewards), typeof(BoxCollider));
                 BspNode n = listOfRooms[i];
                 newRoom.GetComponent<Room>().GetSetRoomNode = n;
+                newRoom.GetComponent<Room>().SetRoomIndex(roomList.Count);
                 newRoom.name = "Room " + roomIndex;
                 isCorridor = false;
                 roomList.Add(newRoom.GetComponent<Room>());
@@ -145,6 +150,7 @@ public class BspDungeonCreator : MonoBehaviour
         bossRoom.SetIsBossRoom(currentBossToSpawn); // set the room
         CreateWalls();
         CreateDoors();
+        OnBspGenerationDone?.Invoke();
     }
 
     private void Update()

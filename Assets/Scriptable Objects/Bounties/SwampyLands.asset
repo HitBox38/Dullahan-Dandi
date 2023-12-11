@@ -27,3 +27,71 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
   huntDifficulty: 2
   huntLength: 8
+  levels:
+  - minAcceptableRoomLevel: 0
+    maxAcceptableRoomLevel: 0
+    timeBetweenWaves: 2.5
+    waves:
+    - amountOfEnemiesMin: 1
+      amountOfEnemiesMax: 3
+      timeBetweenSpawns: 1.25
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 2
+      amountOfEnemiesMax: 4
+      timeBetweenSpawns: 0.85
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+  - minAcceptableRoomLevel: 1
+    maxAcceptableRoomLevel: 2
+    timeBetweenWaves: 2
+    waves:
+    - amountOfEnemiesMin: 2
+      amountOfEnemiesMax: 4
+      timeBetweenSpawns: 1
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 2
+      amountOfEnemiesMax: 4
+      timeBetweenSpawns: 1
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+  - minAcceptableRoomLevel: 3
+    maxAcceptableRoomLevel: 6
+    timeBetweenWaves: 1.75
+    waves:
+    - amountOfEnemiesMin: 3
+      amountOfEnemiesMax: 5
+      timeBetweenSpawns: 0.75
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 1
+      amountOfEnemiesMax: 2
+      timeBetweenSpawns: 0.85
+      enemiesToSpawnInWave:
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+    - amountOfEnemiesMin: 3
+      amountOfEnemiesMax: 5
+      timeBetweenSpawns: 0.8
+      enemiesToSpawnInWave:
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+  - minAcceptableRoomLevel: 7
+    maxAcceptableRoomLevel: 10
+    timeBetweenWaves: 1.5
+    waves:
+    - amountOfEnemiesMin: 4
+      amountOfEnemiesMax: 6
+      timeBetweenSpawns: 0.85
+      enemiesToSpawnInWave:
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 4
+      amountOfEnemiesMax: 6
+      timeBetweenSpawns: 0.7
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
