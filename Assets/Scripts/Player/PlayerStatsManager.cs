@@ -177,7 +177,7 @@ public class PlayerStatsManager : MonoBehaviour
                         if(modifier.modifierSceneCounter != sc.GetCurrentSceneCounter)
                         {
                             // remove modifier effect
-                            stat.MultiplicativeModifier /= modifier.modifierValue;
+                            // stat.MultiplicativeModifier /= modifier.modifierValue;
                             stat.activeModifiers.Remove(modifier);
                         }
                     }
@@ -186,21 +186,21 @@ public class PlayerStatsManager : MonoBehaviour
                         if(modifier.modifierSceneCounter + modifier.modifierSceneSurvivingAmount < sc.GetCurrentSceneCounter)
                         {
                             // remove the buff effect
-                            stat.AdditiveModifier -= modifier.modifierValue;
+                            // stat.AdditiveModifier -= modifier.modifierValue;
                             stat.activeModifiers.Remove(modifier);
                         }
                     }
                     else
                     {
                         // remove the head effect
-                        stat.AdditiveModifier -= modifier.modifierValue;
+                        // stat.AdditiveModifier -= modifier.modifierValue;
                         stat.activeModifiers.Remove(modifier);
                     }
                 }
             }
-
-            OnPlayerStatChange?.Invoke(stat);
+            // OnPlayerStatChange?.Invoke(stat);
         }
+        calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
         OnPlayerStatNeedSave?.Invoke(AllPlayerStats);
     }
 
@@ -343,7 +343,7 @@ public class PlayerStatsManager : MonoBehaviour
             {
                 if(statModifier.modifierType == StatModifierType.HeadsModifiers)
                 {
-                    stat.AdditiveModifier -= statModifier.modifierValue;
+                    // stat.AdditiveModifier -= statModifier.modifierValue;
                     currentStatModifiers.Remove(statModifier);
                 }
             }
