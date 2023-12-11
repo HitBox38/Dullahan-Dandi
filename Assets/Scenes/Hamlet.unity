@@ -6024,6 +6024,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 11.733
       objectReference: {fileID: 0}
+    - target: {fileID: 3258736429886432120, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
+      propertyPath: soundObject
+      value: 
+      objectReference: {fileID: 1938166920}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
 --- !u!1001 &1178674017
@@ -7364,6 +7368,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
+--- !u!1 &1938166920 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7297496290656594526, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
+  m_PrefabInstance: {fileID: 1938166919}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1970737063 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9124575784264111631, guid: cc84ee6c91f7afc40a1aa8e9f8ecf074, type: 3}

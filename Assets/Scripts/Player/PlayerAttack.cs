@@ -47,6 +47,8 @@ public class PlayerAttack : MonoBehaviour
     private Vector3 _lookingInput = Vector3.zero;
 
     public static event Action<Enemy, float, Vector3, Transform> OnEnemyHit;
+    public static event Action<int> OnPlayerLightAttack;
+    public static event Action OnPlayerHeavyAttack;
     public event Action OnPlayerAttack;
     public event Action<bool> OnAttackNeedColliderChange;
 
@@ -122,7 +124,8 @@ public class PlayerAttack : MonoBehaviour
                     DidQuickAttack = true;
                     OnAttackNeedColliderChange?.Invoke(true);
                     if(strongAttackCoroutine != null) StopCoroutine(strongAttackCoroutine);
-                    StartCoroutine(StartAnimation(_currentAttackCombo));
+                    StartCoroutine(StartAnimation(_currentAttackCombo)); // animation
+                    OnPlayerLightAttack?.Invoke(_currentAttackCombo);
 
                     OnPlayerAttack?.Invoke();
                 }
@@ -194,6 +197,8 @@ public class PlayerAttack : MonoBehaviour
         StartCoroutine(AttackReload());
         StartCoroutine(StartAnimation(3));
         _strongAttackCounter = 0;
+
+        OnPlayerHeavyAttack?.Invoke();
 
         OnPlayerAttack?.Invoke();
 

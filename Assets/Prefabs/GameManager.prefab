@@ -271,6 +271,7 @@ GameObject:
   - component: {fileID: 4139538983382248873}
   - component: {fileID: 4501064637145715322}
   - component: {fileID: 143083841299105741}
+  - component: {fileID: 3258736429886432120}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -413,6 +414,61 @@ MonoBehaviour:
   verticalDoorOffset: 0.52
   RoomControllerPrefab: {fileID: 3766766309262921429, guid: c26449d6487ba874eb333a2756bace86, type: 3}
   corridorPrefab: {fileID: 8772888392385538110, guid: 29a263ba350291c4d9c403765ee8d680, type: 3}
+--- !u!114 &3258736429886432120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28a6341153a04564e9f581d72fd787c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sounds:
+  - name: Dash
+    clip: {fileID: 8300000, guid: 262a23845ae1bb348b2686b190fbdcc5, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: Attack1
+    clip: {fileID: 8300000, guid: 580fc714edc58334197e7b51d382738d, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: Attack1Hit
+    clip: {fileID: 8300000, guid: 2d961c5ae295ad3468f598b0f7452421, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: Attack2
+    clip: {fileID: 8300000, guid: 691b57b550b26c34a84c0374088eb959, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: Attack2Hit
+    clip: {fileID: 8300000, guid: b08fda652c2532740839028758033aa3, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: Attack3
+    clip: {fileID: 8300000, guid: db39b1ea17ab3d34dbb527b3efc8a6b7, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: Attack3Hit
+    clip: {fileID: 8300000, guid: 7d96f7db851e6704a8f6aed849ea81d0, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
 --- !u!1 &3955079454858992395
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,126 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SoundsManager : MonoBehaviour
+{
+    [SerializeField] private Sound[] sounds;
+    private GameObject soundObject;
+
+    private bool didHit = false;
+
+    private void Start()
+    {
+        InitializeSounds();
+    }
+
+    private void InitializeSounds()
+    {
+        soundObject = Camera.main.transform.GetChild(0).gameObject;
+        foreach (Sound s in sounds)
+        {
+            s.source = soundObject.AddComponent<AudioSource>();
+            s.source.clip = s.clip;
+            s.source.volume = s.volume;
+            s.source.pitch = s.pitch;
+            s.source.loop = s.loop;
+        }
+    }
+
+    private void OnEnable()
+    {
+        PlayerMovement.OnPlayerDash += PlayDashSound;
+        PlayerAttack.OnEnemyHit += HitSound;
+        PlayerAttack.OnPlayerLightAttack += LightAttackSounds;
+        PlayerAttack.OnPlayerHeavyAttack += HeavyAttackSound;
+        SceneController.OnSceneMove += SceneMoved;
+    }
+
+    private void OnDisable()
+    {
+        PlayerMovement.OnPlayerDash -= PlayDashSound;
+        PlayerAttack.OnEnemyHit -= HitSound;
+        PlayerAttack.OnPlayerLightAttack -= LightAttackSounds;
+        PlayerAttack.OnPlayerHeavyAttack -= HeavyAttackSound;
+        SceneController.OnSceneMove -= SceneMoved;
+    }
+
+    private void SceneMoved(int _)
+    {
+        InitializeSounds();
+    }
+
+    private void PlayDashSound(float _)
+    {
+        Play("Dash");
+    }
+
+    private void HitSound(Enemy _, float __, Vector3 ___, Transform ____)
+    {
+        //Play("AttackHit");
+        didHit = true;
+    }
+
+    private void LightAttackSounds(int attackType)
+    {
+        StartCoroutine(WaitForHitLightAttackSound(attackType));
+    }
+
+    private void HeavyAttackSound()
+    {
+        StartCoroutine(WaitForHitHeavyAttackSound());
+    }
+
+    private IEnumerator WaitForHitLightAttackSound(int attackType)
+    {
+        yield return new WaitForEndOfFrame();
+        if(didHit)
+        {
+            if(attackType == 1) Play("Attack1Hit");
+            else if(attackType == 2) Play("Attack2Hit");
+            else if(attackType == 3) Play("Attack3Hit");
+            didHit = false;
+        }
+        else
+        {
+            if(attackType == 1) Play("Attack1");
+            else if(attackType == 2) Play("Attack2");
+            else if(attackType == 3) Play("Attack3");
+        }
+    }
+
+    private IEnumerator WaitForHitHeavyAttackSound()
+    {
+        yield return new WaitForEndOfFrame();
+        if(didHit) Play("Attack3Hit");
+        else Play("Attack3");
+        
+    }
+    private void Play(string name)
+    {
+        Sound s = Array.Find(sounds, sound => sound.name == name);
+        if (s == null)
+        {
+            Debug.Log($"Sound '{name}' doesnt exist");
+            return;
+        }
+        s.source.Play();
+    }
+
+}
+
+[System.Serializable]
+public class Sound
+{
+    public string name;
+    public AudioClip clip;
+    [Range(0f, 1f)]
+    public float volume = 0.7f;
+    [Range(0.5f, 1.5f)]
+    public float pitch = 1f;
+    public bool loop = false;
+
+    [HideInInspector]
+    public AudioSource source;
+}
