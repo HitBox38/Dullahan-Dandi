@@ -119,7 +119,7 @@ public class BspDungeonCreator : MonoBehaviour
                 newRoom = Instantiate(RoomControllerPrefab, new Vector3(centerOfRoom.x, 0, centerOfRoom.y), Quaternion.identity, dungeonParent.transform); //new("Room " + roomIndex, typeof(Room), typeof(RoomRewards), typeof(BoxCollider));
                 BspNode n = listOfRooms[i];
                 newRoom.GetComponent<Room>().GetSetRoomNode = n;
-                newRoom.GetComponent<Room>().SetRoomIndex(roomList.Count);
+                //newRoom.GetComponent<Room>().SetRoomIndex(roomList.Count);
                 newRoom.name = "Room " + roomIndex;
                 isCorridor = false;
                 roomList.Add(newRoom.GetComponent<Room>());
@@ -134,6 +134,14 @@ public class BspDungeonCreator : MonoBehaviour
             CreateFloor(listOfRooms[i].BottomLeftPoint, listOfRooms[i].TopRightPoint, newRoom, isCorridor);
             if(roomIndex != 0) OnRoomGenerated?.Invoke(newRoom.GetComponent<Room>());
         }
+        // indexing the rooms
+        List<Room> newTempRoomList = roomList.OrderByDescending(child => child.GetSetRoomNode.TreeLayerIndex).ToList();
+        for(int i = 0; i < newTempRoomList.Count; i++)
+        {
+            newTempRoomList[i].SetRoomIndex(i);
+        }
+
+        // creating the boss room
         Room bossRoom = null;
         float distFromStartNode = 0;
         Vector2 firstRoomPosition = roomList[0].GetSetRoomNode.ToRectInt().center;

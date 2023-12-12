@@ -160,10 +160,10 @@ public class RunsManager : MonoBehaviour
     private void SceneMoved(int index)
     {
         didPlayerLoadData = false;
+        roomsLeftForPlayer = new();
         if(index == sc.GetGameRunsSceneIndex && !IsPlayerInRun)
         {
             StartCoroutine(StartMods());
-            roomsLeftForPlayer = new();
             // Statistics = new();
         }
         else
