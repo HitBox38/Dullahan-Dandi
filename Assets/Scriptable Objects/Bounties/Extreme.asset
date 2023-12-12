@@ -52,7 +52,7 @@ MonoBehaviour:
   huntLength: 10
   levels:
   - minAcceptableRoomLevel: 0
-    maxAcceptableRoomLevel: 0
+    maxAcceptableRoomLevel: 1
     timeBetweenWaves: 2
     waves:
     - amountOfEnemiesMin: 2
@@ -65,8 +65,8 @@ MonoBehaviour:
       timeBetweenSpawns: 0.75
       enemiesToSpawnInWave:
       - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
-  - minAcceptableRoomLevel: 1
-    maxAcceptableRoomLevel: 2
+  - minAcceptableRoomLevel: 2
+    maxAcceptableRoomLevel: 3
     timeBetweenWaves: 1.5
     waves:
     - amountOfEnemiesMin: 3
@@ -80,7 +80,7 @@ MonoBehaviour:
       enemiesToSpawnInWave:
       - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
       - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
-  - minAcceptableRoomLevel: 3
+  - minAcceptableRoomLevel: 4
     maxAcceptableRoomLevel: 6
     timeBetweenWaves: 1
     waves:

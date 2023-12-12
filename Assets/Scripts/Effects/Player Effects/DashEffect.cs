@@ -1,7 +1,6 @@
 using System.Collections;
 using DG.Tweening;
 using EPOOutline;
-using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 public class DashEffect : MonoBehaviour

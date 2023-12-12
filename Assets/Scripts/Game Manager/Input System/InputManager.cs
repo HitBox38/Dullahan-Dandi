@@ -97,7 +97,7 @@ public class InputManager : MonoBehaviour
             lookInput3 = new Vector3(lookStickInput.x, 0, lookStickInput.y);
             OnLookInput?.Invoke(lookInput3.ToIso());
         }
-        AnyKey = Keyboard.current.anyKey.wasPressedThisFrame;
+        AnyKey = Keyboard.current.anyKey.wasPressedThisFrame || Mouse.current.leftButton.wasPressedThisFrame;
     }
 
     private void Dash(InputAction.CallbackContext context)

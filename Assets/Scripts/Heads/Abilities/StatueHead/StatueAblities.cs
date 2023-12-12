@@ -121,6 +121,16 @@ public class StatueAblities : HeadAbilityBase
         {
             pointerArrowImageParent.gameObject.SetActive(false);
         }
+
+        if(transform.position.y <= - 500) 
+        {
+            rb.isKinematic = true;
+            rb.velocity = Vector3.zero;
+            col.isTrigger = true;
+            transform.SetParent(playerTransform.GetChild(2), false);
+            transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            isThrown = false;
+        }
     }
 
     protected override void PassiveAbility(bool activatePassive)

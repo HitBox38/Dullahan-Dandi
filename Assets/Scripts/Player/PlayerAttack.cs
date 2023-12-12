@@ -44,7 +44,9 @@ public class PlayerAttack : MonoBehaviour
     private bool DidStrongAttack = false;
     private bool DidQuickAttack = false;
 
+    private GameSettings gameSettings;
     private Vector3 _lookingInput = Vector3.zero;
+    private Vector3 _movingInput = Vector3.zero;
 
     public static event Action<Enemy, float, Vector3, Transform> OnEnemyHit;
     public static event Action<int> OnPlayerLightAttack;
@@ -53,6 +55,7 @@ public class PlayerAttack : MonoBehaviour
     public event Action<bool> OnAttackNeedColliderChange;
 
     public bool IsAttacking;
+
     public int GetCurrentComboNumber => _currentAttackCombo;
     public bool IsStrongAttack => DidStrongAttack;
     public float GetMaxColliderRadius => maxAttackColliderRadius;
@@ -61,6 +64,7 @@ public class PlayerAttack : MonoBehaviour
     private void Awake()
     {
         statsManager = GetComponent<PlayerStatsManager>();
+        gameSettings = PlayerDataManager.Instance.GetComponent<GameSettings>();
         statsManager.OnPlayerStatChange += ChangeAttackStats;
         InputManager.OnAttackInput += StartAttack;
         InputManager.OnLookInput += ChangeLookInput;
@@ -79,7 +83,14 @@ public class PlayerAttack : MonoBehaviour
     
     private void ChangeLookInput(Vector3 input)
     {
+        if(!gameSettings.GetSetAttackOnCursor) return;
         _lookingInput = input;
+    }
+
+    private void ChangeMoveInput(Vector3 input)
+    {
+        if(gameSettings.GetSetAttackOnCursor) return;
+        _movingInput = input;
     }
 
     private void ChangeAttackStats(PlayerStat stat)
@@ -112,6 +123,10 @@ public class PlayerAttack : MonoBehaviour
                 IsAttacking = true;
                 // change looking direction first
                 Vector3 dir = _lookingInput;
+                if(!gameSettings.GetSetAttackOnCursor)
+                {
+                    dir = _movingInput;
+                }
                 dir.y = 0;
                 Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);
                 transform.DORotateQuaternion(rot, .005f);
@@ -241,7 +256,8 @@ public class PlayerAttack : MonoBehaviour
         }
         while(!AnimationHasFinished())
         {
-            yield return new WaitForEndOfFrame();        }
+            yield return new WaitForEndOfFrame();        
+        }
     }
 
     private bool AnimationHasFinished()

@@ -272,6 +272,7 @@ GameObject:
   - component: {fileID: 4501064637145715322}
   - component: {fileID: 143083841299105741}
   - component: {fileID: 3258736429886432120}
+  - component: {fileID: 1043325578}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -469,6 +470,21 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+--- !u!114 &1043325578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a4c42bf60a49e84c9b8a2b1b3c3bf30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerSettings:
+    attackAtCursor: 1
+    dashAtCursor: 0
 --- !u!1 &3955079454858992395
 GameObject:
   m_ObjectHideFlags: 0

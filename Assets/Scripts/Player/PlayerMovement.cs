@@ -29,6 +29,7 @@ public class PlayerMovement : MonoBehaviour
     private Collider col;
     private PlayerStatsManager statsManager;
     private PlayerAttack pAttack;
+    private GameSettings gameSettings;
     private Vector3 _movementInput = Vector3.zero;
     private Vector3 _lookingInput = Vector3.zero;
     private int _dashAmount = 0;
@@ -42,6 +43,7 @@ public class PlayerMovement : MonoBehaviour
     {
         pAttack = GetComponent<PlayerAttack>();
         statsManager = GetComponent<PlayerStatsManager>();
+        gameSettings = PlayerDataManager.Instance.GetComponent<GameSettings>();
         pAttack.OnPlayerAttack += AttackStopMovement;
         statsManager.OnPlayerStatChange += ChangeSpeed;
         InputManager.OnMovementInput += ChangeMovementInput;
@@ -156,7 +158,11 @@ public class PlayerMovement : MonoBehaviour
         float dashDistance = dashMaxDistance;
         if(_movementInput.magnitude == 0)
         {
-            Vector3 dir = _lookingInput;
+            Vector3 dir = _movementInput;
+            if(gameSettings.GetSetDashOnCursor)
+            {
+                dir = _lookingInput;
+            }
             dir.y = 0;
             // making sure we dont go pass walls
             if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers))
