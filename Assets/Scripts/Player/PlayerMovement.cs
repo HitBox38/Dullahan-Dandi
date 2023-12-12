@@ -163,6 +163,10 @@ public class PlayerMovement : MonoBehaviour
             {
                 dir = _lookingInput;
             }
+            if(dir.magnitude == 0)
+            {
+                dir = transform.forward;
+            }
             dir.y = 0;
             // making sure we dont go pass walls
             if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers))
