@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using DG.Tweening;
 using TMPro;
+using Unity.Mathematics;
 
 public class PlayerAttack : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float strongAttackReloadCombatMinTime = .25f;
     [SerializeField, Range(1f, 4f)] private float attackSpeedDividerSubtracted = 2.5f;
     [SerializeField] private float attackSpeedFinalDivider = 4;
+    [SerializeField] private Transform rotationFixTransform;
     
     [Header("Damage Indicator")]
     [SerializeField] private DamageIndicatorText indicatorPrefab;
@@ -129,7 +131,7 @@ public class PlayerAttack : MonoBehaviour
                 }
                 dir.y = 0;
                 Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);
-                transform.DORotateQuaternion(rot, .005f);
+                rotationFixTransform.DORotateQuaternion(rot, .005f);
                 // then attack
                 _currentAttackCombo++;
                 if(attackComboStopCoroutine != null) StopCoroutine(attackComboStopCoroutine);
@@ -230,6 +232,7 @@ public class PlayerAttack : MonoBehaviour
         attackComboStopCoroutine = null;
         IsAttacking = false;
         attackAnimator.gameObject.SetActive(false);
+        rotationFixTransform.DOLocalRotateQuaternion(Quaternion.identity, 0.15f);
     }
 
     private IEnumerator AttackReload()
