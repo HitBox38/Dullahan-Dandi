@@ -23,7 +23,7 @@ public class SoundsManager : MonoBehaviour
         {
             s.source = soundObject.AddComponent<AudioSource>();
             s.source.clip = s.clip;
-            s.source.volume = s.volume;
+            s.source.volume = volume;
             s.source.pitch = s.pitch;
             s.source.loop = s.loop;
         }
@@ -51,7 +51,11 @@ public class SoundsManager : MonoBehaviour
 
     private void SettingChanged(PlayerSettings settings)
     {
-        if(volume != settings.masterVolume) volume = settings.masterVolume;
+        if(volume != settings.masterVolume)
+        {
+            volume = settings.masterVolume;
+            ChangeMasterVolume(volume);
+        } 
     }
 
     private void SceneMoved(int _)
