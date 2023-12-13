@@ -1428,6 +1428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   turnDuration: 0.05
+  attackMoveSpeedDivider: 3
   recoverFromDashTime: 0.2
   dashMaxDistance: 5
   dashForceMultiplier: 4.5

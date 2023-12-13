@@ -12,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
 
     // [SerializeField] private float turnSpeed = 2600;
     [SerializeField] private float turnDuration = .05f;
+    [SerializeField] private float attackMoveSpeedDivider = 2.5f;
 
     [Header("Dashes")]
     [SerializeField] private float recoverFromDashTime = 0.2f;
@@ -112,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
         //
         // looking
         //
-        if(_movementInput != Vector3.zero && !pAttack.IsAttacking) 
+        if(_movementInput != Vector3.zero)// && !pAttack.IsAttacking) 
         {
             Quaternion rot = Quaternion.LookRotation(_movementInput.ToIso(), Vector3.up); // ToIso is a function i made in Helpers
             // transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
@@ -147,6 +148,7 @@ public class PlayerMovement : MonoBehaviour
     {
         //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
         if(isGrounded && !IsDashing && !isAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
+        else if(isGrounded && !IsDashing && isAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward / attackMoveSpeedDivider;
         else if(isGrounded) rb.velocity = Vector3.zero;
     }
 

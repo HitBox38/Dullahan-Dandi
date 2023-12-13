@@ -190,7 +190,7 @@ public class StatueAblities : HeadAbilityBase
         rb.isKinematic = true;
         rb.velocity = Vector3.zero;
         col.isTrigger = true;
-        transform.SetParent(playerTransform.GetChild(2), false);
+        transform.SetParent(playerTransform.GetChild(0).GetChild(2), false);
         transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         isThrown = false;
         returnCoroutine = null;

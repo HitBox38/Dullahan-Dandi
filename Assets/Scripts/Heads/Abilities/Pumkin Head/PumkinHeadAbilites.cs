@@ -87,7 +87,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
         abilityCollider.transform.DOScale(startColliderRadius, 0);
         // abilityCollider.transform.DOScaleZ(startColliderRadius, 0);
         abilityCollider.SetActive(false);
-        transform.SetParent(playerTransform.GetChild(2), false);
+        transform.SetParent(playerTransform.GetChild(0).GetChild(2), false);
         transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
         activeCoroutine = null;
     }
