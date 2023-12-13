@@ -11,6 +11,7 @@ using UnityEngine;
     // General
     private List<int[]> dataToClear = new List<int[]>();
     private int logIndex; // player index, to keep player logs as different logs
+    //private Data_Player _playerData;
 
     // Time
     private float timeGameTotal; // Total time that the player was in game
@@ -44,10 +45,13 @@ using UnityEngine;
     public int[] HubInteractions { get => hubInteractions; set => hubInteractions = value; }
     public int HubUpgrades { get => hubUpgrades; set => hubUpgrades = value; }
     public List<int[]> DataToClear { get => dataToClear; set => dataToClear = value; }
+    //public Data_Player PlayerData { get => _playerData; set => _playerData = value; }
+
 
 //*******************************************************************
     public Data_Player()
     {
+        logIndex = 0;
         timeGameTotal = 0;
         timeHuntTotal = 0;
 
