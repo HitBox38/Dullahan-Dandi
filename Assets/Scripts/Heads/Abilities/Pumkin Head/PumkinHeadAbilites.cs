@@ -100,7 +100,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
 
             if(!playerTransform)
             {
-                playerTransform = transform.parent.parent;
+                playerTransform = transform.parent.parent.parent;
                 playerHealthManager = playerTransform.GetComponent<PlayerHealthManager>();
             }
 

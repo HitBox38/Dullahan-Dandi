@@ -138,7 +138,7 @@ public class StatueAblities : HeadAbilityBase
         // adds toughness
         if(activatePassive)
         {
-            if(!playerTransform && transform.parent) playerTransform = transform.parent.parent;
+            if(!playerTransform && transform.parent) playerTransform = transform.parent.parent.parent;
             else if(!transform.parent) Debug.LogError("No Parent!");
             PassiveModifiersEffects(statsToEffect, passiveAbilityPower);
             foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)

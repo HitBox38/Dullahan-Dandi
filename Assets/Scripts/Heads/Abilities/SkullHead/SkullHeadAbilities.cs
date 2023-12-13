@@ -92,7 +92,7 @@ public class SkullHeadAbilities : HeadAbilityBase
     {
         if(activatePassive)
         {
-            if(!playerTransform) playerTransform = transform.parent.parent;
+            if(!playerTransform) playerTransform = transform.parent.parent.parent;
             PassiveModifiersEffects(statsToEffect, passiveAbilityPower);
 
             foreach(PlayerStat stat in playerTransform.GetComponent<PlayerStatsManager>().AllPlayerStats)
