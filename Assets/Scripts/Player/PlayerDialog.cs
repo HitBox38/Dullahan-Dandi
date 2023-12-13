@@ -9,7 +9,7 @@ public class PlayerDialog : MonoBehaviour
 
     private PlayerInteraction playerInteraction;
 
-    public static event Action<DialogNPC> DataOfInteractionsNPC; // Kirill's Data
+    ///public static event Action<DialogNPC> DataOfInteractionsNPC; // Kirill's Data
 
     // Start is called before the first frame update
     void Awake()
@@ -37,7 +37,7 @@ public class PlayerDialog : MonoBehaviour
             //     OnPlayerNPCInteract?.Invoke(null, false);
             // }
             _currentNpc = npc;
-            DataOfInteractionsNPC?.Invoke(_currentNpc); // Kirill's Data
+            //DataOfInteractionsNPC?.Invoke(_currentNpc); // Kirill's Data
             OnPlayerNPCInteract?.Invoke(npc, true);
         }
         else
