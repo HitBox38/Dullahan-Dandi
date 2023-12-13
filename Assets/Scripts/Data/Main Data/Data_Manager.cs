@@ -7,6 +7,7 @@ using UnityEngine;
 public class Data_Manager : MonoBehaviour
 {
     public Data_Player _playerManager;
+    private List<int[]> dataToClear = new List<int[]>();
     private float timeGameStart = 0;
     private float timeHuntStart = 0;
     private float timeHuntCurrent = 0;
@@ -29,7 +30,8 @@ public class Data_Manager : MonoBehaviour
         GameRunStatistics.DataOfHuntsWinRate += DataOfHuntsWinRate;
         Reward.DataOfRewards += DataOfRewards;
         RoomRewards.DataOfRoomsCompleted += DataOfRoomsCompleted;
-        PlayerDialog.DataOfInteractionsNPC += DataOfInteractionsNPC;
+        DialogNPC.DataOfInteractionsNPC += DataOfInteractionsNPC;
+        Data_Log_Manager.DataLogIndex += DataLogIndex;
     }
 
     private void OnDisable()
@@ -45,20 +47,24 @@ public class Data_Manager : MonoBehaviour
         GameRunStatistics.DataOfHuntsWinRate -= DataOfHuntsWinRate;
         Reward.DataOfRewards -= DataOfRewards;
         RoomRewards.DataOfRoomsCompleted -= DataOfRoomsCompleted;
-        PlayerDialog.DataOfInteractionsNPC -= DataOfInteractionsNPC;
+        DialogNPC.DataOfInteractionsNPC -= DataOfInteractionsNPC;
+        Data_Log_Manager.DataLogIndex += DataLogIndex;
     }
 
+    public List<int[]> DataToClear { get => dataToClear; set => dataToClear = value; }
 
     private void Awake()
     {
-        InitializeData?.Invoke();
         float startTime = Time.time;
         timeGameStart = startTime;
+    }
+    private void Start()
+    {
+        InitializeData?.Invoke();
     }
     private void OnApplicationQuit()
     {
         float endTime = Time.time;
-        Debug.Log("Manager Quit after:" + _playerManager.TimeGameTotal);
         _playerManager.TimeGameTotal = endTime - timeGameStart;
         timeGameStart = 0;
         SaveLog?.Invoke(_playerManager);
@@ -70,12 +76,15 @@ public class Data_Manager : MonoBehaviour
         float endTime = Time.time;
         _playerManager.TimeGameTotal = endTime - timeGameStart;
         timeGameStart = 0;
+        SaveLog?.Invoke(_playerManager);
+        Debug.Log("Manager Quit after:" + _playerManager.TimeGameTotal);
     }
 
     private void DataStartHuntTime()
     {
         float huntStart = Time.time;
         timeHuntStart = huntStart;
+        Debug.Log("START HUNT");
     }
 
     private void DataEndHuntTime()
@@ -86,6 +95,7 @@ public class Data_Manager : MonoBehaviour
         _playerManager.HuntsTimeTotal[huntDifficulty] += timeHuntCurrent;
         timeHuntStart = 0;
         timeHuntCurrent = 0;
+        Debug.Log("END HUNT " + huntDifficulty);
     }
 
     private void DataOfCoins(int bountyCoins, int rewardCoins)
@@ -124,6 +134,7 @@ public class Data_Manager : MonoBehaviour
     {
         int i = huntDifficulty;
         _playerManager.HuntsRoomsCompleted[i] += 1;
+        Debug.Log("ROOM PASSED");
     }
 
     private void DataOfHubUpgrades()
@@ -131,12 +142,13 @@ public class Data_Manager : MonoBehaviour
         _playerManager.HubUpgrades += 1;
     }
 
-    private void DataOfInteractionsNPC(DialogNPC npc)
+    private void DataOfInteractionsNPC(string name)
     {
-        if(npc.GetNpcName == "Edern") { _playerManager.HubInteractions[0] += 1; }
-        else if(npc.GetNpcName == "Lorcan") { _playerManager.HubInteractions[1] += 1; }
-        else if (npc.GetNpcName == "Bert") { _playerManager.HubInteractions[2] += 1; }
-        else if(npc.GetNpcName == "Eamon") { _playerManager.HubInteractions[3] += 1; }
+        Debug.Log("NPC TALKED TO");
+        if (name == "Edern") { _playerManager.HubInteractions[0] += 1; Debug.Log("Edern" + _playerManager.HubInteractions[0]); }
+        else if(name == "Lorcan") { _playerManager.HubInteractions[1] += 1; Debug.Log("Lorcan" + _playerManager.HubInteractions[1]); }
+        else if (name == "Burt") { _playerManager.HubInteractions[2] += 1; Debug.Log("Bert" + _playerManager.HubInteractions[2]); }
+        else if(name == "Eamon") { _playerManager.HubInteractions[3] += 1; Debug.Log("Eamon" + _playerManager.HubInteractions[3]); }
     }
 
     private void DataOfDifficulty(int huntDifficulty)
@@ -144,21 +156,26 @@ public class Data_Manager : MonoBehaviour
         this.huntDifficulty = huntDifficulty;
     }
 
+    private void DataLogIndex(int index)
+    {
+        _playerManager.LogIndex = index;
+    }
+
     /// <summary>
     /// Clear Data to initialize at new player encounter
     /// </summary>
     private void AddDataToClear()
     {
-        _playerManager.DataToClear.Add(_playerManager.HuntsTried);
-        _playerManager.DataToClear.Add(_playerManager.HuntsCompleted);
-        _playerManager.DataToClear.Add(_playerManager.HuntsCoinsFromRewards);
-        _playerManager.DataToClear.Add(_playerManager.HuntsRoomsCompleted);
-        _playerManager.DataToClear.Add(_playerManager.HuntsCoinsTotal);
-        _playerManager.DataToClear.Add(_playerManager.HubInteractions);
+        DataToClear.Add(_playerManager.HuntsTried);
+        DataToClear.Add(_playerManager.HuntsCompleted);
+        DataToClear.Add(_playerManager.HuntsCoinsFromRewards);
+        DataToClear.Add(_playerManager.HuntsRoomsCompleted);
+        DataToClear.Add(_playerManager.HuntsCoinsTotal);
+        DataToClear.Add(_playerManager.HubInteractions);
     }
     private void ClearPlayerData()
     {
-        foreach (var a in _playerManager.DataToClear) // Clears the arrays in the list dataToClear
+        foreach (var a in DataToClear) // Clears the arrays in the list dataToClear
         {
             for (int i = 0; i < a.Length; i++)
             {

@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using System;
 using System.IO;
 using UnityEngine;
 
@@ -6,6 +7,11 @@ public class Data_Log_Manager : MonoBehaviour
 {
     public Data_Player _playerInLogManager;
     public Data_Log _logInManager;
+
+    private int index;
+    private string t_Path;
+
+    public static event Action<int> DataLogIndex;
 
     /*public void SaveData()
     {
@@ -68,16 +74,18 @@ public class Data_Log_Manager : MonoBehaviour
     }
     private void InitializeData()
     {
-        UpdateLogIndex();
+        FindFirstFreeLogIndex();
         CreateLog();
+        DataLogIndex?.Invoke(index);
         SaveLog(_playerInLogManager);
     }
     private void UpdateLogPath(int index)
     {
         int i = index;
         _logInManager.LogPath = Application.persistentDataPath + "/" + _logInManager.LogFolderName + "/" + _logInManager.LogFileName + i + _logInManager.LogFileType;
+        t_Path = _logInManager.LogPath;
     }
-    private void UpdateLogIndex()
+    private void FindFirstFreeLogIndex()
     {
         int i = 0;
         UpdateLogPath(i);
@@ -89,10 +97,11 @@ public class Data_Log_Manager : MonoBehaviour
                 Debug.Log("Existing Log is EMPTY and will be REWRITTEN -> " + _logInManager.LogPath);
                 break;
             }
-            Debug.Log("Existing Log is FULL -> " + _logInManager.LogPath);
+            Debug.Log("Existing Log is FULL new one will be created instead -> " + _logInManager.LogPath);
             ++i;
             UpdateLogPath(i);
         }
+        index = i;
     }
     private void CreateLog()
     {
@@ -109,8 +118,8 @@ public class Data_Log_Manager : MonoBehaviour
     {
         _playerInLogManager = data;
         string dataToSave = JsonConvert.SerializeObject(_playerInLogManager);
-        File.WriteAllText(_logInManager.LogPath, dataToSave);
-        Debug.Log("SAVED DATA TO LOG -> " + _logInManager.LogPath);
+        File.WriteAllText(t_Path, dataToSave);
+        Debug.Log("SAVED DATA TO LOG -> " + t_Path);
     }
     public Data_Player LoadLog()
     {

@@ -9,7 +9,7 @@ using UnityEngine;
     public static event Action AddDataToClear;
     public static event Action ClearPlayerData;
     // General
-    private List<int[]> dataToClear = new List<int[]>();
+    
     private int logIndex; // player index, to keep player logs as different logs
     //private Data_Player _playerData;
 
@@ -44,7 +44,7 @@ using UnityEngine;
     public int[] HuntsCoinsTotal { get => huntsCoinsTotal; set => huntsCoinsTotal = value; }
     public int[] HubInteractions { get => hubInteractions; set => hubInteractions = value; }
     public int HubUpgrades { get => hubUpgrades; set => hubUpgrades = value; }
-    public List<int[]> DataToClear { get => dataToClear; set => dataToClear = value; }
+    
     //public Data_Player PlayerData { get => _playerData; set => _playerData = value; }
 
 
@@ -70,10 +70,11 @@ using UnityEngine;
         ClearPlayerData?.Invoke();
     }
 
-    public Data_Player(float timeGameTotal, float timeHuntTotal, float[] huntsTimeTotal, int[] huntsTried,
+    public Data_Player(int logIndex, float timeGameTotal, float timeHuntTotal, float[] huntsTimeTotal, int[] huntsTried,
         int[] huntsCompleted, int[,] huntsBuffsFromRewards, int[] huntsCoinsFromRewards,
         int[] huntsRoomsCompleted, int[] huntsCoinsTotal, int[] hubInteractions, int hubUpgrades)
     {
+        this.logIndex = logIndex;
         this.timeGameTotal = timeGameTotal;
         this.timeHuntTotal = timeHuntTotal;
         this.huntsTimeTotal = huntsTimeTotal;

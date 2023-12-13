@@ -9,6 +9,7 @@ public class DialogNPC : MonoBehaviour
     public static event Action<GameObject> OnNpcGiveHead;
     public static event Action OnPlayerChooseAnswer;
     public static event Action OnNpcLastDialogNode;
+    public static event Action<string> DataOfInteractionsNPC; // Kirill's Data
 
     [SerializeField] private DialogHolderDataSO dialogsDataHolder;
     [SerializeField] private string npcName;
@@ -87,6 +88,7 @@ public class DialogNPC : MonoBehaviour
                 lastNode = true;
                 // save data
                 OnNpcLastDialogNode?.Invoke();
+                DataOfInteractionsNPC?.Invoke(npcName); // Kirill's Data
                 Debug.Log($"{npcName} -> Hit last node!");
             }
         }
