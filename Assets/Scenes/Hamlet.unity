@@ -7854,6 +7854,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2139248628427812894, guid: 7ee1ff05f68f1bb42abeec743d042c10, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5690117338258630901, guid: 7ee1ff05f68f1bb42abeec743d042c10, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5897175465670761977, guid: 7ee1ff05f68f1bb42abeec743d042c10, type: 3}
       propertyPath: m_Pivot.x
       value: 0

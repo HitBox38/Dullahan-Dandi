@@ -46,7 +46,7 @@ public class PlayerAttack : MonoBehaviour
     private bool DidStrongAttack = false;
     private bool DidQuickAttack = false;
 
-    private GameSettings gameSettings;
+    private bool attackOnCursor = true;
     private Vector3 _lookingInput = Vector3.zero;
     private Vector3 _movingInput = Vector3.zero;
 
@@ -66,10 +66,11 @@ public class PlayerAttack : MonoBehaviour
     private void Awake()
     {
         statsManager = GetComponent<PlayerStatsManager>();
-        gameSettings = PlayerDataManager.Instance.GetComponent<GameSettings>();
         statsManager.OnPlayerStatChange += ChangeAttackStats;
         InputManager.OnAttackInput += StartAttack;
         InputManager.OnLookInput += ChangeLookInput;
+        GameSettings.OnGameSettingsChange += SettingChanged;
+
         attackCollider.OnCollision += AttackCollided;
 
         _maxAttacks = maxAttacksCombo;
@@ -81,20 +82,26 @@ public class PlayerAttack : MonoBehaviour
         InputManager.OnAttackInput -= StartAttack;
         InputManager.OnLookInput -= ChangeLookInput;
         attackCollider.OnCollision -= AttackCollided;
+        GameSettings.OnGameSettingsChange -= SettingChanged;
     }
     
     private void ChangeLookInput(Vector3 input)
     {
-        if(!gameSettings.GetSetAttackOnCursor) return;
+        if(!attackOnCursor) return;
         _lookingInput = input;
     }
 
     private void ChangeMoveInput(Vector3 input)
     {
-        if(gameSettings.GetSetAttackOnCursor) return;
+        if(attackOnCursor) return;
         _movingInput = input;
     }
 
+    private void SettingChanged(PlayerSettings settings)
+    {
+        if(attackOnCursor != settings.attackAtCursor) attackOnCursor = settings.attackAtCursor;
+    }
+    
     private void ChangeAttackStats(PlayerStat stat)
     {
         if(stat.statType == PlayerStatsType.Power) 
@@ -125,7 +132,7 @@ public class PlayerAttack : MonoBehaviour
                 IsAttacking = true;
                 // change looking direction first
                 Vector3 dir = _lookingInput;
-                if(!gameSettings.GetSetAttackOnCursor)
+                if(!attackOnCursor)
                 {
                     dir = _movingInput;
                 }

@@ -14,7 +14,7 @@ PlayerSettings:
   accelerometerFrequency: 60
   companyName: Pink Carnage
   productName: Dullahan Dandi
-  defaultCursor: {fileID: 2800000, guid: 3edb2772a67ce5245ba629d2c86434d6, type: 3}
+  defaultCursor: {fileID: 2800000, guid: 49d5ecd519648ff479a939e300ad0ed3, type: 3}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.12156863, g: 0.12156863, b: 0.1254902, a: 1}
   m_ShowUnitySplashScreen: 1
@@ -135,8 +135,7 @@ PlayerSettings:
     16:9: 1
     Others: 1
   bundleVersion: .1
-  preloadedAssets:
-  - {fileID: 11400000, guid: 5e62a259f47543a438dd2be1ec49c3e5, type: 2}
+  preloadedAssets: []
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1

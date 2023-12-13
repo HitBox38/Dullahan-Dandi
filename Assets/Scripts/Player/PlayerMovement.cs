@@ -30,7 +30,6 @@ public class PlayerMovement : MonoBehaviour
     private Collider col;
     private PlayerStatsManager statsManager;
     private PlayerAttack pAttack;
-    private GameSettings gameSettings;
     private Vector3 _movementInput = Vector3.zero;
     private Vector3 _lookingInput = Vector3.zero;
     private int _dashAmount = 0;
@@ -38,18 +37,19 @@ public class PlayerMovement : MonoBehaviour
     private bool isAttacking = false;
     public bool IsDashing {get; private set;} = false;
     private float speed = 5f;
+    private bool dashAtCursor = false;
     private Vector3 positionBeforeFall = Vector3.zero;
 
     private void Awake()
     {
         pAttack = GetComponent<PlayerAttack>();
         statsManager = GetComponent<PlayerStatsManager>();
-        gameSettings = PlayerDataManager.Instance.GetComponent<GameSettings>();
         pAttack.OnPlayerAttack += AttackStopMovement;
         statsManager.OnPlayerStatChange += ChangeSpeed;
         InputManager.OnMovementInput += ChangeMovementInput;
         InputManager.OnLookInput += ChangeLookInput;
         InputManager.OnDashInput += DashInput;
+        GameSettings.OnGameSettingsChange += SettingChanged;
     }
 
     private void OnDestroy()
@@ -59,6 +59,12 @@ public class PlayerMovement : MonoBehaviour
         InputManager.OnMovementInput -= ChangeMovementInput;
         InputManager.OnLookInput -= ChangeLookInput;
         InputManager.OnDashInput -= DashInput;
+        GameSettings.OnGameSettingsChange -= SettingChanged;
+    }
+
+    private void SettingChanged(PlayerSettings settings)
+    {
+        if(dashAtCursor != settings.attackAtCursor) dashAtCursor = settings.dashAtCursor;
     }
 
     private void ChangeSpeed(PlayerStat stat)
@@ -161,7 +167,7 @@ public class PlayerMovement : MonoBehaviour
         if(_movementInput.magnitude == 0)
         {
             Vector3 dir = _movementInput;
-            if(gameSettings.GetSetDashOnCursor)
+            if(dashAtCursor)
             {
                 dir = _lookingInput;
             }

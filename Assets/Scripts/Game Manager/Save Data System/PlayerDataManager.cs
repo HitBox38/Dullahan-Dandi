@@ -28,6 +28,7 @@ public class PlayerData
     public int bountiesFailed;
     public List<string> collectedHeads;
     public string equippedHead;
+    public PlayerSettings gameSettings;
 
     public PlayerData(int count) // (List<PlayerChoicesData> allChoices, int count)
     {
@@ -109,6 +110,7 @@ public class PlayerDataManager : MonoBehaviour
         RunsManager.OnPlayerWonRun += PlayerCompletedBounty;
         RunsManager.OnPlayerLostRun += PlayerFailedBounty;
         if(sc) sc.OnSceneCounter += SceneCounterChange;
+        GameSettings.OnGameSettingsChange += SettingsChanged;
     }
 
     private void OnDisable()
@@ -123,7 +125,7 @@ public class PlayerDataManager : MonoBehaviour
         RunsManager.OnPlayerWonRun -= PlayerCompletedBounty;
         RunsManager.OnPlayerLostRun -= PlayerFailedBounty;
         if(sc) sc.OnSceneCounter -= SceneCounterChange;
-        
+        GameSettings.OnGameSettingsChange -= SettingsChanged;
     }
 
     private void PlayerCompletedBounty(BountySO _, bool __)
@@ -154,6 +156,12 @@ public class PlayerDataManager : MonoBehaviour
     private void CoinsChange(int value)
     {
         savedPlayerData.playerCoins = value;
+        SaveData();
+    }
+
+    private void SettingsChanged(PlayerSettings playerSettings)
+    {
+        savedPlayerData.gameSettings = playerSettings;
         SaveData();
     }
 

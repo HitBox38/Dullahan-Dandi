@@ -9,6 +9,7 @@ public class SoundsManager : MonoBehaviour
     private GameObject soundObject;
 
     private bool didHit = false;
+    private float volume = 0.7f;
 
     private void Start()
     {
@@ -35,6 +36,7 @@ public class SoundsManager : MonoBehaviour
         PlayerAttack.OnPlayerLightAttack += LightAttackSounds;
         PlayerAttack.OnPlayerHeavyAttack += HeavyAttackSound;
         SceneController.OnSceneMove += SceneMoved;
+        GameSettings.OnGameSettingsChange += SettingChanged;
     }
 
     private void OnDisable()
@@ -44,6 +46,12 @@ public class SoundsManager : MonoBehaviour
         PlayerAttack.OnPlayerLightAttack -= LightAttackSounds;
         PlayerAttack.OnPlayerHeavyAttack -= HeavyAttackSound;
         SceneController.OnSceneMove -= SceneMoved;
+        GameSettings.OnGameSettingsChange -= SettingChanged;
+    }
+
+    private void SettingChanged(PlayerSettings settings)
+    {
+        if(volume != settings.masterVolume) volume = settings.masterVolume;
     }
 
     private void SceneMoved(int _)
@@ -60,6 +68,14 @@ public class SoundsManager : MonoBehaviour
     {
         //Play("AttackHit");
         didHit = true;
+    }
+
+    private void ChangeMasterVolume(float vol)
+    {
+        foreach(Sound s in sounds)
+        {
+            s.source.volume = vol;
+        }
     }
 
     private void LightAttackSounds(int attackType)
@@ -95,7 +111,6 @@ public class SoundsManager : MonoBehaviour
         yield return new WaitForEndOfFrame();
         if(didHit) Play("Attack3Hit");
         else Play("Attack3");
-        
     }
     private void Play(string name)
     {
@@ -107,7 +122,6 @@ public class SoundsManager : MonoBehaviour
         }
         s.source.Play();
     }
-
 }
 
 [System.Serializable]

@@ -22,4 +22,9 @@ public class GameSettingsUI : MonoBehaviour
     {
         gameSettings.GetSetDashOnCursor = toggle.isOn;
     }
+
+    public void SetVolume(Slider slider)
+    {
+        gameSettings.GetSetMasterVolume = slider.value;
+    }
 }
