@@ -35,6 +35,7 @@ public class PlayerCoinsPocket : MonoBehaviour
     private void CoinsGainFromRoomRewards(int amount)
     {
         DataOfCoins?.Invoke(0, amount); // Kirill's Data
+        PlayerCoinsCounter += amount;
         OnPlayerCoinsChange?.Invoke(PlayerCoinsCounter);
     }
 
