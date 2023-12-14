@@ -56,12 +56,13 @@ public class PlayerAttack : MonoBehaviour
     public event Action OnPlayerAttack;
     public event Action<bool> OnAttackNeedColliderChange;
 
-    public bool IsAttacking;
+    [HideInInspector] public bool IsAttacking;
 
     public int GetCurrentComboNumber => _currentAttackCombo;
     public bool IsStrongAttack => DidStrongAttack;
     public float GetMaxColliderRadius => maxAttackColliderRadius;
     public float GetMinColliderRadius => minAttackColliderRadius;
+    public float GetComboAttackRecoveryTime => _attackComboRecoverTime;
 
     private void Awake()
     {
@@ -143,8 +144,7 @@ public class PlayerAttack : MonoBehaviour
                     dir = _lookingInput;
                 }
                 dir.y = 0;
-                Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);
-                rotationFixTransform.DORotateQuaternion(rot, .005f);
+                StartCoroutine(RotatePlayerToAttack(dir));
                 // then attack
                 _currentAttackCombo++;
                 if(attackComboStopCoroutine != null) StopCoroutine(attackComboStopCoroutine);
@@ -170,6 +170,16 @@ public class PlayerAttack : MonoBehaviour
         }
     }
     
+    private IEnumerator RotatePlayerToAttack(Vector3 dir)
+    {
+        while(IsAttacking)
+        {
+            Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);
+            rotationFixTransform.DORotateQuaternion(rot, .005f);
+            yield return new WaitForEndOfFrame();
+        }
+    }
+
     private void AttackCollided(Collider[] colliders)
     {
         foreach(Collider col in colliders)

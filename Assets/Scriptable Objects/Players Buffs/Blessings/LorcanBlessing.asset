@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buffName: Lorcan Blessing
   buffDescription: Gives you the oppertunity to be as nimlbe and sharp of senses.
-  buffRarity: 0
+  buffRarity: 3
   buffStats:
   - modifierStatType: 1
     modifierType: 0

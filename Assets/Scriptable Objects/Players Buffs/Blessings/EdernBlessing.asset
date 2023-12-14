@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buffName: Edern Blessing
   buffDescription: 
-  buffRarity: 0
+  buffRarity: 3
   buffStats:
   - modifierStatType: 1
     modifierType: 0

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buffName: Burt's Blessing
   buffDescription: Gives you the oppurnity to be as strong as Burt!
-  buffRarity: 0
+  buffRarity: 3
   buffStats:
   - modifierStatType: 0
     modifierType: 0

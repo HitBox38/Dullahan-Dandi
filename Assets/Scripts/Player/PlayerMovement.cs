@@ -20,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashForceMultiplier = 5f;
     [SerializeField] private int dashMaxAmount = 2;
     [SerializeField] private float dashReloadTime = 2;
-    [SerializeField] private float attackWalkRecoveryTime = 0.33f;
+    // [SerializeField] private float attackWalkRecoveryTime = 0.33f;
     [SerializeField] private LayerMask dashBlockedLayers;
     [Header("Ground Detection")]
     [SerializeField] private LayerMask groundLayer;
@@ -39,6 +39,8 @@ public class PlayerMovement : MonoBehaviour
     private float speed = 5f;
     private bool dashAtCursor = false;
     private Vector3 positionBeforeFall = Vector3.zero;
+
+    private Coroutine isAttackingCoroutine;
 
     private void Awake()
     {
@@ -93,13 +95,22 @@ public class PlayerMovement : MonoBehaviour
 
     private void AttackStopMovement()
     {
-        StartCoroutine(WaitForRecovery());
+        if(isAttackingCoroutine == null)
+        {
+            isAttackingCoroutine = StartCoroutine(WaitForRecovery());
+        }
+        else
+        {
+            StopCoroutine(isAttackingCoroutine);
+            isAttackingCoroutine = StartCoroutine(WaitForRecovery());
+        }
     }
 
     private IEnumerator WaitForRecovery()
     {
         isAttacking = true;
-        yield return new WaitForSeconds(attackWalkRecoveryTime);
+        //yield return new WaitForSeconds(attackWalkRecoveryTime);
+        yield return new WaitForSeconds(pAttack.GetComboAttackRecoveryTime - .1f);
         isAttacking = false;
     }
 
@@ -119,12 +130,10 @@ public class PlayerMovement : MonoBehaviour
         //
         // looking
         //
-        if(_movementInput != Vector3.zero)// && !pAttack.IsAttacking) 
+        if(_movementInput != Vector3.zero)
         {
             Quaternion rot = Quaternion.LookRotation(_movementInput.ToIso(), Vector3.up); // ToIso is a function i made in Helpers
-            // transform.rotation = Quaternion.RotateTowards(transform.rotation, rot, turnSpeed * Time.deltaTime);
             transform.DORotateQuaternion(rot, turnDuration);
-            //rb.rotation = Quaternion.Lerp(transform.rotation, rot, turnSpeed * Time.deltaTime);
         }
         // check if there is a ground beneath
         if(!Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y  * 1.1f, groundLayer) && isGrounded)
@@ -173,9 +182,6 @@ public class PlayerMovement : MonoBehaviour
             {
                 dashDistance = hit.distance - 1;
             }
-            // rotating towards the dash
-            Quaternion rot = Quaternion.LookRotation(dir, Vector3.up);
-            transform.DORotateQuaternion(rot, .005f);
             dash = dir.normalized * dashDistance;
         }
         else
@@ -206,13 +212,17 @@ public class PlayerMovement : MonoBehaviour
                 {
                     dashDistance = hit.distance - 1;
                 }
-                // rotating towards the dash
-                Quaternion rot = Quaternion.LookRotation(dir, Vector3.up);
-                transform.DORotateQuaternion(rot, .005f);
+                
                 dash = dir.normalized * dashDistance;
             }
         }
         dash.y = 0; // making sure we dont jump with it
+        if(!isAttacking)
+        {
+            // rotating towards the dash
+            Quaternion rot = Quaternion.LookRotation(dash, Vector3.up);
+            transform.DORotateQuaternion(rot, .005f);
+        }
         rb.velocity = dash * dashForceMultiplier;
         OnPlayerDash.Invoke(recoverFromDashTime);
         yield return new WaitForSeconds(recoverFromDashTime);

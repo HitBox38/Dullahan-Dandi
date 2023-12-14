@@ -19,35 +19,20 @@ MonoBehaviour:
   maxModifierAmount: 4
   coinsReward: 100
   allBountyModifiers:
-  - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
-  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
-  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
-  - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
-  - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
-  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
-  - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
-  - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
-  - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
-  - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
-  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
-  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
-  - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
-  - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
   - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
-  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
-  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
+  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
   - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
   - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
   bountyPredefinedModifiers:
   - {fileID: 11400000, guid: a016b13d345227545ab8b2e8eaa68cda, type: 2}
   - {fileID: 11400000, guid: a46360bc1f4adff4694834cdc9f268bb, type: 2}
   bountyModifiers:
+  - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
   - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
-  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
-  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
+  - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
   huntDifficulty: 3
   huntLength: 10
   levels:

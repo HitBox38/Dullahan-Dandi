@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buffName: Eamon Blessing
   buffDescription: 
-  buffRarity: 0
+  buffRarity: 3
   buffStats:
   - modifierStatType: 2
     modifierType: 0
