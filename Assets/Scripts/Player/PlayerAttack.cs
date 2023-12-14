@@ -70,7 +70,7 @@ public class PlayerAttack : MonoBehaviour
         InputManager.OnAttackInput += StartAttack;
         InputManager.OnLookInput += ChangeLookInput;
         GameSettings.OnGameSettingsChange += SettingChanged;
-
+        InputManager.OnMovementInput += ChangeMoveInput;
         attackCollider.OnCollision += AttackCollided;
 
         _maxAttacks = maxAttacksCombo;
@@ -81,6 +81,7 @@ public class PlayerAttack : MonoBehaviour
         statsManager.OnPlayerStatChange -= ChangeAttackStats;
         InputManager.OnAttackInput -= StartAttack;
         InputManager.OnLookInput -= ChangeLookInput;
+        InputManager.OnMovementInput -= ChangeMoveInput;
         attackCollider.OnCollision -= AttackCollided;
         GameSettings.OnGameSettingsChange -= SettingChanged;
     }
@@ -99,7 +100,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void SettingChanged(PlayerSettings settings)
     {
-        if(attackOnCursor != settings.attackAtCursor) attackOnCursor = settings.attackAtCursor;
+        attackOnCursor = settings.attackAtCursor;
     }
     
     private void ChangeAttackStats(PlayerStat stat)
@@ -131,10 +132,15 @@ public class PlayerAttack : MonoBehaviour
             {
                 IsAttacking = true;
                 // change looking direction first
-                Vector3 dir = _lookingInput;
+                Vector3 dir = transform.forward;
                 if(!attackOnCursor)
                 {
-                    dir = _movingInput;
+                    dir = _movingInput.ToIso();
+                    if(dir.magnitude == 0) dir = transform.forward;
+                }
+                else
+                {
+                    dir = _lookingInput;
                 }
                 dir.y = 0;
                 Quaternion rot = Quaternion.LookRotation(dir.normalized, Vector3.up);

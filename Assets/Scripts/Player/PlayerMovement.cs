@@ -64,7 +64,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void SettingChanged(PlayerSettings settings)
     {
-        if(dashAtCursor != settings.attackAtCursor) dashAtCursor = settings.dashAtCursor;
+        dashAtCursor = settings.dashAtCursor;
     }
 
     private void ChangeSpeed(PlayerStat stat)
@@ -164,17 +164,9 @@ public class PlayerMovement : MonoBehaviour
         Vector3 dash = Vector3.zero;
         col.enabled = false;
         float dashDistance = dashMaxDistance;
-        if(_movementInput.magnitude == 0)
+        if(dashAtCursor)
         {
-            Vector3 dir = _movementInput;
-            if(dashAtCursor)
-            {
-                dir = _lookingInput;
-            }
-            if(dir.magnitude == 0)
-            {
-                dir = transform.forward;
-            }
+            Vector3 dir = _lookingInput;
             dir.y = 0;
             // making sure we dont go pass walls
             if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers))
@@ -188,19 +180,36 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            // making sure we dont go pass walls
-            if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+            if(_movementInput.magnitude != 0)
             {
-                dashDistance = hit.distance - 1;
+                // making sure we dont go pass walls
+                if(Physics.Raycast(transform.position, _movementInput.ToIso(), out RaycastHit hit, dashMaxDistance, dashBlockedLayers)) 
+                {
+                    dashDistance = hit.distance - 1;
+                }
+                // adding to position based on movement * dash multiplier
+                if(_movementInput.z != 0)
+                {
+                    dash += _movementInput.z * dashDistance * Vector3.forward.ToIso();
+                }
+                if(_movementInput.x != 0)
+                {
+                    dash += _movementInput.x * dashDistance * Vector3.right.ToIso();
+                }
             }
-            // adding to position based on movement * dash multiplier
-            if(_movementInput.z != 0)
+            else
             {
-                dash += _movementInput.z * dashDistance * Vector3.forward.ToIso();
-            }
-            if(_movementInput.x != 0)
-            {
-                dash += _movementInput.x * dashDistance * Vector3.right.ToIso();
+                Vector3 dir = transform.forward;
+                dir.y = 0;
+                // making sure we dont go pass walls
+                if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers))
+                {
+                    dashDistance = hit.distance - 1;
+                }
+                // rotating towards the dash
+                Quaternion rot = Quaternion.LookRotation(dir, Vector3.up);
+                transform.DORotateQuaternion(rot, .005f);
+                dash = dir.normalized * dashDistance;
             }
         }
         dash.y = 0; // making sure we dont jump with it

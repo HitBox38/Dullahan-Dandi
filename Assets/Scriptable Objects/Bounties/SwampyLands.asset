@@ -19,13 +19,15 @@ MonoBehaviour:
   maxModifierAmount: 2
   coinsReward: 50
   allBountyModifiers:
+  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
   - {fileID: 11400000, guid: 862a24c36a430f74d94817a1b3a5e1e4, type: 2}
   bountyPredefinedModifiers:
   - {fileID: 11400000, guid: 862a24c36a430f74d94817a1b3a5e1e4, type: 2}
   bountyModifiers:
+  - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
-  huntDifficulty: 2
+  huntDifficulty: 1
   huntLength: 8
   levels:
   - minAcceptableRoomLevel: 0

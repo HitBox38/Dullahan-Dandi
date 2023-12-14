@@ -55,7 +55,7 @@ public class SoundsManager : MonoBehaviour
         {
             volume = settings.masterVolume;
             ChangeMasterVolume(volume);
-        } 
+        }
     }
 
     private void SceneMoved(int _)

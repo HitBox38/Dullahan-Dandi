@@ -57,6 +57,7 @@ public class GameSettings : MonoBehaviour
     private void PlayerLoadedData(PlayerData data)
     {
         playerSettings = data.gameSettings;
+        OnGameSettingsChange?.Invoke(playerSettings);
     }
 }
 
