@@ -15,6 +15,8 @@ public class Corridor : MonoBehaviour
 
     private List<Room> connectedRooms = new();
     
+    private bool doorsOpen = false;
+
     private void OnEnable()
     {
         col = GetComponent<BoxCollider>();
@@ -49,13 +51,14 @@ public class Corridor : MonoBehaviour
 
     private void OnTriggerEnter(Collider col)
     {
-        if(col.CompareTag("Player"))
+        if(col.CompareTag("Player") && !doorsOpen)
         {
             // player entered the corridor from a room
             foreach(DungeonDoor door in Doors)
             {
                 door.doorObject.transform.DOMoveY(-5f, .75f);
             }
+            doorsOpen = true;
         }
     }
 
