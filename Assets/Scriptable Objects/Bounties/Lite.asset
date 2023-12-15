@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e56d9fd1d8e31428cfbdde1d21c209, type: 3}
+  m_Name: Lite
+  m_EditorClassIdentifier: 
+  bountyName: Lite
+  bountyDescription: Shorter and less enemies!
+  bountyChancesToAppear: 75.6
+  minModifierAmount: 0
+  maxModifierAmount: 1
+  coinsReward: 25
+  allBountyModifiers:
+  - {fileID: 11400000, guid: 00ab33d05b3300b45a987c5bc5e8b054, type: 2}
+  - {fileID: 11400000, guid: d456ea60940593d4ebc6e14d1695662c, type: 2}
+  bountyPredefinedModifiers:
+  - {fileID: 11400000, guid: 00ab33d05b3300b45a987c5bc5e8b054, type: 2}
+  - {fileID: 11400000, guid: d456ea60940593d4ebc6e14d1695662c, type: 2}
+  bountyModifiers: []
+  huntDifficulty: 0
+  huntLength: 4
+  levels:
+  - minAcceptableRoomLevel: 0
+    maxAcceptableRoomLevel: 1
+    timeBetweenWaves: 3
+    waves:
+    - amountOfEnemiesMin: 1
+      amountOfEnemiesMax: 2
+      timeBetweenSpawns: 1.5
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 2
+      amountOfEnemiesMax: 3
+      timeBetweenSpawns: 1
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+  - minAcceptableRoomLevel: 2
+    maxAcceptableRoomLevel: 3
+    timeBetweenWaves: 2.5
+    waves:
+    - amountOfEnemiesMin: 2
+      amountOfEnemiesMax: 3
+      timeBetweenSpawns: 1.5
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 2
+      amountOfEnemiesMax: 3
+      timeBetweenSpawns: 1.5
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+  - minAcceptableRoomLevel: 4
+    maxAcceptableRoomLevel: 6
+    timeBetweenWaves: 2
+    waves:
+    - amountOfEnemiesMin: 3
+      amountOfEnemiesMax: 4
+      timeBetweenSpawns: 0.85
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 1
+      amountOfEnemiesMax: 2
+      timeBetweenSpawns: 1.25
+      enemiesToSpawnInWave:
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+    - amountOfEnemiesMin: 3
+      amountOfEnemiesMax: 5
+      timeBetweenSpawns: 0.8
+      enemiesToSpawnInWave:
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+  - minAcceptableRoomLevel: 7
+    maxAcceptableRoomLevel: 10
+    timeBetweenWaves: 1.5
+    waves:
+    - amountOfEnemiesMin: 3
+      amountOfEnemiesMax: 5
+      timeBetweenSpawns: 1
+      enemiesToSpawnInWave:
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+    - amountOfEnemiesMin: 3
+      amountOfEnemiesMax: 5
+      timeBetweenSpawns: 0.85
+      enemiesToSpawnInWave:
+      - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
+      - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}

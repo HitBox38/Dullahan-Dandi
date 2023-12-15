@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4e3a276774a2f243b5a8d600b56e5d2, type: 3}
+  m_Name: Longer Run
+  m_EditorClassIdentifier: 
+  modifierName: More Rooms
+  modifierDescription: 20% more rooms
+  modifierVariable: 1.2
+  modifierEffects:
+    playerModifierStatTypes: 
+    enemyModifierStatTypes: 
+    headAbilityModifiers: []
+    enemiesSpawnerModifier: 0
+    runsLengthModifier: 1
+  modifierChancesToAppear: 31.8
