@@ -13,55 +13,6 @@ public class Data_Log_Manager : MonoBehaviour
 
     public static event Action<int> DataLogIndex;
 
-    /*public void SaveData()
-    {
-        string path = $"{Application.persistentDataPath}/{saveFolderName}/{saveFileName}";
-        // makes sure that if a player chosses a blank name when wining or losing it will still write his score but if there is a name it findes it from both input fields
-        HallOfFamePlayerData data = new HallOfFamePlayerData(playerName.text == "" ? (winPlayerName.text == "" ? playerName.text : winPlayerName.text) : playerName.text, scoreM.Score, livesM.Lives > 0);
-        if (File.Exists(path))
-        {
-            LoadData();
-        }
-        else
-        {
-            _HOF = new HallOfFameData();
-        }
-        _HOF.AddToListHOF(data);
-        Directory.CreateDirectory(Path.GetDirectoryName(path));
-
-        string dataToSave = JsonConvert.SerializeObject(_HOF, Formatting.Indented);
-
-        if (encryptData)
-        {
-            dataToSave = EncryptDecrypt(dataToSave);
-        }
-
-        File.WriteAllText(path, dataToSave);
-    }
-    */
-
-    /*public void LoadData()
-    {
-        string path = $"{Application.persistentDataPath}/{saveFolderName}/{saveFileName}";
-
-        string dataToLoad = File.ReadAllText(path);
-
-        if (encryptData)
-        {
-            dataToLoad = EncryptDecrypt(dataToLoad);
-        }
-
-        _HOF = JsonConvert.DeserializeObject<HallOfFameData>(dataToLoad);
-    }
-    */
-
-    /*
-    private void Awake()
-    {
-        logData = new Data_Player();
-    }
-    */
-
     private void OnEnable()
     {
         Data_Manager.SaveLog += SaveLog;
@@ -152,6 +103,7 @@ public class Data_Log_Manager : MonoBehaviour
     }
     private void OnApplicationQuit()
     {
+        Debug.Log("Before EXIT - " + _playerInLogManager.HuntsTimeTotal[1]);
         SaveLog(_playerInLogManager);
         Debug.Log("Logger Quit");
     }

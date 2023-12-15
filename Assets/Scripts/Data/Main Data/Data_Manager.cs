@@ -12,7 +12,7 @@ public class Data_Manager : MonoBehaviour
     private float timeHuntStart = 0;
     private float timeHuntCurrent = 0;
     private int tempRewardCoins = 0;
-    private int huntDifficulty = 0;
+    public int huntDifficulty = 0;
 
     public static event Action<Data_Player> SaveLog;
     public static event Action InitializeData;
@@ -93,25 +93,27 @@ public class Data_Manager : MonoBehaviour
         timeHuntCurrent = endTime - timeHuntStart;
         _playerManager.TimeHuntTotal += timeHuntCurrent;
         _playerManager.HuntsTimeTotal[huntDifficulty] += timeHuntCurrent;
+        SaveLog?.Invoke(_playerManager);
         timeHuntStart = 0;
         timeHuntCurrent = 0;
-        Debug.Log("END HUNT " + huntDifficulty);
+        Debug.Log($"END HUNT {huntDifficulty} :" + _playerManager.HuntsTimeTotal[huntDifficulty]);
     }
 
     private void DataOfCoins(int bountyCoins, int rewardCoins)
     {
-        int i = huntDifficulty;
         if (rewardCoins > 0) 
         {
             tempRewardCoins += rewardCoins;
-            _playerManager.HuntsCoinsFromRewards[i] += rewardCoins;
+            _playerManager.HuntsCoinsFromRewards[0] += rewardCoins;
         }
 
         if(bountyCoins > 0)
         {
-            _playerManager.HuntsCoinsTotal[i] += (bountyCoins + tempRewardCoins);
+            _playerManager.HuntsCoinsTotal[1] += (bountyCoins + tempRewardCoins);
             tempRewardCoins = 0;
         }
+
+        SaveLog?.Invoke(_playerManager);
     }
 
     private void DataOfHuntsWinRate(bool wonRun)
@@ -122,12 +124,16 @@ public class Data_Manager : MonoBehaviour
         {
             _playerManager.HuntsCompleted[i] += 1;
         }
+
+        SaveLog?.Invoke(_playerManager);
     }
 
     private void DataOfRewards(PlayerStatsType rewardType)
     {
         int i = huntDifficulty;
         _playerManager.HuntsBuffsFromRewards[i, (int)rewardType] += 1;
+
+        SaveLog?.Invoke(_playerManager);
     }
 
     private void DataOfRoomsCompleted()
@@ -135,11 +141,15 @@ public class Data_Manager : MonoBehaviour
         int i = huntDifficulty;
         _playerManager.HuntsRoomsCompleted[i] += 1;
         Debug.Log("ROOM PASSED");
+
+        SaveLog?.Invoke(_playerManager);
     }
 
     private void DataOfHubUpgrades()
     {
         _playerManager.HubUpgrades += 1;
+
+        SaveLog?.Invoke(_playerManager);
     }
 
     private void DataOfInteractionsNPC(string name)
@@ -149,6 +159,8 @@ public class Data_Manager : MonoBehaviour
         else if(name == "Lorcan") { _playerManager.HubInteractions[1] += 1; Debug.Log("Lorcan" + _playerManager.HubInteractions[1]); }
         else if (name == "Burt") { _playerManager.HubInteractions[2] += 1; Debug.Log("Bert" + _playerManager.HubInteractions[2]); }
         else if(name == "Eamon") { _playerManager.HubInteractions[3] += 1; Debug.Log("Eamon" + _playerManager.HubInteractions[3]); }
+
+        SaveLog?.Invoke(_playerManager);
     }
 
     private void DataOfDifficulty(int huntDifficulty)

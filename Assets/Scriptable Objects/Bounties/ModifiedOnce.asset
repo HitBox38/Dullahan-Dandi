@@ -23,7 +23,7 @@ MonoBehaviour:
   bountyPredefinedModifiers: []
   bountyModifiers:
   - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
-  huntDifficulty: 2
+  huntDifficulty: 1
   huntLength: 7
   levels:
   - minAcceptableRoomLevel: 0

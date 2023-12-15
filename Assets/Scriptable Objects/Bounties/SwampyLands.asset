@@ -25,7 +25,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 862a24c36a430f74d94817a1b3a5e1e4, type: 2}
   bountyModifiers:
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
-  huntDifficulty: 2
+  huntDifficulty: 1
   huntLength: 8
   levels:
   - minAcceptableRoomLevel: 0
