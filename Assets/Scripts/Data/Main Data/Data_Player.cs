@@ -8,10 +8,9 @@ using UnityEngine;
 {
     public static event Action AddDataToClear;
     public static event Action ClearPlayerData;
+
     // General
-    
     private int logIndex; // player index, to keep player logs as different logs
-    //private Data_Player _playerData;
 
     // Time
     private float timeGameTotal; // Total time that the player was in game
@@ -44,10 +43,6 @@ using UnityEngine;
     public int[] HuntsCoinsTotal { get => huntsCoinsTotal; set => huntsCoinsTotal = value; }
     public int[] HubInteractions { get => hubInteractions; set => hubInteractions = value; }
     public int HubUpgrades { get => hubUpgrades; set => hubUpgrades = value; }
-    
-    //public Data_Player PlayerData { get => _playerData; set => _playerData = value; }
-
-
 //*******************************************************************
     public Data_Player()
     {
@@ -65,9 +60,6 @@ using UnityEngine;
 
         hubInteractions = new int[4];
         hubUpgrades = 0;
-
-        AddDataToClear?.Invoke();
-        ClearPlayerData?.Invoke();
     }
 
     public Data_Player(int logIndex, float timeGameTotal, float timeHuntTotal, float[] huntsTimeTotal, int[] huntsTried,
