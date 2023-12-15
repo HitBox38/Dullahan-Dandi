@@ -534,3 +534,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   reloadActiveImage: {fileID: 7473950708622728658}
   healthBarFill: {fileID: 2725423021237723565}
+  indicatorObjectiveLayers:
+    serializedVersion: 2
+    m_Bits: 132096
+  objectiveScannerSize: 25
+  maxNumberOfIndicators: 4
+  inidcatorPrefab: {fileID: 0}

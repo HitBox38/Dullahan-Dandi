@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Diagnostics;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,6 +8,12 @@ public class PlayerUIManager : MonoBehaviour
 {
     [SerializeField] private Image reloadActiveImage;
     [SerializeField] private Image healthBarFill;
+
+    [Header("Arrow Indicator of Objectives")]
+    [SerializeField] private LayerMask indicatorObjectiveLayers;
+    [SerializeField] private float objectiveScannerSize = 25;
+    [SerializeField] private int maxNumberOfIndicators = 4;
+    [SerializeField] private GameObject inidcatorPrefab;
 
     private Head _currentHead = null;
     private HeadAbilityBase _currentHeadAbilities = null;
@@ -46,7 +53,26 @@ public class PlayerUIManager : MonoBehaviour
     {
         if(_currentPlayerHealth) 
         {
+            // health UI
             healthBarFill.fillAmount = _currentPlayerHealth.PlayerHealth / _currentPlayerHealth.PlayerMaxHealth;
+            /*
+            // arrow indicator for objective
+            Collider[] objectives = Physics.OverlapSphere(_currentPlayerHealth.transform.position, objectiveScannerSize, indicatorObjectiveLayers);
+            if(objectives.Length > 0)
+            {
+                for(int i = 0; i < objectives.Length; i++)
+                {
+                    if(i > maxNumberOfIndicators) break;
+                    Collider objective = objectives[i];
+                    Vector3 dirToObjectiveFromPlayer = objective.transform.position - _currentPlayerHealth.transform.position;
+
+                }
+            }
+            if(objectives.Length < maxNumberOfIndicators)
+            {
+
+            }
+            */
         }
     }
 
@@ -83,7 +109,7 @@ public class PlayerUIManager : MonoBehaviour
         StartCoroutine(FillImageOverTime(_currentHeadAbilities.GetActiveReloaderTime, _currentHeadAbilities.AbilityLevel));
     }
 
-    IEnumerator FillImageOverTime(float activeAbilityReloadTime, int abilityLevel)
+    private IEnumerator FillImageOverTime(float activeAbilityReloadTime, int abilityLevel)
     {
         Stopwatch stopwatch = new();
         stopwatch.Start();

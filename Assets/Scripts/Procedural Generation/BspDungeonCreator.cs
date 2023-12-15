@@ -26,11 +26,13 @@ public class BspDungeonCreator : MonoBehaviour
     [SerializeField] private Vector3 wallSize;
     [SerializeField, Min(1)] private int wallsSpacing;
     [SerializeField] private Vector3 wallPositionNoiseRange, wallRotationNoiseRange, wallScaleNoiseRange, wallRenderingBoxSize;
-    [SerializeField, Range(.1f, 3)] private float wallNonRenderCameraSize = 1;
+    // [SerializeField, Range(.1f, 3)] private float wallNonRenderCameraSize = 1;
     [SerializeField] private GameObject wallColliderPrefab, doorPrefab;
     
     [SerializeField] private float horizontalWallOffset, horizontalDoorOffset;
     [SerializeField] private float verticalWallOffset, verticalDoorOffset;
+
+    private Camera unrenderWallsCamera;
     
     [Header("Rooms Functionality")]
     [SerializeField] private GameObject RoomControllerPrefab, corridorPrefab;
@@ -45,7 +47,6 @@ public class BspDungeonCreator : MonoBehaviour
 
     private Enemy currentBossToSpawn;
     private Plane[] prevPlanes;
-    private Camera expandedCamera;
 
     private void OnEnable()
     {
@@ -101,9 +102,9 @@ public class BspDungeonCreator : MonoBehaviour
         GameObject dungeonParent = new("Dungeon Parent");
         dungeonParent.transform.position = Vector3.zero;
 
-        expandedCamera = new GameObject("Expanded Camera").AddComponent<Camera>();
+        unrenderWallsCamera = Camera.main.transform.parent.GetChild(1).GetComponent<Camera>();
         RenderTexture rt = new(1, 1, 1, RenderTextureFormat.Default);
-        expandedCamera.targetTexture = rt;
+        unrenderWallsCamera.targetTexture = rt;
 
         for(int i = 0; i < listOfRooms.Count; i++)
         {
@@ -181,9 +182,9 @@ public class BspDungeonCreator : MonoBehaviour
                 prevPlanes = planes;
                 return;
             }
-            expandedCamera.CopyFrom(Camera.main);
-            expandedCamera.aspect = Camera.main.aspect * wallNonRenderCameraSize;
-            Plane[] expandedPlanes = GeometryUtility.CalculateFrustumPlanes(expandedCamera);
+            // unrenderWallsCamera.CopyFrom(Camera.main);
+            // unrenderWallsCamera.aspect = Camera.main.aspect * wallNonRenderCameraSize;
+            Plane[] expandedPlanes = GeometryUtility.CalculateFrustumPlanes(unrenderWallsCamera);
             // trees
             foreach (var matrix in wallUpperMatrices)
             {
