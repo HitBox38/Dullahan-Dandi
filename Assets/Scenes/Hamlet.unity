@@ -123,35 +123,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &67675270 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2041540783931613909, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
-  m_PrefabInstance: {fileID: 1065081574}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &67675288
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 67675270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 28bf4f8fc93831544a61d211a3583ddc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &67675296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 67675270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a420b64cdda79824087949fe13c630e8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &91957641
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -250,11 +221,6 @@ Transform:
   m_Father: {fileID: 409541242}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!20 &156764438 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 156764438, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
-  m_PrefabInstance: {fileID: 1938166919}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &170132625
 GameObject:
   m_ObjectHideFlags: 0
@@ -5935,10 +5901,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 143083841299105741, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
-      propertyPath: unrenderWallsCamera
-      value: 
-      objectReference: {fileID: 156764438}
     - target: {fileID: 2041540783931613909, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_Name
       value: GameManager

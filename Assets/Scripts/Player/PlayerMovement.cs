@@ -110,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isAttacking = true;
         //yield return new WaitForSeconds(attackWalkRecoveryTime);
-        yield return new WaitForSeconds(pAttack.GetComboAttackRecoveryTime - .1f);
+        yield return new WaitForSeconds(pAttack.GetComboAttackRecoveryTime);
         isAttacking = false;
     }
 

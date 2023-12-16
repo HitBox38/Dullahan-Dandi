@@ -48,7 +48,7 @@ public class DialogNPC : MonoBehaviour
 
     private void LoadDataToNPC(DialogsData data)
     {
-        if (_currentNode != null) return;
+        if (_currentNode != null || data == null) return;
         if (data.allPlayerChoices != null)
         {
             foreach (PlayerChoicesData choicesData in data.allPlayerChoices)

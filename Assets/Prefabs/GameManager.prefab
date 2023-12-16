@@ -273,6 +273,8 @@ GameObject:
   - component: {fileID: 143083841299105741}
   - component: {fileID: 3258736429886432120}
   - component: {fileID: 1043325578}
+  - component: {fileID: 67675288}
+  - component: {fileID: 67675296}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -406,7 +408,6 @@ MonoBehaviour:
   wallRotationNoiseRange: {x: 10, y: 3, z: 10}
   wallScaleNoiseRange: {x: 0.25, y: 0.25, z: 0.25}
   wallRenderingBoxSize: {x: 3, y: 10, z: 3}
-  wallNonRenderCameraSize: 0.1
   wallColliderPrefab: {fileID: 2218054757766664204, guid: 179dfce690225e1408d513ae22fbc501, type: 3}
   doorPrefab: {fileID: 7213236087411273340, guid: 473aec006560c804898b90ed2091d1b6, type: 3}
   horizontalWallOffset: 0.52
@@ -485,6 +486,32 @@ MonoBehaviour:
   playerSettings:
     attackAtCursor: 1
     dashAtCursor: 0
+    masterVolume: 0.7
+--- !u!114 &67675288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28bf4f8fc93831544a61d211a3583ddc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &67675296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a420b64cdda79824087949fe13c630e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  huntDifficulty: 0
 --- !u!1 &3955079454858992395
 GameObject:
   m_ObjectHideFlags: 0

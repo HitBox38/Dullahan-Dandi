@@ -4,6 +4,7 @@ using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 using System;
+using System.Linq;
 
 [System.Serializable]
 public class DialogsData
@@ -167,7 +168,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private void BetweenScenesLoader(int index)
     {
-        if(index == 0 && firstLogin) 
+        if(index == 0 && firstLogin)
         {
             firstLogin = false;
             return;
@@ -177,7 +178,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private IEnumerator LoadedNewSceneDataLoaderDelayed()
     {
-        yield return new WaitForSeconds(.05f);
+        yield return new WaitForEndOfFrame();
         Debug.Log("Loading Data between scenes");
         OnGameLoadedNewSceneData?.Invoke(savedPlayerData);
         OnGameLoadedNewSceneDialogs?.Invoke(savedDialogsData);
@@ -236,7 +237,7 @@ public class PlayerDataManager : MonoBehaviour
 
     private void InitializeSaveDataFile()
     {
-        savedPlayerData = new(loginCounter);
+        savedPlayerData = new(0);
         string dataToSave = JsonConvert.SerializeObject(savedPlayerData);
         dataToSave = DecryptionConverterData(dataToSave);
         File.WriteAllText(pathToDataFile, dataToSave);
@@ -288,27 +289,31 @@ public class PlayerDataManager : MonoBehaviour
 
     private void AddNpcDataToSave()
     {
-        List<PlayerChoicesData> toAdd = GetAllChoices();
-        for(int i = 0; i < toAdd.Count; i++)
+        List<PlayerChoicesData> newChoices = GetAllChoices();
+        Dictionary<string, PlayerChoicesData> existingChoicesMap = new();
+        // Populate the dictionary with existing choices for fast access
+        foreach (var choice in savedDialogsData.allPlayerChoices)
         {
-            PlayerChoicesData newChoiceData = toAdd[i];
-            for (int j = 0; j < savedDialogsData.allPlayerChoices.Count; j++)
+            existingChoicesMap[choice.NpcName] = choice;
+        }
+        foreach (var newChoice in newChoices)
+        {
+            // Update existing choice if NPC names match and the data is different
+            if (existingChoicesMap.TryGetValue(newChoice.NpcName, out var existingChoice))
             {
-                PlayerChoicesData oldChoiceData = savedDialogsData.allPlayerChoices[j];
-                if(newChoiceData.NpcName == oldChoiceData.NpcName)
+                if (!newChoice.Equals(existingChoice))
                 {
-                    if(newChoiceData != oldChoiceData)
-                    {
-                        savedDialogsData.allPlayerChoices[j] = newChoiceData;
-                    }
+                    existingChoicesMap[newChoice.NpcName] = newChoice;
                 }
             }
-            if(savedDialogsData.allPlayerChoices.Contains(newChoiceData))
+            else
             {
-                toAdd.Remove(newChoiceData);
+                // Add new choice if it doesn't exist
+                existingChoicesMap[newChoice.NpcName] = newChoice;
             }
         }
-        savedDialogsData.allPlayerChoices.AddRange(toAdd);
+        // Convert the dictionary back to a list
+        savedDialogsData.allPlayerChoices = existingChoicesMap.Values.ToList();
         SaveDialogs();
     }
 
