@@ -116,8 +116,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthBarFill: {fileID: 8236597178495582868}
   healthStat:
-    statValue: 50
-    statMaxValue: 50
+    statValue: 150
+    statMaxValue: 150
     statType: 0
     activeModifiers: []
   speedStat:
