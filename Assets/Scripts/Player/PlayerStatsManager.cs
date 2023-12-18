@@ -437,17 +437,21 @@ public class PlayerStatsManager : MonoBehaviour
             stat.MultiplicativeModifier = 1;
             if(stat.activeModifiers.Count > 0)
             {
-                foreach(PlayerStatModifier modifier in stat.activeModifiers)
+                foreach (PlayerStatModifier modifier in stat.activeModifiers)
                 {
-                    if(modifier.modifierStatType == stat.statType)
+                    if (modifier.modifierStatType == stat.statType)
                     {
-                        if(modifier.modifierType == StatModifierType.buffModifiers || modifier.modifierType == StatModifierType.HeadsModifiers || modifier.modifierType == StatModifierType.RewardModifers)
+                        switch (modifier.modifierType)
                         {
-                            stat.AdditiveModifier += modifier.modifierValue;
-                        }
-                        else if(modifier.modifierType == StatModifierType.BountyModifiers)
-                        {
-                            stat.MultiplicativeModifier *= modifier.modifierValue;
+                            case StatModifierType.buffModifiers:
+                            case StatModifierType.HeadsModifiers:
+                            case StatModifierType.RewardModifers:
+                                stat.AdditiveModifier += modifier.modifierValue;
+                                break;
+
+                            case StatModifierType.BountyModifiers:
+                                stat.MultiplicativeModifier *= modifier.modifierValue;
+                                break;
                         }
                     }
                 }
