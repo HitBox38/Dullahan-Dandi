@@ -12,18 +12,20 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float screenShakeDuration = 1;
     [SerializeField] private float screenShakeVibration = 10;
     [SerializeField] private int screenShakeRandomness = 90;
+    private Camera cam;
+
+    /*
     [Header("See Through Objects")]
     [SerializeField] private float blankRadius = 2.5f;
     [SerializeField] private float fadeRadius = 4f;
     [SerializeField] private LayerMask seeThroughLayer;
     [SerializeField] private float seeThroughDetectRadius = 2.5f;
 
-    private Camera cam;
 
-    private List<GameObject> lastChangedObjects = new();
+    // private List<GameObject> lastChangedObjects = new();
 
     const int maxColliders = 4; // Maximum number of colliders to expect
-
+*/
     private void OnEnable()
     {
         if(!target) 
@@ -47,7 +49,7 @@ public class CameraFollow : MonoBehaviour
             // transform.DOMove(target.transform.position + offset, speed * Time.deltaTime); ?? laggy
         }
     }
-
+/*
     private void Update()
     {
         if(!target) return;
@@ -195,7 +197,7 @@ public class CameraFollow : MonoBehaviour
         point = Vector3.zero;
         return false;
     }
-
+*/
     private void ShakeScreen()
     {
         cam.DOShakePosition(screenShakeDuration, screenShakeVibration, screenShakeRandomness);

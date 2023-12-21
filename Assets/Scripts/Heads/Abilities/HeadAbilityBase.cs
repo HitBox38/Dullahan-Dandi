@@ -24,6 +24,7 @@ public class HeadAbilityBase : MonoBehaviour
     public static event Action<List<PlayerStatsType>, float> OnPassiveEffect;
     public static event Action OnPassiveRevoked;
     public static event Action OnHeadUsed;
+    public static event Action<string> OnHeadSound;
 
     [Header("Ablity Properties")]
     [SerializeField] protected int upgradeCost;
@@ -144,6 +145,11 @@ public class HeadAbilityBase : MonoBehaviour
     protected virtual void PassiveAbility(bool activatePassive)
     {
         
+    }
+
+    protected void MakeSound(string str)
+    {
+        OnHeadSound?.Invoke(str);
     }
 
     protected IEnumerator ReloadActiveAbility(bool releasedButton)

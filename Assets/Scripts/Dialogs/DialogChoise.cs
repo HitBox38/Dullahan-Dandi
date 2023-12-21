@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using TMPro;
+using UnityEngine.UI;
 
 public class DialogChoise : MonoBehaviour
 {
@@ -23,5 +24,6 @@ public class DialogChoise : MonoBehaviour
     public void MarkOutChoice()
     {
         buttonText.fontStyle = FontStyles.Strikethrough;
+        GetComponent<Button>().enabled = false;
     }
 }

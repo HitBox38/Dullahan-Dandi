@@ -31,6 +31,7 @@ public class StatueAblities : HeadAbilityBase
     private bool isThrown = false;
     private float playerDamageStat = 0;
     private Coroutine returnCoroutine;
+    private Coroutine aimSoundCoroutine;
 
     private void OnEnable()
     {
@@ -107,6 +108,8 @@ public class StatueAblities : HeadAbilityBase
                 pointerArrowImageParent.gameObject.SetActive(true);
             }
 
+            aimSoundCoroutine??= StartCoroutine(AimSound());
+            
             //Vector3 start = playerTransform.position;
             Vector3 dirToThrow = _lookingInput;
             dirToThrow.y = 0;
@@ -131,6 +134,12 @@ public class StatueAblities : HeadAbilityBase
             transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
             isThrown = false;
         }
+    }
+
+    private IEnumerator AimSound()
+    {
+        MakeSound("StoneAimAssist");
+        yield return new WaitForSeconds(1.656f);
     }
 
     protected override void PassiveAbility(bool activatePassive)
@@ -162,11 +171,13 @@ public class StatueAblities : HeadAbilityBase
             // damage the enemy
             Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
             OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat * .1f * rb.velocity.magnitude, impact.normalized * 5, playerTransform);
+            MakeSound("StoneImpact");
         }
         else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
         {
             // start return to player
             returnCoroutine ??= StartCoroutine(ReturnToPlayer());
+            MakeSound("StoneImpact");
         }
     }
 
@@ -174,6 +185,7 @@ public class StatueAblities : HeadAbilityBase
     {
         yield return new WaitForSeconds(activeGrowTimeMultiplier / 2);
         rb.velocity = Physics.gravity * -0.75f;
+        MakeSound("StoneReturn");
         yield return new WaitForSeconds(activeGrowTimeMultiplier / 2);
         rb.DOLookAt((playerTransform.position - transform.position).normalized, activeGrowTimeMultiplier / 2);
         yield return new WaitForSeconds(activeGrowTimeMultiplier / 2);

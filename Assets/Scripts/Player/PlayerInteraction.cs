@@ -8,6 +8,8 @@ public class PlayerInteraction : MonoBehaviour
     public static event Action<bool> OnPlayerInteractWithBountyBoard;
     public static event Action<bool> OnPlayerInteractWithHeadStorage;
     public static event Action<bool> OnPlayerInteractWithRoomReward;
+    public static event Action OnPlayerInteractWithPortal;
+
 
     [Header("Interaction Detector")]
     [SerializeField] private float interactionDetectorRadius = 2.5f;
@@ -56,6 +58,11 @@ public class PlayerInteraction : MonoBehaviour
                 else if (interactScanner[0].gameObject.TryGetComponent<Reward>(out _))
                 {
                     OnPlayerInteractWithRoomReward?.Invoke(true);
+                    ToggleDialogHUD(false);
+                }
+                else if (interactScanner[0].gameObject.TryGetComponent<RunesPortal>(out _))
+                {
+                    OnPlayerInteractWithPortal?.Invoke();
                     ToggleDialogHUD(false);
                 }
             }

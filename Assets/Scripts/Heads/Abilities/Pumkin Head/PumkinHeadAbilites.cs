@@ -73,6 +73,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
         transform.SetParent(null);
         abilityCollider.SetActive(true);
         abilityCollider.transform.DOScale(maxColliderRadius, vinesActiveTime);
+        MakeSound("PumkinActivation");
         // abilityCollider.transform.DOScaleZ(maxColliderRadius, vinesActiveTime);
         Collider[] enemiesCollided = Physics.OverlapSphere(abilityCollider.transform.position, maxColliderRadius + .15f, enemiesLayer);
         if(enemiesCollided.Length > 0)
@@ -81,6 +82,7 @@ public class PumkinHeadAbilites : HeadAbilityBase
             {
                 Vector3 impactDir = c.transform.position - abilityCollider.transform.position;
                 OnPumkinHit?.Invoke(c.GetComponent<Enemy>(), impactDir.normalized * 5);
+                MakeSound("PumkinHit");
             }
         }
         yield return new WaitForSeconds(activeTime);

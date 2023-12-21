@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3361456059816568701}
   - component: {fileID: 4218151656869689175}
   m_Layer: 0
-  m_Name: IndicatorNumber
+  m_Name: IndicatorNumberEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4278190282
-  m_fontColor: {r: 0.7924528, g: 0, b: 0, a: 1}
+  m_fontColor: {r: 0.9245283, g: 0.9223817, b: 0.19769777, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

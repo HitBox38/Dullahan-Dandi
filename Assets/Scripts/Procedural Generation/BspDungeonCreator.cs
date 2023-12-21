@@ -21,8 +21,9 @@ public class BspDungeonCreator : MonoBehaviour
     [Header("Rooms Visuality")]
     [SerializeField] private Material floorMaterial;
 
-    [SerializeField] private Mesh wallMesh, wallLowerMesh;
-    [SerializeField] private Material wallMaterial, wallLowerMaterial;
+    //[SerializeField] private Mesh wallMesh, wallLowerMesh;
+    //[SerializeField] private Material wallMaterial, wallLowerMaterial;
+    [SerializeField] private GameObject treeWallPrefab;
     [SerializeField] private Vector3 wallSize;
     [SerializeField, Min(1)] private int wallsSpacing;
     [SerializeField] private Vector3 wallPositionNoiseRange, wallRotationNoiseRange, wallScaleNoiseRange, wallRenderingBoxSize;
@@ -31,28 +32,28 @@ public class BspDungeonCreator : MonoBehaviour
     
     [SerializeField] private float horizontalWallOffset, horizontalDoorOffset;
     [SerializeField] private float verticalWallOffset, verticalDoorOffset;
-
-    private Camera unrenderWallsCamera;
+    [SerializeField] private LayerMask treeModelsLayer;
+    // private Camera unrenderWallsCamera;
     
     [Header("Rooms Functionality")]
     [SerializeField] private GameObject RoomControllerPrefab, corridorPrefab;
     
     private List<PossibleExteriorPoint> possibleVerticalDoorPos, possibleHorizontalDoorPos, possibleVerticalWallPos, possibleHorizontalWallPos; 
 
-    private List<Matrix4x4> wallUpperMatrices, wallLowerMatrices, wallUpperMatricesRenderable, wallLowerMatricesRenderable;
-    private RenderParams wallRenderParamsN, wallLowerRenderParamsN;
+    // private List<Matrix4x4> wallUpperMatrices, wallLowerMatrices, wallUpperMatricesRenderable, wallLowerMatricesRenderable;
+    // private RenderParams wallRenderParamsN, wallLowerRenderParamsN;
 
     private List<Room> roomList;
     private List<BspNode> bspRoomNodeList;
 
     private Enemy currentBossToSpawn;
-    private Plane[] prevPlanes;
+    //private Plane[] prevPlanes;
 
     private void OnEnable()
     {
         RunsManager.OnCallGeneration += CreateDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
-        SceneController.OnSceneMove += ResetWalls;
+        // SceneController.OnSceneMove += ResetWalls;
         RunsManager.OnUpdateBoss += ChangeBoss;
     }
 
@@ -60,15 +61,15 @@ public class BspDungeonCreator : MonoBehaviour
     {
         RunsManager.OnCallGeneration -= CreateDungeon;
         RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
-        SceneController.OnSceneMove -= ResetWalls;
+        // SceneController.OnSceneMove -= ResetWalls;
         RunsManager.OnUpdateBoss -= ChangeBoss;
     }
-
-    private void ResetWalls(int obj)
-    {
-        wallUpperMatrices = null;
-        wallLowerMatrices = null;
-    }
+    
+    // private void ResetWalls(int obj)
+    // {
+    //     wallUpperMatrices = null;
+    //     wallLowerMatrices = null;
+    // }
 
     private void ChangeBoss(Enemy boss)
     {
@@ -102,18 +103,15 @@ public class BspDungeonCreator : MonoBehaviour
         GameObject dungeonParent = new("Dungeon Parent");
         dungeonParent.transform.position = Vector3.zero;
 
-        unrenderWallsCamera = Camera.main.transform.parent.GetChild(1).GetComponent<Camera>();
-        RenderTexture rt = new(1, 1, 1, RenderTextureFormat.Default);
-        unrenderWallsCamera.targetTexture = rt;
+        // unrenderWallsCamera = Camera.main.transform.parent.GetChild(1).GetComponent<Camera>();
+        // RenderTexture rt = new(1, 1, 1, RenderTextureFormat.Default);
+        // unrenderWallsCamera.targetTexture = rt;
 
         for(int i = 0; i < listOfRooms.Count; i++)
         {
             int roomIndex = listOfRooms[i].TreeLayerIndex;
             GameObject newRoom;
             bool isCorridor;
-            //
-            // TODO: Make the Room Script take the BspNode room and process it to make the game work
-            //
             Vector2 centerOfRoom = listOfRooms[i].ToRectInt().center;
             if(roomIndex != 0)
             {
@@ -162,73 +160,74 @@ public class BspDungeonCreator : MonoBehaviour
         OnBspGenerationDone?.Invoke();
     }
 
-    private void Update()
-    {
-        RenderWalls();
-    }
-
-    private void RenderWalls()
-    {
-        if(wallUpperMatrices != null && wallLowerMatrices != null)
+    /*
+        private void Update()
         {
-            if(wallUpperMatricesRenderable.Count > 0 && wallLowerMatricesRenderable.Count > 0)
-            {
-                Graphics.RenderMeshInstanced(wallRenderParamsN, wallMesh, 0, wallUpperMatricesRenderable.ToArray(), wallUpperMatricesRenderable.Count);
-                Graphics.RenderMeshInstanced(wallLowerRenderParamsN, wallLowerMesh, 0, wallLowerMatricesRenderable.ToArray(), wallLowerMatricesRenderable.Count);
-            }
-            Plane[] planes = GeometryUtility.CalculateFrustumPlanes(Camera.main);
-            if(planes.Equals(prevPlanes)) 
-            {
-                prevPlanes = planes;
-                return;
-            }
-            // unrenderWallsCamera.CopyFrom(Camera.main);
-            // unrenderWallsCamera.aspect = Camera.main.aspect * wallNonRenderCameraSize;
-            Plane[] expandedPlanes = GeometryUtility.CalculateFrustumPlanes(unrenderWallsCamera);
-            // trees
-            foreach (var matrix in wallUpperMatrices)
-            {
-                Bounds bounds = new(matrix.GetColumn(3), wallRenderingBoxSize);
-
-                if (GeometryUtility.TestPlanesAABB(planes, bounds) && 
-                !wallUpperMatricesRenderable.Contains(matrix) && 
-                !GeometryUtility.TestPlanesAABB(expandedPlanes, bounds))
-                {
-                    wallUpperMatricesRenderable.Add(matrix);
-                }
-                else if(wallUpperMatricesRenderable.Contains(matrix) && 
-                (!GeometryUtility.TestPlanesAABB(planes, bounds) || GeometryUtility.TestPlanesAABB(expandedPlanes, bounds)))
-                {
-                    wallUpperMatricesRenderable.Remove(matrix);
-                }
-            }
-            // bushes
-            foreach (var matrix in wallLowerMatrices)
-            {
-                Bounds bounds = new(matrix.GetColumn(3), wallRenderingBoxSize);
-
-                if (GeometryUtility.TestPlanesAABB(planes, bounds) && !wallLowerMatricesRenderable.Contains(matrix))
-                {
-                    wallLowerMatricesRenderable.Add(matrix);
-                }
-                else if(wallLowerMatricesRenderable.Contains(matrix) && !GeometryUtility.TestPlanesAABB(planes, bounds))
-                {
-                    wallLowerMatricesRenderable.Remove(matrix);
-                }
-            }
-            prevPlanes = planes;
+            RenderWalls();
         }
-    }
 
+        private void RenderWalls()
+        {
+            if(wallUpperMatrices != null && wallLowerMatrices != null)
+            {
+                if(wallUpperMatricesRenderable.Count > 0 && wallLowerMatricesRenderable.Count > 0)
+                {
+                    Graphics.RenderMeshInstanced(wallRenderParamsN, wallMesh, 0, wallUpperMatricesRenderable.ToArray(), wallUpperMatricesRenderable.Count);
+                    Graphics.RenderMeshInstanced(wallLowerRenderParamsN, wallLowerMesh, 0, wallLowerMatricesRenderable.ToArray(), wallLowerMatricesRenderable.Count);
+                }
+                Plane[] planes = GeometryUtility.CalculateFrustumPlanes(Camera.main);
+                if(planes.Equals(prevPlanes)) 
+                {
+                    prevPlanes = planes;
+                    return;
+                }
+                // unrenderWallsCamera.CopyFrom(Camera.main);
+                // unrenderWallsCamera.aspect = Camera.main.aspect * wallNonRenderCameraSize;
+                Plane[] expandedPlanes = GeometryUtility.CalculateFrustumPlanes(unrenderWallsCamera);
+                // trees
+                foreach (var matrix in wallUpperMatrices)
+                {
+                    Bounds bounds = new(matrix.GetColumn(3), wallRenderingBoxSize);
+
+                    if (GeometryUtility.TestPlanesAABB(planes, bounds) && 
+                    !wallUpperMatricesRenderable.Contains(matrix) && 
+                    !GeometryUtility.TestPlanesAABB(expandedPlanes, bounds))
+                    {
+                        wallUpperMatricesRenderable.Add(matrix);
+                    }
+                    else if(wallUpperMatricesRenderable.Contains(matrix) && 
+                    (!GeometryUtility.TestPlanesAABB(planes, bounds) || GeometryUtility.TestPlanesAABB(expandedPlanes, bounds)))
+                    {
+                        wallUpperMatricesRenderable.Remove(matrix);
+                    }
+                }
+                // bushes
+                foreach (var matrix in wallLowerMatrices)
+                {
+                    Bounds bounds = new(matrix.GetColumn(3), wallRenderingBoxSize);
+
+                    if (GeometryUtility.TestPlanesAABB(planes, bounds) && !wallLowerMatricesRenderable.Contains(matrix))
+                    {
+                        wallLowerMatricesRenderable.Add(matrix);
+                    }
+                    else if(wallLowerMatricesRenderable.Contains(matrix) && !GeometryUtility.TestPlanesAABB(planes, bounds))
+                    {
+                        wallLowerMatricesRenderable.Remove(matrix);
+                    }
+                }
+                prevPlanes = planes;
+            }
+        }
+    */
     private void CreateWalls()
     {
-        wallUpperMatrices = new();
-        wallUpperMatricesRenderable = new();
-        wallLowerMatrices = new();
-        wallLowerMatricesRenderable = new();
-        wallRenderParamsN = new(wallMaterial);
-        wallLowerRenderParamsN = new(wallLowerMaterial);
-
+        //wallUpperMatrices = new();
+        //wallUpperMatricesRenderable = new();
+        //wallLowerMatrices = new();
+        //wallLowerMatricesRenderable = new();
+        //wallRenderParamsN = new(wallMaterial);
+        //wallLowerRenderParamsN = new(wallLowerMaterial);
+        
         foreach(PossibleExteriorPoint wallPos in possibleHorizontalWallPos.FilterPositions(wallsSpacing))
         {
             if(wallPos.ParentRoom.TryGetComponent<Corridor>(out _))
@@ -252,9 +251,13 @@ public class BspDungeonCreator : MonoBehaviour
                                 UnityEngine.Random.Range(-wallScaleNoiseRange.y, wallScaleNoiseRange.y),
                                 UnityEngine.Random.Range(-wallScaleNoiseRange.z, wallScaleNoiseRange.z));
 
-            Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
-            wallUpperMatrices.Add(mat);
-            wallLowerMatrices.Add(Matrix4x4.TRS(t, r, s / 4));
+            //Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
+            //wallUpperMatrices.Add(mat);
+            //wallLowerMatrices.Add(Matrix4x4.TRS(t, r, s / 4));
+            GameObject tree = Instantiate(treeWallPrefab, t, r, wallPos.ParentRoom.transform);
+            tree.transform.localScale = s;
+            Renderer treeRenderer = tree.GetComponent<Renderer>();
+            treeRenderer.allowOcclusionWhenDynamic = true;
         }
 
         foreach(PossibleExteriorPoint wallPos in possibleVerticalWallPos.FilterPositions(wallsSpacing))
@@ -279,9 +282,13 @@ public class BspDungeonCreator : MonoBehaviour
                                 UnityEngine.Random.Range(-wallScaleNoiseRange.y, wallScaleNoiseRange.y),
                                 UnityEngine.Random.Range(-wallScaleNoiseRange.z, wallScaleNoiseRange.z));
 
-            Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
-            wallUpperMatrices.Add(mat);
-            wallLowerMatrices.Add(Matrix4x4.TRS(t, r, s / 4));
+            //Matrix4x4 mat = Matrix4x4.TRS(t, r, s);
+            //wallUpperMatrices.Add(mat);
+            //wallLowerMatrices.Add(Matrix4x4.TRS(t, r, s / 4));
+            GameObject tree = Instantiate(treeWallPrefab, t, r, wallPos.ParentRoom.transform);
+            tree.transform.localScale = s;
+            Renderer treeRenderer = tree.GetComponent<Renderer>();
+            treeRenderer.allowOcclusionWhenDynamic = true;
         }
     }
 
