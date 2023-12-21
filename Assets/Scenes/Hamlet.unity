@@ -116872,7 +116872,7 @@ Light:
   serializedVersion: 10
   m_Type: 1
   m_Shape: 0
-  m_Color: {r: 0.44335303, g: 0.3224012, b: 0.5943396, a: 1}
+  m_Color: {r: 0.9251977, g: 0.68553454, b: 1, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
