@@ -40,7 +40,8 @@ public class SceneController : MonoBehaviour
     private void OnEnable()
     {
         SceneManager.activeSceneChanged += SceneMoved;
-        BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
+        //BountyBoardUI.OnPlayerChooseBounty += MoveToBattleScene;
+        RunesPortal.OnPlayerEnterPortal += MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet += MoveToHamletScene;
         PlayerDataManager.OnGameLoadedPlayerData += LoadSceneCounter;
         
@@ -49,7 +50,8 @@ public class SceneController : MonoBehaviour
     private void OnDisable()
     {
         SceneManager.activeSceneChanged -= SceneMoved;
-        BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
+        //BountyBoardUI.OnPlayerChooseBounty -= MoveToBattleScene;
+        RunesPortal.OnPlayerEnterPortal -= MoveToBattleScene;
         GameRunsMenu.OnPlayerClickReturnToHamlet -= MoveToHamletScene;
         PlayerDataManager.OnGameLoadedPlayerData -= LoadSceneCounter;
     }

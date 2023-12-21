@@ -33,12 +33,12 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 _movementInput = Vector3.zero;
     private Vector3 _lookingInput = Vector3.zero;
     private int _dashAmount = 0;
-    private bool isGrounded = false;
+    // private bool isGrounded = false;
     private bool isAttacking = false;
     public bool IsDashing {get; private set;} = false;
     private float speed = 5f;
     private bool dashAtCursor = false;
-    private Vector3 positionBeforeFall = Vector3.zero;
+    // private Vector3 positionBeforeFall = Vector3.zero;
 
     private Coroutine isAttackingCoroutine;
 
@@ -110,7 +110,7 @@ public class PlayerMovement : MonoBehaviour
     {
         isAttacking = true;
         //yield return new WaitForSeconds(attackWalkRecoveryTime);
-        yield return new WaitForSeconds(pAttack.GetComboAttackRecoveryTime - .1f);
+        yield return new WaitForSeconds(pAttack.GetComboAttackRecoveryTime);
         isAttacking = false;
     }
 
@@ -136,35 +136,38 @@ public class PlayerMovement : MonoBehaviour
             transform.DORotateQuaternion(rot, turnDuration);
         }
         // check if there is a ground beneath
-        if(!Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y  * 1.1f, groundLayer) && isGrounded)
-        {
-            isGrounded = false;
-        }
-        else if (Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.1f, groundLayer) && !isGrounded)
-        {
-            isGrounded = true;
-        }
+        // if(!Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y  * 1.1f, groundLayer) && isGrounded)
+        // {
+        // isGrounded = false;
+        // }
+        // if (Physics.Raycast(transform.position, Vector3.down, col.bounds.extents.y * 1.1f, groundLayer) && !isGrounded)
+        // {
+        //     isGrounded = true;
+        // }
 
-        if(!isGrounded)
-        {
-            if(transform.position.y < minYFallingOutOfMap)
-            {
-                transform.position = positionBeforeFall;
-                OnPlayerFallOutOfMap?.Invoke(fallingOutOfMapDamage, Vector3.up * 10);
-            }
-        }
-        else
-        {
-            positionBeforeFall = transform.position;
-        }
+        // if(!isGrounded)
+        // {
+        //     if(transform.position.y < minYFallingOutOfMap)
+        //     {
+        //         transform.position = positionBeforeFall;
+        //         OnPlayerFallOutOfMap?.Invoke(fallingOutOfMapDamage, Vector3.up * 10);
+        //     }
+        // }
+        // else
+        // {
+        //     positionBeforeFall = transform.position;
+        // }
     }
 
     private void FixedUpdate() 
     {
+        if(!IsDashing)
+        {
+            if(!isAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
+            else rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward / attackMoveSpeedDivider;
+            if(_movementInput.magnitude == 0) rb.velocity = Vector3.zero;
+        }
         //rb.MovePosition(transform.position + transform.forward * _input.normalized.magnitude * speed * Time.deltaTime);
-        if(isGrounded && !IsDashing && !isAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward;// + Physics.gravity;
-        else if(isGrounded && !IsDashing && isAttacking) rb.velocity = _movementInput.normalized.magnitude * speed * transform.forward / attackMoveSpeedDivider;
-        else if(isGrounded) rb.velocity = Vector3.zero;
     }
 
     private IEnumerator Dash() 

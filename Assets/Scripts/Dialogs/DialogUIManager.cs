@@ -40,7 +40,7 @@ public class DialogUIManager : MonoBehaviour
 
     private void SendChoice(Choice choice)
     {
-        if (_currentNpc != null && !textTweener.IsPlaying())
+        if (_currentNpc != null && ( textTweener == null || !textTweener.IsPlaying()))
         {
             _currentNpc.PlayerChoose(choice);
             RefreshUI();
@@ -73,7 +73,7 @@ public class DialogUIManager : MonoBehaviour
             GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
             choiseButton.GetComponent<DialogChoise>().SetChoice(choice);
             // Visualize the option not available
-            if (_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.affectionRequired)
+            if (_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.affectionRequired || DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.passed)
             {
                 choiseButton.GetComponent<DialogChoise>().MarkOutChoice();
             }

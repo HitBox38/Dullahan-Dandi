@@ -273,6 +273,8 @@ GameObject:
   - component: {fileID: 143083841299105741}
   - component: {fileID: 3258736429886432120}
   - component: {fileID: 1043325578}
+  - component: {fileID: 67675288}
+  - component: {fileID: 67675296}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameController
@@ -396,23 +398,22 @@ MonoBehaviour:
   roomOffset: 1
   corriderWidth: 6
   floorMaterial: {fileID: 2100000, guid: 928d0f53a7cf9214eb87c7696c357a48, type: 2}
-  wallMesh: {fileID: 4300000, guid: 0ddb82da3485fac4dbfe187acb70a610, type: 3}
-  wallLowerMesh: {fileID: 4300000, guid: d2821924b86cff5439f12b0289585dbf, type: 3}
-  wallMaterial: {fileID: 2100000, guid: d945c681c4504df439962c1a6f33d8af, type: 2}
-  wallLowerMaterial: {fileID: 2100000, guid: fe3e3b8ebc1a32647b48b7ea88f534a8, type: 2}
+  treeWallPrefab: {fileID: 185286, guid: e21f848ba16ae4b44a5999ef065bb82d, type: 3}
   wallSize: {x: 3, y: 10, z: 2}
   wallsSpacing: 2
   wallPositionNoiseRange: {x: 0.25, y: 0.05, z: 0.25}
   wallRotationNoiseRange: {x: 10, y: 3, z: 10}
   wallScaleNoiseRange: {x: 0.25, y: 0.25, z: 0.25}
   wallRenderingBoxSize: {x: 3, y: 10, z: 3}
-  wallNonRenderCameraSize: 0.1
   wallColliderPrefab: {fileID: 2218054757766664204, guid: 179dfce690225e1408d513ae22fbc501, type: 3}
   doorPrefab: {fileID: 7213236087411273340, guid: 473aec006560c804898b90ed2091d1b6, type: 3}
   horizontalWallOffset: 0.52
   horizontalDoorOffset: 0.52
   verticalWallOffset: 0.52
   verticalDoorOffset: 0.52
+  treeModelsLayer:
+    serializedVersion: 2
+    m_Bits: 0
   RoomControllerPrefab: {fileID: 3766766309262921429, guid: c26449d6487ba874eb333a2756bace86, type: 3}
   corridorPrefab: {fileID: 8772888392385538110, guid: 29a263ba350291c4d9c403765ee8d680, type: 3}
 --- !u!114 &3258736429886432120
@@ -470,6 +471,54 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - name: PumkinActivation
+    clip: {fileID: 8300000, guid: 04026f47339e6dc43912d5dfb88b0964, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: PumkinHit
+    clip: {fileID: 8300000, guid: 37f64e7cffc21f54b9463c34f8eaf027, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: SkullActivation
+    clip: {fileID: 8300000, guid: 14803c4adc1646d428a65026117f974a, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: SkullHit
+    clip: {fileID: 8300000, guid: 8edf8c32b7af4a540997de22b378c9bb, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: StoneAimAssist
+    clip: {fileID: 8300000, guid: 684ef7406c919054b8df17cff8fa6658, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: StoneFly
+    clip: {fileID: 8300000, guid: 0f9eaf020babe7942bef24bf2dadd784, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: StoneImpact
+    clip: {fileID: 8300000, guid: 3d8860a85c05c9545814066f15128840, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: StoneReturn
+    clip: {fileID: 8300000, guid: 8c05dea722d46ed459a71e3c12066d85, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
 --- !u!114 &1043325578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,6 +534,32 @@ MonoBehaviour:
   playerSettings:
     attackAtCursor: 1
     dashAtCursor: 0
+    masterVolume: 0.4
+--- !u!114 &67675288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28bf4f8fc93831544a61d211a3583ddc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &67675296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041540783931613909}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a420b64cdda79824087949fe13c630e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  huntDifficulty: 0
 --- !u!1 &3955079454858992395
 GameObject:
   m_ObjectHideFlags: 0

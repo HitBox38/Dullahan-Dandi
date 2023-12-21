@@ -12,6 +12,14 @@ Shader "Custom/SeeThrough"
         Tags { "RenderType"="Transparent" "Queue"="Transparent" }
         LOD 100
         Blend SrcAlpha OneMinusSrcAlpha // Enable transparency
+
+        // Stencil setup
+        Stencil {
+            Ref 1
+            Comp notequal
+            Pass keep
+        }
+
         Pass
         {
             CGPROGRAM
@@ -37,6 +45,7 @@ Shader "Custom/SeeThrough"
             };
 
             sampler2D _MainTex;
+            sampler2D _ShadowMap;
             float4 _MainTex_ST;
             float _Radius;
             float4 _Position;
@@ -56,6 +65,7 @@ Shader "Custom/SeeThrough"
             {
                 // sample the texture
                 fixed4 col = tex2D(_MainTex, i.uv);
+
                 float dist = distance(i.worldPos, _Position.xyz);
                 if (dist < _Radius) {
                     col = fixed4(0, 0, 0, 0); // Change color to red within radius

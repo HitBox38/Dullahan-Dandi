@@ -49,15 +49,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isFirstRoom: 0
-  enemiesToSpawn:
-  - {fileID: 5202704547094570635, guid: 1b765aa0f0613984c9e614cacb5ebdc8, type: 3}
-  - {fileID: 8198505210733459144, guid: 9e395f7df7b9528438e1da1f61ec800e, type: 3}
-  enemiesToSpawnMultiplierBase: 1
-  maxEnemiesToSpawn: 7
+  bossToSpawn: {fileID: 0}
   spawnAreaCollider: {fileID: 1627505786344031096}
   wallsLayers:
     serializedVersion: 2
     m_Bits: 192
+  enemySpawnIdicatorPrefab: {fileID: 3377181292992421420, guid: 6f227f3c9890b4843860e5888f2cff30, type: 3}
 --- !u!114 &7912222272990658263
 MonoBehaviour:
   m_ObjectHideFlags: 0

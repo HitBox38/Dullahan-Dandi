@@ -2,6 +2,7 @@ using System.Collections;
 using System;
 using Newtonsoft.Json;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class DialogNPC : MonoBehaviour
 {
@@ -48,7 +49,7 @@ public class DialogNPC : MonoBehaviour
 
     private void LoadDataToNPC(DialogsData data)
     {
-        if (_currentNode != null) return;
+        if (_currentNode != null || data == null) return;
         if (data.allPlayerChoices != null)
         {
             foreach (PlayerChoicesData choicesData in data.allPlayerChoices)
@@ -137,10 +138,18 @@ public class DialogNPC : MonoBehaviour
 
     public void PlayerChoose(Choice playerChoice)
     {
-        foreach (Node node in _currentDialog.nodes)
+        Dictionary<string, Node> dialogsDict = new();
+        foreach(Node nodeT in _currentDialog.nodes)
         {
-            if (playerChoice.destination == node.name && AffectionForPlayer >= node.metadata.affectionRequired)
+            dialogsDict[nodeT.name] = nodeT;
+        }
+        //(Node node in _currentDialog.nodes)
+        if(dialogsDict.TryGetValue(playerChoice.destination, out Node node))
+        {
+            if (AffectionForPlayer >= node.metadata.affectionRequired && !node.metadata.passed) // playerChoice.destination == node.name && 
             {
+                // pass the node
+                node.metadata.passed = true;
                 //choice
                 _currentNode = node;
                 // Add affection based on the affectionToAdd value
@@ -169,6 +178,10 @@ public class DialogNPC : MonoBehaviour
                     }
                 }
             }
+        }
+        else
+        {
+            Debug.LogError("COULD NOT REACH THE DESTINATION NODE");
         }
     }
 }

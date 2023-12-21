@@ -39,6 +39,8 @@ public class Room : MonoBehaviour
     // [SerializeField] private bool isBranchingRoom = false;
     [SerializeField] private LayerMask wallsLayers;
 
+    [SerializeField] private GameObject enemySpawnIdicatorPrefab;
+
     private bool isBossRoom = false;
     private Enemy bossEnemy;
     private bool didPlayerEnter = false;
@@ -295,11 +297,15 @@ public class Room : MonoBehaviour
                     pos.y = 2f;
                     yield return null;
                 }
+                // before spawn effect
+                GameObject indicatorObj = Instantiate(enemySpawnIdicatorPrefab, pos, Quaternion.identity);
+                yield return new WaitForSeconds(wave.timeBetweenSpawns / 2);
+                Destroy(indicatorObj);
                 Enemy enemy = Instantiate(wave.enemiesToSpawnInWave[index], pos, Quaternion.identity).GetComponent<Enemy>();
                 enemiesSpawned.Add(enemy);
                 enemy.OnEnemyDeath += EnemyDead;
                 OnModifierForEnemy?.Invoke(enemyStatModifiers, enemyModifierValue, enemy);
-                yield return new WaitForSeconds(wave.timeBetweenSpawns);
+                yield return new WaitForSeconds(wave.timeBetweenSpawns / 2);
             }
             while(enemiesSpawned.Count > 0)
             {

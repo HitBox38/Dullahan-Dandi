@@ -37,6 +37,7 @@ public class SoundsManager : MonoBehaviour
         PlayerAttack.OnPlayerHeavyAttack += HeavyAttackSound;
         SceneController.OnSceneMove += SceneMoved;
         GameSettings.OnGameSettingsChange += SettingChanged;
+        HeadAbilityBase.OnHeadSound += PlayHeadSound;
     }
 
     private void OnDisable()
@@ -47,6 +48,7 @@ public class SoundsManager : MonoBehaviour
         PlayerAttack.OnPlayerHeavyAttack -= HeavyAttackSound;
         SceneController.OnSceneMove -= SceneMoved;
         GameSettings.OnGameSettingsChange -= SettingChanged;
+        HeadAbilityBase.OnHeadSound -= PlayHeadSound;
     }
 
     private void SettingChanged(PlayerSettings settings)
@@ -72,6 +74,11 @@ public class SoundsManager : MonoBehaviour
     {
         //Play("AttackHit");
         didHit = true;
+    }
+
+    private void PlayHeadSound(string str)
+    {
+        Play(str);
     }
 
     private void ChangeMasterVolume(float vol)

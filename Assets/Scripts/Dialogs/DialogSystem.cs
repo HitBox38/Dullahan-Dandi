@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-using System.Linq;
 
 [System.Serializable]
 public class DialogData
@@ -34,6 +32,7 @@ public class Metadata
     public int affectionRequired;
     public bool giveBlessing;
     public bool giveHead;
+    public bool passed;
 }
 public class DialogSystem : MonoBehaviour
 {

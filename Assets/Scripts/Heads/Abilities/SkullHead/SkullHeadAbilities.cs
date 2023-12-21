@@ -63,6 +63,7 @@ public class SkullHeadAbilities : HeadAbilityBase
         if(didActive)
         {
             OnActiveHit?.Invoke(enemy, damageToGive, playerTransform, activeEffectionTime);
+            MakeSound("SkullHit");
         }
     }
 
@@ -79,6 +80,8 @@ public class SkullHeadAbilities : HeadAbilityBase
         didActive = true;
 
         abilityCollider.SetActive(true);
+
+        MakeSound("SkullActivation");
 
         yield return new WaitForSeconds(activeTime);
 
