@@ -934,7 +934,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0.7
+  m_Value: 0.4
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
@@ -6397,6 +6397,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33b5c50a9a47e934aa02c355acd4f6da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dashOnCursorToggle: {fileID: 3672256602306604192}
+  attackOnCursorToggle: {fileID: 2227256588878174317}
+  masterVolumeSlider: {fileID: 1307462491259560582}
 --- !u!1 &7043368608422039016
 GameObject:
   m_ObjectHideFlags: 0

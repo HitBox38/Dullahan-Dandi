@@ -9,6 +9,8 @@ public class GameSettings : MonoBehaviour
 
     [SerializeField] private PlayerSettings playerSettings;
 
+    public PlayerSettings GetPlayerSettings => playerSettings;
+
     public bool GetSetAttackOnCursor 
     { 
         private get => playerSettings.attackAtCursor; set 
@@ -66,5 +68,5 @@ public class PlayerSettings
 {
     public bool attackAtCursor = true;
     public bool dashAtCursor = false;
-    [Range(0.0f, 1.0f)] public float masterVolume = 0.7f;
+    [Range(0.0f, 1.0f)] public float masterVolume = 0.4f;
 }
