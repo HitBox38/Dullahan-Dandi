@@ -68,5 +68,5 @@ public class PlayerSettings
 {
     public bool attackAtCursor = true;
     public bool dashAtCursor = false;
-    [Range(0.0f, 1.0f)] public float masterVolume = 0.4f;
+    public float masterVolume = 0.4f;
 }
