@@ -38,6 +38,9 @@ public class SoundsManager : MonoBehaviour
         SceneController.OnSceneMove += SceneMoved;
         GameSettings.OnGameSettingsChange += SettingChanged;
         HeadAbilityBase.OnHeadSound += PlayHeadSound;
+        Room.OnPlayerRoomComplete += PlayRoomComplete;
+        Room.OnRoomSpawnEnemy += PlayEnemySound;
+        RunesPortal.OnPlayerEnterPortal += PlayPortalSound;
     }
 
     private void OnDisable()
@@ -49,6 +52,9 @@ public class SoundsManager : MonoBehaviour
         SceneController.OnSceneMove -= SceneMoved;
         GameSettings.OnGameSettingsChange -= SettingChanged;
         HeadAbilityBase.OnHeadSound -= PlayHeadSound;
+        Room.OnPlayerRoomComplete -= PlayRoomComplete;
+        Room.OnRoomSpawnEnemy -= PlayEnemySound;
+        RunesPortal.OnPlayerEnterPortal -= PlayPortalSound;
     }
 
     private void SettingChanged(PlayerSettings settings)
@@ -87,6 +93,21 @@ public class SoundsManager : MonoBehaviour
         {
             s.source.volume = vol;
         }
+    }
+
+    private void PlayRoomComplete()
+    {
+        Play("RoomComplete");
+    }
+
+    private void PlayPortalSound(BountySO _)
+    {
+        Play("PortalEnter");
+    }
+
+    private void PlayEnemySound()
+    {
+        Play("EnemySpawn");
     }
 
     private void LightAttackSounds(int attackType)

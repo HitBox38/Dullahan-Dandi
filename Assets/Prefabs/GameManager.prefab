@@ -519,6 +519,24 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - name: RoomComplete
+    clip: {fileID: 8300000, guid: 4090c4c4f70fa80468065360efc3da57, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: PortalEnter
+    clip: {fileID: 8300000, guid: f2ed2b43de32ea340a889a03a79ea278, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: EnemySpawn
+    clip: {fileID: 8300000, guid: 7c63b09cfb9775f45beb3e527765725b, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
 --- !u!114 &1043325578
 MonoBehaviour:
   m_ObjectHideFlags: 0

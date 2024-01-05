@@ -342,6 +342,10 @@ public class BspDungeonCreator : MonoBehaviour
             uv = uv,
             triangles = triangles
         };
+
+        floorMesh.RecalculateNormals();
+        floorMesh.RecalculateBounds();
+        
         GameObject dungeonFloor;
         if(!isCorridor) dungeonFloor = room.transform.GetChild(1).gameObject;
         else dungeonFloor = room.transform.GetChild(0).gameObject;
