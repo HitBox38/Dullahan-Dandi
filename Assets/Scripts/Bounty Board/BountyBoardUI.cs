@@ -38,7 +38,8 @@ public class BountyBoardUI : MonoBehaviour
                 modBlock.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = modifier.modifierDescription;
             }
             bountiesParents[i].GetChild(2).GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].target;
-            bountiesParents[i].GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
+            bountiesParents[i].GetChild(0).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>().text = HuntDifficultyText(bountyBoard.bountiesToShow[i].huntDifficulty);
+            bountiesParents[i].GetChild(0).GetChild(1).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
             bountiesParents[i].GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].coinsReward.ToString();
             // TODO: Move description to tooltip ⬇
             // bountiesParents[i].GetChild(2).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
@@ -76,5 +77,23 @@ public class BountyBoardUI : MonoBehaviour
         OnPlayerChooseBounty?.Invoke(bountyMap[index]);
         ToggleBoardGUI(false);
         // Debug.Log(bountyMap[index].name);
+    }
+
+    public string HuntDifficultyText(int huntDifficulty)
+    {
+        switch (huntDifficulty)
+        {
+            case 0:
+                return "Novice";
+            case 1:
+                return "Adept";
+            case 2:
+                return "Expert";
+            case 3:
+                return "Master";
+            default:
+                Debug.LogError("Hunt Difficulty not existing: " + huntDifficulty);
+                return "fail";
+        }
     }
 }
