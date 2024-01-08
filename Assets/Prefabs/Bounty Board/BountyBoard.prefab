@@ -460,6 +460,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
   - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
+  targetNames: []
 --- !u!65 &8530941051875481941
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -617,6 +618,107 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
   - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
   - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
+  targetNames:
+  - Ealdred Blackthorn
+  - Aislinn Nightshade
+  - Branwen Darkwater
+  - Cormac Shadowheart
+  - Fiona Bloodmoon
+  - Eamon Dreadblade
+  - Maelis Ironthorn
+  - Saoirse Grimhollow
+  - Eirik Bonecrusher
+  - Gwendolyn Ravencrest
+  - Alden Nightshade
+  - Morrigan's Claw
+  - Seraphina Doomweaver
+  - Gavin Blackthistle
+  - Elowen Grimshade
+  - Kieran Shadowcloak
+  - Isolde Deathwhisper
+  - Eamon Wraithspire
+  - Orlaith Moonshroud
+  - Tormod Bloodthorn
+  - Briallen Darkscar
+  - Rhys Shadowbinder
+  - Enid Nightstalker
+  - Lorcan Graveheart
+  - Siobhan Soulrender
+  - Declan Shadowweaver
+  - Rhiannon Dreadmourn
+  - Eoin Darkthistle
+  - Maeve Nightwatcher
+  - Ciaran Silentblade
+  - Brenna Ravenlock
+  - Emeric Gravehand
+  - Ailis Shadebringer
+  - Lachlan Cryptwarden
+  - Niamh Wraithwhisper
+  - Colm Deathmask
+  - Saoirse Ghostcloak
+  - Fiachra Shadowgrasp
+  - Aoife Darkspell
+  - Gareth Soulreaper
+  - Riona Moonlurker
+  - Darragh Grimraven
+  - Nuala Deathgaze
+  - Aodhan Nightshroud
+  - Bronach Bloodveil
+  - Tadhg Shadowthorn
+  - Gormlaith Blackscythe
+  - Eithne Darkthorn
+  - Padraig Gravesong
+  - Nessa Doomwhisper
+  - Sorcha Silentwraith
+  - Conall Voidseeker
+  - Roisin Soulsworn
+  - Cillian Deathshroud
+  - Fionnuala Nightshade
+  - Ruairi Shadowhunter
+  - Eilidh Duskbringer
+  - "Lorc\xE1n Gravewarden"
+  - Morna Bloodthorn
+  - "Se\xE1n Eclipsesong"
+  - "Siobh\xE1n Darkwhisper"
+  - Cathal Shadowbane
+  - Aine Nightstalker
+  - Dermot Shadowcaster
+  - Deirdre Voidwalker
+  - Cormac Doomcaller
+  - Eibhlin Darkblade
+  - Fearghal Nightflame
+  - Aisling Deathgloom
+  - Tadhg Moonlurker
+  - Muireann Blackcloak
+  - "Ciar\xE1n Darktide"
+  - "R\xF3is\xEDn Deathbinder"
+  - Cormag Shadowblade
+  - "Aodh\xE1n Bloodmoon"
+  - Lysandra Voidwhisper
+  - Thorne Shadowforge
+  - Maelis Obsidianthorn
+  - Aeliana Shadehaven
+  - Branoc Eclipsescribe
+  - Elowyn Deathwielder
+  - Ardan Nightshade
+  - Nyx Shadowscar
+  - Morwynn Bloodreaper
+  - Eilis Darktalon
+  - Calder Soulforge
+  - Thessaly Dreadraven
+  - Varian Blackheart
+  - Lyra Nocturnesong
+  - Eldritch Doomcaller
+  - Isadora Moonshadow
+  - Gideon Wraithseeker
+  - Seren Shadowflame
+  - Aurelia Nightwhisper
+  - Lirael Deathbinder
+  - Rowan Blackthorn
+  - Zephyra Darksworn
+  - Darian Nightstorm
+  - Veridian Voidwalker
+  - Aislynn Shadowfire
 --- !u!4 &4116400186285114023 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 15a58ab5db26429428c0b7b4e3ade3b1, type: 3}

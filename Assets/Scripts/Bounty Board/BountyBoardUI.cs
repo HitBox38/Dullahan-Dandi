@@ -16,7 +16,7 @@ public class BountyBoardUI : MonoBehaviour
     [SerializeField] private BountyBoard bountyBoard;
     [Header("First Time Mark")]
     [SerializeField] private GameObject markObject;
-    
+
     private Dictionary<int, BountySO> bountyMap = new();
 
     // Start is called before the first frame update
@@ -28,19 +28,20 @@ public class BountyBoardUI : MonoBehaviour
 
     private void UpdateBoardUI()
     {
-        for(int i = 0; i < bountiesParents.Length; i++)
+        for (int i = 0; i < bountiesParents.Length; i++)
         {
             // because there should always be 3 bounties to see so they share the index
-            foreach(BountyModifierSO modifier in bountyBoard.bountiesToShow[i].bountyModifiers)
+            foreach (BountyModifierSO modifier in bountyBoard.bountiesToShow[i].bountyModifiers)
             {
                 GameObject modBlock = Instantiate(modifierBlockPrefab, modifierParents[i]);
                 modBlock.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = modifier.modifierName;
                 modBlock.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = modifier.modifierDescription;
             }
-
-            bountiesParents[i].GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
-            bountiesParents[i].GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].coinsReward.ToString();
-            bountiesParents[i].GetChild(2).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
+            bountiesParents[i].GetChild(2).GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].target;
+            bountiesParents[i].GetChild(0).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
+            bountiesParents[i].GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].coinsReward.ToString();
+            // TODO: Move description to tooltip ⬇
+            // bountiesParents[i].GetChild(2).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
 
             bountyMap.Add(i, bountyBoard.bountiesToShow[i]);
         }
@@ -58,12 +59,12 @@ public class BountyBoardUI : MonoBehaviour
 
     private void ToggleBoardGUI(bool activated)
     {
-        if(activated)
+        if (activated)
         {
             boardParent.SetActive(true);
-            if(markObject.activeInHierarchy) markObject.SetActive(false);
+            if (markObject.activeInHierarchy) markObject.SetActive(false);
         }
-        else 
+        else
         {
             // deactivate
             boardParent.SetActive(false);
