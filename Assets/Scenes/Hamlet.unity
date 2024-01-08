@@ -132837,6 +132837,10 @@ PrefabInstance:
       propertyPath: m_TargetTexture
       value: 
       objectReference: {fileID: 349173939}
+    - target: {fileID: 8531259993955119674, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
+      propertyPath: m_Depth
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 8531259995281151248, guid: 45ac56696cce0f940bc3f5161a311067, type: 3}
       propertyPath: target
       value: 

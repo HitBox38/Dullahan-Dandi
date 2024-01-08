@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b2455dd619dadd45859612a85f7820b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  aimRayOffset: {x: -2, y: 0, z: -2}
 --- !u!114 &2041540783931613914
 MonoBehaviour:
   m_ObjectHideFlags: 0
