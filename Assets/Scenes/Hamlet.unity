@@ -75432,6 +75432,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 11.733
       objectReference: {fileID: 0}
+    - target: {fileID: 3955079454858992395, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
 --- !u!1001 &1065175693
@@ -147836,6 +147840,34 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1978569007373400021, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1978569007373400021, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1978569007373400021, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805958480744180962, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4805958480744180962, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564867844854073990, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564867845997241306, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8677673007371228623, guid: e3e1781158a09da4abd1164a78a2a408, type: 3}
       propertyPath: m_Name
       value: Dialogs GUI
