@@ -140,21 +140,24 @@ public class BspDungeonCreator : MonoBehaviour
             newTempRoomList[i].SetRoomIndex(i);
         }
 
-        // creating the boss room
+        // Creating the boss room
         Room bossRoom = null;
-        float distFromStartNode = 0;
-        Vector2 firstRoomPosition = roomList[0].GetSetRoomNode.ToRectInt().center;
-        for(int i = 1; i < roomList.Count; i++)
+        Vector2 firstRoomPosition = roomList[0].GetSetRoomNode.ToRectInt().center; // Reference point is the first room
+        float maxDist = 0f; // Initialize max distance to zero
+
+        for (int i = 0; i < roomList.Count; i++)
         {
             Room roomToCheck = roomList[i];
             float dist = Vector2.Distance(firstRoomPosition, roomToCheck.GetSetRoomNode.ToRectInt().center);
-            if(distFromStartNode < dist)
+            if (dist > maxDist) // Check if this room is farther than the current farthest
             {
                 bossRoom = roomToCheck;
-                distFromStartNode = dist;
+                maxDist = dist; // Update max distance
             }
         }
-        bossRoom.SetIsBossRoom(currentBossToSpawn); // set the room
+
+        bossRoom.SetIsBossRoom(currentBossToSpawn); // Set the room
+
         CreateWalls();
         CreateDoors();
         OnBspGenerationDone?.Invoke();

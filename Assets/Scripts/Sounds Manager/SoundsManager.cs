@@ -91,7 +91,7 @@ public class SoundsManager : MonoBehaviour
     {
         foreach(Sound s in sounds)
         {
-            s.source.volume = vol;
+            s.source.volume = vol * s.volume;
         }
     }
 

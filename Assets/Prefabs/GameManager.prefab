@@ -533,8 +533,8 @@ MonoBehaviour:
     loop: 0
     source: {fileID: 0}
   - name: EnemySpawn
-    clip: {fileID: 8300000, guid: 7c63b09cfb9775f45beb3e527765725b, type: 3}
-    volume: 0.7
+    clip: {fileID: 8300000, guid: d0154ba3cd8a43640b1c0fa881741df2, type: 3}
+    volume: 0.2
     pitch: 1
     loop: 0
     source: {fileID: 0}
@@ -553,7 +553,7 @@ MonoBehaviour:
   playerSettings:
     attackAtCursor: 1
     dashAtCursor: 0
-    masterVolume: 0.4
+    masterVolume: 0.65
 --- !u!114 &67675288
 MonoBehaviour:
   m_ObjectHideFlags: 0
