@@ -7,8 +7,8 @@ public class PlayerHealthManager : MonoBehaviour
     public static event Action OnPlayerDied;
     public static event Action OnPlayerHit;
 
-    public float PlayerMaxHealth {get; private set;} = 0;
-    public float PlayerHealth {get; private set;} = 0;
+    public float PlayerMaxHealth { get; private set; } = 0;
+    public float PlayerHealth { get; private set; } = 0;
 
     private PlayerStatsManager statsManager;
     private PlayerMovement playerMovement;
@@ -49,7 +49,7 @@ public class PlayerHealthManager : MonoBehaviour
 
     private void PlayerStatChanged(PlayerStat stat)
     {
-        if(stat.statType == PlayerStatsType.Toughness)
+        if (stat.statType == PlayerStatsType.Toughness)
         {
             PlayerMaxHealth = stat.StatValue;
         }
@@ -57,7 +57,7 @@ public class PlayerHealthManager : MonoBehaviour
 
     private void AddHealth(float healthToGive)
     {
-        if(healthToGive + PlayerHealth >= PlayerMaxHealth)
+        if (healthToGive + PlayerHealth >= PlayerMaxHealth)
         {
             PlayerHealth = PlayerMaxHealth;
         }
@@ -69,8 +69,8 @@ public class PlayerHealthManager : MonoBehaviour
 
     private void RemoveHealth(float healthToRemove, Vector3 impactDir)
     {
-        if(playerMovement.IsDashing) return; // TODO: miss effect
-        if(PlayerHealth - healthToRemove <= 0)
+        if (playerMovement.IsDashing) return; // TODO: miss effect
+        if (PlayerHealth - healthToRemove <= 0)
         {
             // player dies
             OnPlayerDied?.Invoke();
@@ -81,8 +81,7 @@ public class PlayerHealthManager : MonoBehaviour
         {
             PlayerHealth -= healthToRemove;
             rb.velocity = impactDir / (PlayerMaxHealth * 0.1f);
-            Instantiate(damageIndicator, transform.position + Vector3.up*1.5f, Quaternion.Euler(30, 45, 0)).SetNumber((int)healthToRemove, Vector3.up);
-
+            Instantiate(damageIndicator, transform.position + Vector3.up * 1.5f, Quaternion.Euler(30, 45, 0)).SetNumber((int)healthToRemove, Vector3.up);
         }
         OnPlayerHit?.Invoke();
     }

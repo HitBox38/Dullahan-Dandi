@@ -146,8 +146,9 @@ public class DialogNPC : MonoBehaviour
         //(Node node in _currentDialog.nodes)
         if(dialogsDict.TryGetValue(playerChoice.destination, out Node node))
         {
-            if (AffectionForPlayer >= node.metadata.affectionRequired && !node.metadata.passed) // playerChoice.destination == node.name && 
+            if (AffectionForPlayer >= node.metadata.affectionRequired) // playerChoice.destination == node.name && 
             {
+                if(!node.metadata.passed) return;
                 // pass the node
                 node.metadata.passed = true;
                 //choice

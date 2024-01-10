@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Linq;
+using UnityEngine.UI;
 
 [System.Serializable]
 public enum PlayerStatsType
@@ -22,10 +23,10 @@ public class PlayerStat
         get
         {
             float newStatValue;
-            if(MultiplicativeModifier == 0) newStatValue = statBaseValue + AdditiveModifier;
+            if (MultiplicativeModifier == 0) newStatValue = statBaseValue + AdditiveModifier;
             else newStatValue = (statBaseValue + AdditiveModifier) * MultiplicativeModifier;
-            if(newStatValue >= statMaxValue) return statMaxValue;
-            if(newStatValue < statMinValue) return statMinValue;
+            if (newStatValue >= statMaxValue) return statMaxValue;
+            if (newStatValue < statMinValue) return statMinValue;
             return newStatValue;
         }
     }
@@ -36,6 +37,13 @@ public class PlayerStat
     public float statMinValue = 1;
     //public List<StatBuff> activeBuffs;
     public List<PlayerStatModifier> activeModifiers;
+}
+
+[System.Serializable]
+public class RuntimePlayerStat
+{
+    public PlayerStat playerStat;
+    public Image valueDisplay;
 }
 
 // [System.Serializable]
@@ -75,14 +83,15 @@ public class PlayerStatModifier
 
 public class PlayerStatsManager : MonoBehaviour
 {
-    
+
     public event Action<PlayerStat> OnPlayerStatChange;
 
     public static event Action<List<PlayerStat>> OnPlayerStatNeedSave;
 
     public static event Action OnPlayerLoadedData;
 
-    public List<PlayerStat> AllPlayerStats {get; private set;}
+    public List<PlayerStat> AllPlayerStats { get; private set; }
+    [SerializeField] private List<RuntimePlayerStat> AllRuntimePlayerStats;
 
     private Dictionary<PlayerStatsType, PlayerStat> AllPlayerStatsDict => AllPlayerStats.ToDictionary(stat => stat.statType, stat => stat);
 
@@ -126,13 +135,13 @@ public class PlayerStatsManager : MonoBehaviour
     private void LoadStats(PlayerData data)
     {
         AllPlayerStats = data.allPlayerStats;
-        if(AllPlayerStats == null) return;
-        foreach(PlayerStat stat in AllPlayerStats)
+        if (AllPlayerStats == null) return;
+        foreach (PlayerStat stat in AllPlayerStats)
         {
             // initialize the stat for other scripts on the player
             OnPlayerStatChange?.Invoke(stat);
             // making sure we see the stat in the inspector
-            switch(stat.statType)
+            switch (stat.statType)
             {
                 case PlayerStatsType.Power:
                     powerStatData = stat;
@@ -156,10 +165,26 @@ public class PlayerStatsManager : MonoBehaviour
     {
         sc = PlayerDataManager.Instance.GetComponent<SceneController>();
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay); // making sure everything loaded before we initialize the data
-        if(AllPlayerStats == null) InitializeStatsData();
+        if (AllPlayerStats == null) InitializeStatsData();
         else StartCoroutine(CheckForExpiredBuffsOrModifiers());
         yield return new WaitForSeconds(0.1f);
         calculateStatsRoutine ??= StartCoroutine(StatsValueCalculator());
+    }
+
+    private void Update()
+    {
+        if (sc.GetCurrentSceneIndex == sc.GetGameRunsSceneIndex && AllPlayerStats != null)
+        {
+            foreach (RuntimePlayerStat stat in AllRuntimePlayerStats)
+            {
+                var matchingStat = AllPlayerStats.FirstOrDefault(ps => ps.statType == stat.playerStat.statType);
+                if (matchingStat != null)
+                {
+                    stat.playerStat = matchingStat;
+                }
+                stat.valueDisplay.fillAmount = stat.playerStat.StatValue / stat.playerStat.statMaxValue;
+            }
+        }
     }
 
     /*
@@ -275,7 +300,7 @@ public class PlayerStatsManager : MonoBehaviour
                 witsStatData,
                 toughnessStatData
             };
-        foreach(PlayerStat stat in AllPlayerStats)
+        foreach (PlayerStat stat in AllPlayerStats)
         {
             // initialize the stat for other scripts on the player
             OnPlayerStatChange?.Invoke(stat);
@@ -288,7 +313,7 @@ public class PlayerStatsManager : MonoBehaviour
     private void PlayerUsedEssence(PlayerStatsType type)
     {
         float value = 0;
-        switch(type)
+        switch (type)
         {
             case PlayerStatsType.Power:
                 value = 5;
@@ -316,7 +341,7 @@ public class PlayerStatsManager : MonoBehaviour
     private void PlayerGotRandomBuff(PlayerStatsType type)
     {
         float value = 0;
-        switch(type)
+        switch (type)
         {
             case PlayerStatsType.Power:
                 value = 7;
@@ -381,9 +406,9 @@ public class PlayerStatsManager : MonoBehaviour
         //         }
         //     }
         // }
-        foreach(PlayerStatsType type in types)
+        foreach (PlayerStatsType type in types)
         {
-            if(AllPlayerStatsDict.TryGetValue(type, out PlayerStat matchingStat))
+            if (AllPlayerStatsDict.TryGetValue(type, out PlayerStat matchingStat))
             {
                 // stat.statValue *= value;
                 matchingStat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.BountyModifiers, type, value, 1, sc.GetCurrentSceneCounter));
@@ -406,9 +431,9 @@ public class PlayerStatsManager : MonoBehaviour
         //         }
         //     }
         // }
-        foreach(PlayerStatsType type in types)
+        foreach (PlayerStatsType type in types)
         {
-            if(AllPlayerStatsDict.TryGetValue(type, out PlayerStat matchingStat))
+            if (AllPlayerStatsDict.TryGetValue(type, out PlayerStat matchingStat))
             {
                 // stat.statValue *= value;
                 matchingStat.activeModifiers.Add(new PlayerStatModifier(StatModifierType.HeadsModifiers, type, value, 1, sc.GetCurrentSceneCounter));
@@ -431,11 +456,11 @@ public class PlayerStatsManager : MonoBehaviour
 
     private IEnumerator StatsValueCalculator()
     {
-        foreach(PlayerStat stat in AllPlayerStats)
+        foreach (PlayerStat stat in AllPlayerStats)
         {
             stat.AdditiveModifier = 0;
             stat.MultiplicativeModifier = 1;
-            if(stat.activeModifiers.Count > 0)
+            if (stat.activeModifiers.Count > 0)
             {
                 foreach (PlayerStatModifier modifier in stat.activeModifiers)
                 {
@@ -455,7 +480,7 @@ public class PlayerStatsManager : MonoBehaviour
                         }
                     }
                 }
-                switch(stat.statType)
+                switch (stat.statType)
                 {
                     case PlayerStatsType.Power:
                         powerStatData = stat;
