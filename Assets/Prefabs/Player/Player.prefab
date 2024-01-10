@@ -1554,6 +1554,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcd0852aaeb97db4a8dfe2458c4fac75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AllRuntimePlayerStats:
+  - playerStat:
+      statType: 0
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
+  - playerStat:
+      statType: 1
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
+  - playerStat:
+      statType: 2
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
+  - playerStat:
+      statType: 3
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
   powerStatData:
     statType: 0
     AdditiveModifier: 0
@@ -1650,6 +1687,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   headHolderTransform: {fileID: 7927301565969817418}
+  hudHead: {fileID: 0}
+  headImages:
+  - {fileID: 21300000, guid: d3d2845d6f6416b45a2c54737bb8b917, type: 3}
+  - {fileID: 21300000, guid: edffe40fd0605454daec13778850aeb7, type: 3}
+  - {fileID: 21300000, guid: e564bf933bfd199429ab2bfaa87628d2, type: 3}
 --- !u!114 &9010648749065606409
 MonoBehaviour:
   m_ObjectHideFlags: 0
