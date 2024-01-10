@@ -141,7 +141,7 @@ public class PlayerAttack : MonoBehaviour
                 }
                 else
                 {
-                    dir = _lookingInput;
+                    dir = (_lookingInput - transform.position).normalized;
                 }
                 dir.y = 0;
                 StartCoroutine(RotatePlayerToAttack(dir));

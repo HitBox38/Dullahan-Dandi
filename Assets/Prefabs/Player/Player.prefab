@@ -245,7 +245,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354264934819677595}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.069999695, y: 0.33000004, z: 0.013000011}
+  m_LocalPosition: {x: 0.128, y: 0.33000004, z: 0.013}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -278,7 +278,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804926227727588110}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.1529999, z: 0.00999999}
+  m_LocalPosition: {x: 0.058000572, y: 1.1529999, z: 0.009999998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1164,9 +1164,9 @@ SphereCollider:
   m_GameObject: {fileID: 7855482968519460308}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
-  m_Radius: 7.5
+  m_Radius: 7
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6253751919033143235
 MonoBehaviour:
@@ -1180,8 +1180,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ae67eed4da432149a81ea0e71817c1d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  blankRadius: 6
-  fadeRadius: 8
+  blankRadius: 5
+  blankDistance: 25
+  playerParent: {fileID: 9010648749065606462}
+  seeThroughLayer:
+    serializedVersion: 2
+    m_Bits: 65536
+  detectionRadius: 25
+  innerRayCount: 12
+  innerConeAngle: 10
+  outerRayCount: 36
+  outerConeAngle: 60
 --- !u!1 &7992131014686406905
 GameObject:
   m_ObjectHideFlags: 0

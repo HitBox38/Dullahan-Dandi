@@ -22,6 +22,8 @@ public class Room : MonoBehaviour
     public static event Action<Room> OnPlayerEnterRoom;
     public static event Action<Transform, BoxCollider> OnPlayerEnterBossRoom;
     public static event Action<Room> OnPlayerDeafetBossRoom;
+    public static event Action OnPlayerRoomComplete;
+    public static event Action OnRoomSpawnEnemy;
 
     public event Action<Room> OnPlayerFinishedRoom;
 
@@ -192,6 +194,7 @@ public class Room : MonoBehaviour
                 if(!didRoomEnded)
                 {
                     OnPlayerFinishedRoom?.Invoke(this);
+                    OnPlayerRoomComplete?.Invoke();
                     didRoomEnded = true;
                 }
             }
@@ -208,6 +211,7 @@ public class Room : MonoBehaviour
         if(isBossRoom && didPlayerEnter && didRoomStart)
         {
             OnPlayerFinishedRoom?.Invoke(this);
+            OnPlayerRoomComplete?.Invoke();
             OnPlayerDeafetBossRoom?.Invoke(this);
             bossEnemy.OnEnemyDeath -= BossDead;
         }
@@ -299,6 +303,7 @@ public class Room : MonoBehaviour
                 }
                 // before spawn effect
                 GameObject indicatorObj = Instantiate(enemySpawnIdicatorPrefab, pos, Quaternion.identity);
+                OnRoomSpawnEnemy?.Invoke();
                 yield return new WaitForSeconds(wave.timeBetweenSpawns / 2);
                 Destroy(indicatorObj);
                 Enemy enemy = Instantiate(wave.enemiesToSpawnInWave[index], pos, Quaternion.identity).GetComponent<Enemy>();
