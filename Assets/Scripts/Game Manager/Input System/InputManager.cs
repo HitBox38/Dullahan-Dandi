@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
+using Unity.VisualScripting;
 
 public class InputManager : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class InputManager : MonoBehaviour
 
     private Vector2 moveInput2 = Vector2.zero;
     private Vector3 moveInput3 = Vector3.zero;
-    private Vector2 mousePosition = Vector2.zero;
+    // private Vector2 mousePosition = Vector2.zero;
     private Vector2 lookStickInput = Vector2.zero;
     private Vector3 lookInput3 = Vector3.zero;
     // private bool IsPressReleased = false; // false = pressed button; true = released button
@@ -30,6 +31,8 @@ public class InputManager : MonoBehaviour
     public static event Action OnPauseGameInput;
 
     public static bool AnyKey;
+
+    [SerializeField] private Vector3 aimRayOffset;
 
     private void Awake()
     {
@@ -127,15 +130,26 @@ public class InputManager : MonoBehaviour
                 continue;
             }
             Vector2 mousePos = Mouse.current.position.ReadValue();
-            if(mousePos == mousePosition) 
+            // if(mousePos == mousePosition) 
+            // {
+            //     yield return new WaitForEndOfFrame();
+            //     continue;
+            // }
+            // mousePosition = mousePos;
+            // Vector3 mouseWorldPosition = Vector3.zero; //= mainCam.ScreenToWorldPoint(new Vector3(mousePos.x, mousePos.y, mainCam.nearClipPlane));
+            Ray ray = Camera.main.ScreenPointToRay(mousePos);
+
+            Plane plane = new(Vector3.up, Vector3.zero);
+            
+            if (plane.Raycast(ray, out float distanceToPlane))
             {
-                yield return new WaitForEndOfFrame();
-                continue;
+                // hit.point is where the ray intersects a collider in the game world
+                lookInput3 = ray.GetPoint(distanceToPlane);
             }
-            mousePosition = mousePos;
-            lookInput3 = new Vector3(mousePos.x / Screen.width - .5f, 0, mousePos.y / Screen.height - .5f);
-            yield return new WaitForSeconds(0.05f);
-            OnLookInput?.Invoke(lookInput3.ToIso());
+            // Debug.Log(lookInput3);
+            // lookInput3 = new Vector3(mousePos.x / Screen.width - .5f, 0, mousePos.y / Screen.height - .5f);
+            yield return new WaitForEndOfFrame();
+            OnLookInput?.Invoke(lookInput3 + aimRayOffset);
         }
     }
 

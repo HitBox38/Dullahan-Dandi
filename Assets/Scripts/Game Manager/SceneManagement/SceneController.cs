@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using DG.Tweening;
 
-
 public class SceneController : MonoBehaviour
 {
     [SerializeField] private int hamletSceneIndex = 0;
@@ -15,7 +14,7 @@ public class SceneController : MonoBehaviour
     [SerializeField] private Image loadingBarImage;
     [SerializeField] private GameObject LoadingScreenParent;
     [SerializeField] private float curtainTime = 1;
-
+    
     private int _currentSceneIndex = 0;
     private int _sceneCounter = 0;
     private BountySO _currentBounty = null;

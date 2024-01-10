@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b2455dd619dadd45859612a85f7820b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  aimRayOffset: {x: -2, y: 0, z: -2}
 --- !u!114 &2041540783931613914
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -340,8 +341,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b72cd3a93a2541d4f85acea7697a39c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hamletSceneIndex: 0
-  gameRunsSceneIndex: 1
+  hamletSceneIndex: 1
+  gameRunsSceneIndex: 2
   curtainImage: {fileID: 6362415098566834644}
   loadingBarImage: {fileID: 214748478405278297}
   LoadingScreenParent: {fileID: 1004556211685333396}
@@ -519,6 +520,24 @@ MonoBehaviour:
     pitch: 1
     loop: 0
     source: {fileID: 0}
+  - name: RoomComplete
+    clip: {fileID: 8300000, guid: 4090c4c4f70fa80468065360efc3da57, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: PortalEnter
+    clip: {fileID: 8300000, guid: f2ed2b43de32ea340a889a03a79ea278, type: 3}
+    volume: 0.7
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
+  - name: EnemySpawn
+    clip: {fileID: 8300000, guid: d0154ba3cd8a43640b1c0fa881741df2, type: 3}
+    volume: 0.2
+    pitch: 1
+    loop: 0
+    source: {fileID: 0}
 --- !u!114 &1043325578
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,7 +553,7 @@ MonoBehaviour:
   playerSettings:
     attackAtCursor: 1
     dashAtCursor: 0
-    masterVolume: 0.4
+    masterVolume: 0.65
 --- !u!114 &67675288
 MonoBehaviour:
   m_ObjectHideFlags: 0

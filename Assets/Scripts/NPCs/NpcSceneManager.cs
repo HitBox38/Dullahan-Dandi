@@ -9,10 +9,10 @@ public class NpcSceneManager : MonoBehaviour
 
     private SceneController sceneController;
 
-    private IEnumerator Start()
+    private void Start()
     {
         sceneController = PlayerDataManager.Instance.GetComponent<SceneController>();
-        yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
+        // yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
 
         //List<NpcPossiblePositions> possiblePositions = npcList.Where(poss => poss..requiredSceneCount <= sceneController.GetCurrentSceneCounter).ToList();
 
