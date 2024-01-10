@@ -82,7 +82,6 @@ public class PlayerHealthManager : MonoBehaviour
             PlayerHealth -= healthToRemove;
             rb.velocity = impactDir / (PlayerMaxHealth * 0.1f);
             Instantiate(damageIndicator, transform.position + Vector3.up*1.5f, Quaternion.Euler(30, 45, 0)).SetNumber((int)healthToRemove, Vector3.up);
-
         }
         OnPlayerHit?.Invoke();
     }

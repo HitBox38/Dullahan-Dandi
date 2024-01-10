@@ -41,7 +41,7 @@ public class HeadStorage : MonoBehaviour
         {
             foreach(GameObject headPrefab in collectedHeadsPrefabs)
             {
-                if(collectedHeads.Contains(headPrefab.GetComponent<Head>().GetHeadName)) yield break;
+                if(collectedHeads.Contains(headPrefab.GetComponent<Head>().GetHeadName)) continue;
                 Head head = Instantiate(headPrefab, transform).GetComponent<Head>();
                 CollectedHeadsSpawned.Add(head);
                 collectedHeads.Add(head.GetHeadName);

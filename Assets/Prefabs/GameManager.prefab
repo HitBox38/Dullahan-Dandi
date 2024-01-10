@@ -341,8 +341,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b72cd3a93a2541d4f85acea7697a39c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hamletSceneIndex: 0
-  gameRunsSceneIndex: 1
+  hamletSceneIndex: 1
+  gameRunsSceneIndex: 2
   curtainImage: {fileID: 6362415098566834644}
   loadingBarImage: {fileID: 214748478405278297}
   LoadingScreenParent: {fileID: 1004556211685333396}
