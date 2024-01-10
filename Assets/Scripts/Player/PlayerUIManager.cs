@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Diagnostics;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -35,9 +34,11 @@ public class PlayerUIManager : MonoBehaviour
         sc ??= PlayerDataManager.Instance.GetComponent<SceneController>();
         if (sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex)
         {
+            UnityEngine.Debug.Log("disable in if");
             healthBarFill.transform.parent.gameObject.SetActive(false);
             statsHUD.SetActive(false);
         }
+        UnityEngine.Debug.Log($"{sc.GetCurrentSceneIndex} || {sc.GetHamletSceneIndex} disabled");
     }
 
     // Start is called before the first frame update

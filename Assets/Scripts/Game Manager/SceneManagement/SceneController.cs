@@ -15,7 +15,7 @@ public class SceneController : MonoBehaviour
     [SerializeField] private GameObject LoadingScreenParent;
     [SerializeField] private float curtainTime = 1;
     
-    private int _currentSceneIndex = 0;
+    private int _currentSceneIndex = 1;
     private int _sceneCounter = 0;
     private BountySO _currentBounty = null;
 
