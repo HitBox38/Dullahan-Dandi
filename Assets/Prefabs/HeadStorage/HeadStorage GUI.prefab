@@ -235,7 +235,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.8396226, g: 0.8396226, b: 0.8396226, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -770,6 +770,7 @@ MonoBehaviour:
   headInfoContentText: {fileID: 3315835233158093773}
   headInfoHeaderText: {fileID: 488347379922761354}
   selectHeadButton: {fileID: 2433754505919095323}
+  markObject: {fileID: 0}
 --- !u!1 &8197492649601633394
 GameObject:
   m_ObjectHideFlags: 0
