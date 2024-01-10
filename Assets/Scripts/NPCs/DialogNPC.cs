@@ -148,9 +148,8 @@ public class DialogNPC : MonoBehaviour
         {
             if (AffectionForPlayer >= node.metadata.affectionRequired) // playerChoice.destination == node.name && 
             {
-                if(!node.metadata.passed) return;
                 // pass the node
-                node.metadata.passed = true;
+                // node.metadata.passed = true;
                 //choice
                 _currentNode = node;
                 // Add affection based on the affectionToAdd value

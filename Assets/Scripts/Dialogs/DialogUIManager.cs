@@ -73,7 +73,7 @@ public class DialogUIManager : MonoBehaviour
             GameObject choiseButton = Instantiate(dialogChoisePrefab, dialogChoisesParent);
             choiseButton.GetComponent<DialogChoise>().SetChoice(choice);
             // Visualize the option not available
-            if (_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.affectionRequired || DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.passed)
+            if (_currentNpc.AffectionForPlayer < DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.affectionRequired)// || DialogSystem.GetNextNode(choice, _currentNpc.GetCurrentDialog).metadata.passed)
             {
                 choiseButton.GetComponent<DialogChoise>().MarkOutChoice();
             }
