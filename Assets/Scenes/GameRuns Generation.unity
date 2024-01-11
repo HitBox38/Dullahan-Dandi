@@ -1614,7 +1614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3955079454858992395, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14e54e946ea092d4fae2703d24dce103, type: 3}
@@ -1690,22 +1690,6 @@ PrefabInstance:
       propertyPath: hudHead
       value: 
       objectReference: {fileID: 531206145}
-    - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
-      propertyPath: witsStatData.valueDisplay
-      value: 
-      objectReference: {fileID: 1495140844}
-    - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
-      propertyPath: powerStatData.valueDisplay
-      value: 
-      objectReference: {fileID: 1495140846}
-    - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
-      propertyPath: toughnessStatData.valueDisplay
-      value: 
-      objectReference: {fileID: 1495140843}
-    - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
-      propertyPath: nimblenessStatData.valueDisplay
-      value: 
-      objectReference: {fileID: 1495140845}
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[0].valueDisplay
       value: 

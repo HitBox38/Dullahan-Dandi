@@ -23,7 +23,7 @@ public class SoundsManager : MonoBehaviour
         {
             s.source = soundObject.AddComponent<AudioSource>();
             s.source.clip = s.clip;
-            s.source.volume = volume;
+            s.source.volume = s.volume;
             s.source.pitch = s.pitch;
             s.source.loop = s.loop;
         }
@@ -59,7 +59,7 @@ public class SoundsManager : MonoBehaviour
 
     private void SettingChanged(PlayerSettings settings)
     {
-        if(volume != settings.masterVolume)
+        if (volume != settings.masterVolume)
         {
             volume = settings.masterVolume;
             ChangeMasterVolume(volume);
@@ -89,7 +89,7 @@ public class SoundsManager : MonoBehaviour
 
     private void ChangeMasterVolume(float vol)
     {
-        foreach(Sound s in sounds)
+        foreach (Sound s in sounds)
         {
             s.source.volume = vol * s.volume;
         }
@@ -123,25 +123,25 @@ public class SoundsManager : MonoBehaviour
     private IEnumerator WaitForHitLightAttackSound(int attackType)
     {
         yield return new WaitForEndOfFrame();
-        if(didHit)
+        if (didHit)
         {
-            if(attackType == 1) Play("Attack1Hit");
-            else if(attackType == 2) Play("Attack2Hit");
-            else if(attackType == 3) Play("Attack3Hit");
+            if (attackType == 1) Play("Attack1Hit");
+            else if (attackType == 2) Play("Attack2Hit");
+            else if (attackType == 3) Play("Attack3Hit");
             didHit = false;
         }
         else
         {
-            if(attackType == 1) Play("Attack1");
-            else if(attackType == 2) Play("Attack2");
-            else if(attackType == 3) Play("Attack3");
+            if (attackType == 1) Play("Attack1");
+            else if (attackType == 2) Play("Attack2");
+            else if (attackType == 3) Play("Attack3");
         }
     }
 
     private IEnumerator WaitForHitHeavyAttackSound()
     {
         yield return new WaitForEndOfFrame();
-        if(didHit) Play("Attack3Hit");
+        if (didHit) Play("Attack3Hit");
         else Play("Attack3");
     }
     private void Play(string name)
@@ -163,7 +163,7 @@ public class Sound
     public AudioClip clip;
     [Range(0f, 1f)]
     public float volume = 0.7f;
-    [Range(0.5f, 1.5f)]
+    [Range(0f, 1f)]
     public float pitch = 1f;
     public bool loop = false;
 

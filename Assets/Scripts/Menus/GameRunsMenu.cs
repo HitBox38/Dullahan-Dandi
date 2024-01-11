@@ -26,11 +26,11 @@ public class GameRunsMenu : MonoBehaviour
     private void EnableWinMenu(PlayerStatistics statistics)
     {
         winMenu.SetActive(true);
-        string statsString = $"Current Bounty -> {statistics.bountyName}\nTime -> {TimerStringFromSeconds(statistics.timeTakenToFinish)}\n" + 
-            $"Damage Given -> {statistics.damageGiven}\nDamage Taken -> {statistics.damageTaken}\nEnemies Killed -> {statistics.enemiesKilled}\n" +
-            $"Activate Ability Counter -> {statistics.activeUsedAmount}\nCoins Gained -> {statistics.coinsGained}\n";
-        wonText.text = $"Won Run? -> {statistics.didWonRun}";
-        if(statistics.didWonRun)
+        string statsString = $"Time: {TimerStringFromSeconds(statistics.timeTakenToFinish)}\nLocation: {statistics.bountyName}\n" +
+            $"Enemies Killed: {statistics.enemiesKilled}\nCoins Gained: {statistics.coinsGained}\nDamage Given: {statistics.damageGiven}\n" +
+            $"Damage Taken: {statistics.damageTaken}\nActivate Ability Counter: {statistics.activeUsedAmount}\n";
+        wonText.text = statistics.didWonRun ? "Pray Hunted" : "Back to the Grave";
+        if (statistics.didWonRun)
         {
             wonText.DOColor(Color.green, 1.5f);
         }
@@ -43,13 +43,13 @@ public class GameRunsMenu : MonoBehaviour
 
     private string TimerStringFromSeconds(double seconds)
     {
-        TimeSpan t = TimeSpan.FromSeconds( seconds );
-        if(seconds < 60)
+        TimeSpan t = TimeSpan.FromSeconds(seconds);
+        if (seconds < 60)
         {
             return string.Format("{0:D2}s", t.Seconds);
         }
-        string s = string.Format("{0:D2}m {1:D2}s", 
-            t.Minutes, 
+        string s = string.Format("{0:D2}m {1:D2}s",
+            t.Minutes,
             t.Seconds);
         return s;
     }
