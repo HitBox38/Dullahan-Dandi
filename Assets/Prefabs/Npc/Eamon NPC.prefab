@@ -96,7 +96,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogsDataHolder: {fileID: 11400000, guid: 9bc922d5a31b3514eb0e9b80ca5b5c65, type: 2}
   npcName: Eamon
-  npcImage: {fileID: 21300000, guid: 72386a430d549b74fbfb909dc96cc95b, type: 3}
+  npcImage: {fileID: 21300000, guid: 00114581200ec7c4eaf92717f61677f0, type: 3}
   npcBlessings:
   - {fileID: 11400000, guid: 779b5171107fe7e4291cb13ac2a126d1, type: 2}
   npcHeadToGivePrefab: {fileID: 0}

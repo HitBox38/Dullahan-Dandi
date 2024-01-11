@@ -32,8 +32,9 @@ public class Metadata
     public int affectionRequired;
     public bool giveBlessing;
     public bool giveHead;
-    public bool passed;
+    public bool repeatable;
 }
+
 public class DialogSystem : MonoBehaviour
 {
     public static Node GetFirstNode(DialogData data) 

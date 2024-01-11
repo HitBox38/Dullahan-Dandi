@@ -52,6 +52,7 @@ MonoBehaviour:
   headDescription: Given to the Dullahan by the Guardian of the Hamlet. Was taken
     from a once powerful opponent, rumoured to be a king. With the Dullahans power
     it can halt opponents with just a stare
+  headImage: {fileID: 21300000, guid: 72bd6880f85fa72439104ef79930e5bd, type: 3}
   abilities: {fileID: 6176812874585104877}
 --- !u!114 &6176812874585104877
 MonoBehaviour:

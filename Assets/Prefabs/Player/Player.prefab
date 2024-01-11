@@ -245,7 +245,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354264934819677595}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.069999695, y: 0.33000004, z: 0.013000011}
+  m_LocalPosition: {x: 0.128, y: 0.33000004, z: 0.013}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -278,7 +278,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804926227727588110}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.1529999, z: 0.00999999}
+  m_LocalPosition: {x: 0.058000572, y: 1.1529999, z: 0.009999998}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1554,12 +1554,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcd0852aaeb97db4a8dfe2458c4fac75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  AllRuntimePlayerStats:
+  - playerStat:
+      statType: 0
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
+  - playerStat:
+      statType: 1
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
+  - playerStat:
+      statType: 2
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
+  - playerStat:
+      statType: 3
+      AdditiveModifier: 0
+      MultiplicativeModifier: 0
+      statBaseValue: 0
+      statMaxValue: 0
+      statMinValue: 0
+      activeModifiers: []
+    valueDisplay: {fileID: 0}
   powerStatData:
     statType: 0
     AdditiveModifier: 0
     MultiplicativeModifier: 1
     statBaseValue: 10
-    statMaxValue: 250
+    statMaxValue: 100
     statMinValue: 5
     activeModifiers: []
   nimblenessStatData:
@@ -1583,7 +1620,7 @@ MonoBehaviour:
     AdditiveModifier: 0
     MultiplicativeModifier: 1
     statBaseValue: 100
-    statMaxValue: 1000
+    statMaxValue: 500
     statMinValue: 50
     activeModifiers: []
 --- !u!114 &9010648749065606411
@@ -1650,6 +1687,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   headHolderTransform: {fileID: 7927301565969817418}
+  hudHead: {fileID: 0}
+  headImages:
+  - {fileID: 21300000, guid: d875ba4614606c548a88cad79c95f8ce, type: 3}
+  - {fileID: 21300000, guid: 7c76b32f6e23fe14ebde5ce72a203cd1, type: 3}
+  - {fileID: 21300000, guid: 72bd6880f85fa72439104ef79930e5bd, type: 3}
 --- !u!114 &9010648749065606409
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -214,7 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogsDataHolder: {fileID: 11400000, guid: 9335879d7e6629f4597677ba9794e0bd, type: 2}
   npcName: Lorcan
-  npcImage: {fileID: 21300000, guid: 37f3d2c86c050164986b39765fa01fa6, type: 3}
+  npcImage: {fileID: 21300000, guid: b534bc652d1e93f43a5feeadb5b6e488, type: 3}
   npcBlessings:
   - {fileID: 11400000, guid: a9fd8ec1f8ebf8f43bd74ab8271fddf9, type: 2}
   npcHeadToGivePrefab: {fileID: 8047858763295943739, guid: b2d78dbe14b370744b2c633d2ad8d977, type: 3}

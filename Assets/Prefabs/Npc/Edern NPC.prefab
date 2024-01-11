@@ -63,7 +63,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogsDataHolder: {fileID: 11400000, guid: d76739309a05278459a95f629e043e08, type: 2}
   npcName: Edern
-  npcImage: {fileID: 21300000, guid: af75a939c3698a44da9891b5fe8ccd26, type: 3}
+  npcImage: {fileID: 21300000, guid: d41f32ae7d0442d4fbcd402be7091c66, type: 3}
   npcBlessings:
   - {fileID: 11400000, guid: c6897869963bba94ca5e9bb4038b0ef7, type: 2}
   npcHeadToGivePrefab: {fileID: 8826104848579773560, guid: b4b4c8b73a0bea84ab9b0f7d954f0943, type: 3}

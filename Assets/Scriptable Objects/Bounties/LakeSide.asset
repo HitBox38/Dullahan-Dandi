@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bountyName: Lakeside
   bountyDescription: enemies are refreshed (and have + 15% HP)
+  locationIcon: {fileID: 21300000, guid: 326df1e52a6085b40b11b64fd8369daa, type: 3}
   bountyChancesToAppear: 77.1
   minModifierAmount: 0
   maxModifierAmount: 2

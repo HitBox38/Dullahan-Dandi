@@ -106,6 +106,7 @@ public class HeadStorageUI : MonoBehaviour
             GameObject temp = Instantiate(headDisplayButtonPrefab, collectionParent);
             // add image for each head
             temp.GetComponentInChildren<TextMeshProUGUI>().text = head.GetHeadName;
+            temp.transform.GetChild(1).GetComponent<Image>().sprite = head.GetHeadImage;
             temp.GetComponent<Button>().onClick.AddListener(() => HeadSelectedToView(head));
         }
     }

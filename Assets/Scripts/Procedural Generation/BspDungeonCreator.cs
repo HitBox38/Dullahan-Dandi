@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Mathematics;
@@ -51,7 +52,7 @@ public class BspDungeonCreator : MonoBehaviour
 
     private void OnEnable()
     {
-        RunsManager.OnCallGeneration += CreateDungeon;
+        RunsManager.OnCallGeneration += StartCreateDungeon;
         RunsManager.OnModifierForRoomGenerator += RoomGenerationMod;
         // SceneController.OnSceneMove += ResetWalls;
         RunsManager.OnUpdateBoss += ChangeBoss;
@@ -59,7 +60,7 @@ public class BspDungeonCreator : MonoBehaviour
 
     private void OnDisable()
     {
-        RunsManager.OnCallGeneration -= CreateDungeon;
+        RunsManager.OnCallGeneration -= StartCreateDungeon;
         RunsManager.OnModifierForRoomGenerator -= RoomGenerationMod;
         // SceneController.OnSceneMove -= ResetWalls;
         RunsManager.OnUpdateBoss -= ChangeBoss;
@@ -86,7 +87,12 @@ public class BspDungeonCreator : MonoBehaviour
         maxIterations = Mathf.RoundToInt(num);
     }
 
-    private void CreateDungeon()
+    private void StartCreateDungeon()
+    {
+        StartCoroutine(CreateDungeon());
+    }
+
+    private IEnumerator CreateDungeon()
     {
         BspDungeonGenerator generator = new(dungeonWidth, dungeonLength);
         List<BspNode> listOfRooms = generator.CalculateDungeon(maxIterations,
@@ -140,21 +146,27 @@ public class BspDungeonCreator : MonoBehaviour
             newTempRoomList[i].SetRoomIndex(i);
         }
 
-        // creating the boss room
+        yield return new WaitForSeconds(.05f);
+
+        // Creating the boss room
         Room bossRoom = null;
-        float distFromStartNode = 0;
-        Vector2 firstRoomPosition = roomList[0].GetSetRoomNode.ToRectInt().center;
-        for(int i = 1; i < roomList.Count; i++)
+        Vector2 firstRoomPosition = newTempRoomList[0].GetSetRoomNode.ToRectInt().center; // Reference point is the first room
+        float maxDist = 0f; // Initialize max distance to zero
+
+        for (int i = 0; i < newTempRoomList.Count; i++)
         {
-            Room roomToCheck = roomList[i];
+            Room roomToCheck = newTempRoomList[i];
             float dist = Vector2.Distance(firstRoomPosition, roomToCheck.GetSetRoomNode.ToRectInt().center);
-            if(distFromStartNode < dist)
+            Debug.Log($"The distance between {roomToCheck} from {roomList[0]} is - {dist}");
+            if (dist > maxDist) // Check if this room is farther than the current farthest
             {
                 bossRoom = roomToCheck;
-                distFromStartNode = dist;
+                maxDist = dist; // Update max distance
             }
         }
-        bossRoom.SetIsBossRoom(currentBossToSpawn); // set the room
+
+        bossRoom.SetIsBossRoom(currentBossToSpawn); // Set the room
+
         CreateWalls();
         CreateDoors();
         OnBspGenerationDone?.Invoke();

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bountyName: Swamp Lands
   bountyDescription: Swampy Ground slows movement of all (by 20%)
+  locationIcon: {fileID: 21300000, guid: 57b76a85cc0ed5243a4948c656bb7d27, type: 3}
   bountyChancesToAppear: 90.4
   minModifierAmount: 0
   maxModifierAmount: 2

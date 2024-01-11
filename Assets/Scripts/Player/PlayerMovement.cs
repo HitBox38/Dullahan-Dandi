@@ -178,7 +178,7 @@ public class PlayerMovement : MonoBehaviour
         float dashDistance = dashMaxDistance;
         if(dashAtCursor)
         {
-            Vector3 dir = _lookingInput;
+            Vector3 dir = (_lookingInput - transform.position).normalized;// _lookingInput;
             dir.y = 0;
             // making sure we dont go pass walls
             if(Physics.Raycast(transform.position, dir, out RaycastHit hit, dashMaxDistance, dashBlockedLayers))

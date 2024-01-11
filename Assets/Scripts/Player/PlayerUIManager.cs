@@ -1,13 +1,15 @@
 using System.Collections;
 using System.Diagnostics;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class PlayerUIManager : MonoBehaviour
 {
     [SerializeField] private Image reloadActiveImage;
     [SerializeField] private Image healthBarFill;
+    [SerializeField] private TextMeshProUGUI healthHUD;
+    [SerializeField] private GameObject statsHUD;
 
     [Header("Arrow Indicator of Objectives")]
     [SerializeField] private LayerMask indicatorObjectiveLayers;
@@ -30,9 +32,10 @@ public class PlayerUIManager : MonoBehaviour
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay);
         sc ??= PlayerDataManager.Instance.GetComponent<SceneController>();
-        if(sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex)
+        if (sc.GetCurrentSceneIndex == sc.GetHamletSceneIndex)
         {
             healthBarFill.transform.parent.gameObject.SetActive(false);
+            statsHUD.SetActive(false);
         }
     }
 
@@ -51,10 +54,11 @@ public class PlayerUIManager : MonoBehaviour
 
     private void Update()
     {
-        if(_currentPlayerHealth) 
+        if (_currentPlayerHealth)
         {
             // health UI
             healthBarFill.fillAmount = _currentPlayerHealth.PlayerHealth / _currentPlayerHealth.PlayerMaxHealth;
+            healthHUD.text = (int)_currentPlayerHealth.PlayerHealth + "/" + (int)_currentPlayerHealth.PlayerMaxHealth;
             /*
             // arrow indicator for objective
             Collider[] objectives = Physics.OverlapSphere(_currentPlayerHealth.transform.position, objectiveScannerSize, indicatorObjectiveLayers);
@@ -79,11 +83,11 @@ public class PlayerUIManager : MonoBehaviour
     // Update is called once per frame
     private void UpdateHolderUI(Head head)
     {
-        if(_currentHead != head)
+        if (_currentHead != head)
         {
             _currentHead = head;
             _currentHeadAbilities = head.GetComponent<HeadAbilityBase>();
-            if(head != null)
+            if (head != null)
                 head.OnHeadUseActive += OnHeadUsedActive;
             else
                 head.OnHeadUseActive -= OnHeadUsedActive;
@@ -93,11 +97,12 @@ public class PlayerUIManager : MonoBehaviour
     private void DisableHealthBar()
     {
         healthBarFill.enabled = false;
+        healthHUD.enabled = false;
     }
 
     private void OnHeadUsedActive(bool releasedButton)
     {
-        if(releasedButton)
+        if (releasedButton)
         {
             loadUICoroutine ??= StartCoroutine(HeadReloaderDelayed());
         }

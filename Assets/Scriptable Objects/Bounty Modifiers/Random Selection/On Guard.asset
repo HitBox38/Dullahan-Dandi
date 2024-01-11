@@ -21,4 +21,5 @@ MonoBehaviour:
     headAbilityModifiers: []
     enemiesSpawnerModifier: 1
     runsLengthModifier: 0
+  modifierIcon: {fileID: 21300000, guid: fcd5a86c8b6581140a03de808d474187, type: 3}
   modifierChancesToAppear: 41.1

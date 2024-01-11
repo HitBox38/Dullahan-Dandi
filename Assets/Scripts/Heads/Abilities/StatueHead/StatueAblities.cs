@@ -82,7 +82,7 @@ public class StatueAblities : HeadAbilityBase
             transform.SetParent(null);
             rb.isKinematic = false;
             col.isTrigger = false;
-            Vector3 dirToThrow = _lookingInput.normalized;
+            Vector3 dirToThrow = (_lookingInput - transform.position).normalized;//_lookingInput.normalized;
             dirToThrow.y = 0;
             if(dirToThrow.magnitude < maxThrowingPowerMagnitudeForBoost) dirToThrow *= throwingPowerBoost;
             //if(dirToThrow.magnitude > maxThrowingPowerMagnitude) dirToThrow /= maxThrowingPowerReachedDivider;
@@ -111,7 +111,7 @@ public class StatueAblities : HeadAbilityBase
             aimSoundCoroutine??= StartCoroutine(AimSound());
             
             //Vector3 start = playerTransform.position;
-            Vector3 dirToThrow = _lookingInput;
+            Vector3 dirToThrow = (_lookingInput - transform.position).normalized;//_lookingInput;
             dirToThrow.y = 0;
             // Debug.DrawLine(start, start + _lookingInput, Color.white);
 
