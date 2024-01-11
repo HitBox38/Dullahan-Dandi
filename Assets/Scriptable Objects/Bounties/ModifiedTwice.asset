@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86e56d9fd1d8e31428cfbdde1d21c209, type: 3}
   m_Name: ModifiedTwice
   m_EditorClassIdentifier: 
-  bountyName: Forest clearing
+  bountyName: The Quarry
   bountyDescription: Normal
   bountyChancesToAppear: 20.9
   minModifierAmount: 2
