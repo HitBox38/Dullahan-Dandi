@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class ModifierEffects
@@ -19,5 +20,6 @@ public class BountyModifierSO : ScriptableObject
     public string modifierDescription;
     public float modifierVariable;
     public ModifierEffects modifierEffects = new();
+    public Sprite modifierIcon;
     [Range(0f, 100f)] public float modifierChancesToAppear;
 }

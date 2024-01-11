@@ -108,7 +108,7 @@ Transform:
   m_GameObject: {fileID: 4233654927285023643}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.35, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4116400186285114023}
@@ -608,7 +608,6 @@ MonoBehaviour:
   bounties:
   - {fileID: 11400000, guid: e1b1575b1b37aee4b85170b113050b32, type: 2}
   - {fileID: 11400000, guid: 160bffeeb5c54af4189f95dd819c2a61, type: 2}
-  - {fileID: 11400000, guid: ee772ed4ac5058942948192455ee369f, type: 2}
   - {fileID: 11400000, guid: fa806d653e3c6614b971edc76e5a4db3, type: 2}
   - {fileID: 11400000, guid: d4eba990e0fb36e47bdfb9256df73576, type: 2}
   bountiesAmount: 3
@@ -616,8 +615,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c19b48daf10d6944ba0549dedc97b75f, type: 2}
   - {fileID: 11400000, guid: 40b6d1befc9be954b801b6c2c0e1be31, type: 2}
   - {fileID: 11400000, guid: 6e0db1f3e47f5124980b0bb5f1dde69e, type: 2}
-  - {fileID: 11400000, guid: f8b3bf0c92cc48041b7673651d1d84b9, type: 2}
-  - {fileID: 11400000, guid: 94b2ddaba415b3245a9711b85ee4da30, type: 2}
+  - {fileID: 11400000, guid: 5ff37c41cc95c8248a4c388369f747c0, type: 2}
   targetNames:
   - Ealdred Blackthorn
   - Aislinn Nightshade

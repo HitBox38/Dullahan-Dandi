@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using System;
+using UnityEngine.UI;
 
 public class BountyBoardUI : MonoBehaviour
 {
@@ -14,16 +15,36 @@ public class BountyBoardUI : MonoBehaviour
     [SerializeField] private GameObject boardParent;
     [SerializeField] private GameObject contentParent;
     [SerializeField] private BountyBoard bountyBoard;
+    [SerializeField] private List<Sprite> bossImages;
+
     [Header("First Time Mark")]
     [SerializeField] private GameObject markObject;
-
     private Dictionary<int, BountySO> bountyMap = new();
+
+    private int bountiesCompleted;
+
+    private void OnEnable()
+    {
+        PlayerInteraction.OnPlayerInteractWithBountyBoard += ToggleBoardGUI;
+        PlayerDataManager.OnGameLoadedNewSceneData += UpdateBossImage;
+    }
+
+    private void OnDisable()
+    {
+        PlayerDataManager.OnGameLoadedNewSceneData -= UpdateBossImage;
+        PlayerInteraction.OnPlayerInteractWithBountyBoard -= ToggleBoardGUI;
+    }
 
     // Start is called before the first frame update
     private IEnumerator Start()
     {
         yield return new WaitForSeconds(PlayerDataManager.Instance.GetRecieverLoadDelay + .33f);
         UpdateBoardUI();
+    }
+
+    private void UpdateBossImage(PlayerData data)
+    {
+        bountiesCompleted = data.bountiesCompleted;
     }
 
     private void UpdateBoardUI()
@@ -36,26 +57,40 @@ public class BountyBoardUI : MonoBehaviour
                 GameObject modBlock = Instantiate(modifierBlockPrefab, modifierParents[i]);
                 modBlock.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = modifier.modifierName;
                 modBlock.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = modifier.modifierDescription;
+                modBlock.transform.GetChild(2).GetComponent<Image>().sprite = modifier.modifierIcon;
             }
             bountiesParents[i].GetChild(2).GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].target;
             bountiesParents[i].GetChild(0).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>().text = HuntDifficultyText(bountyBoard.bountiesToShow[i].huntDifficulty);
             bountiesParents[i].GetChild(0).GetChild(1).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
             bountiesParents[i].GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].coinsReward.ToString();
+            
+            // images
+            bountiesParents[i].GetChild(0).GetChild(1).GetChild(1).GetChild(1).GetComponent<Image>().sprite = bountyBoard.bountiesToShow[i].locationIcon;
+            
+            Sprite bossToDisplay;
+            switch(bountiesCompleted)
+            {
+                case 0:
+                    bossToDisplay = bossImages[0];
+                    break;
+                case 1:
+                    bossToDisplay = bossImages[1];
+                    break;
+                case 2:
+                    bossToDisplay = bossImages[2];
+                    break;
+                default:
+                    bossToDisplay = bossImages[2];
+                    break;
+            }
+            
+            bountiesParents[i].GetChild(1).GetChild(0).GetComponent<Image>().sprite = bossToDisplay;
+
             // TODO: Move description to tooltip ⬇
             // bountiesParents[i].GetChild(2).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
 
             bountyMap.Add(i, bountyBoard.bountiesToShow[i]);
         }
-    }
-
-    private void OnEnable()
-    {
-        PlayerInteraction.OnPlayerInteractWithBountyBoard += ToggleBoardGUI;
-    }
-
-    private void OnDisable()
-    {
-        PlayerInteraction.OnPlayerInteractWithBountyBoard -= ToggleBoardGUI;
     }
 
     private void ToggleBoardGUI(bool activated)

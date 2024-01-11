@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bountyName: Deep Woods
   bountyDescription: Longer and more enemies!
+  locationIcon: {fileID: 21300000, guid: 74bbdd9b643947445bc8f6da4714f4f0, type: 3}
   bountyChancesToAppear: 30.1
   minModifierAmount: 3
   maxModifierAmount: 4

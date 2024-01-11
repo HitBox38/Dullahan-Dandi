@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "Bounty", menuName = "ScriptableObjects/Bounty")]
 public class BountySO : ScriptableObject
@@ -7,6 +8,7 @@ public class BountySO : ScriptableObject
     public string bountyName;
     public string target { get; set; } = "";
     public string bountyDescription;
+    public Sprite locationIcon;
     [Range(0f, 100f)] public float bountyChancesToAppear;
     public int minModifierAmount;
     public int maxModifierAmount;

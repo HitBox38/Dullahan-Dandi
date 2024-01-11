@@ -8,10 +8,12 @@ public class Head : MonoBehaviour
 
     [SerializeField] private string headName;
     [SerializeField] private string headDescription;
+    [SerializeField] private Sprite headImage;
     [SerializeField] private HeadAbilityBase abilities;
     
     public string GetHeadName => headName;
     public string GetHeadDescription => headDescription;
+    public Sprite GetHeadImage => headImage;
     public HeadAbilityBase GetHeadAbilities => abilities;
     public bool IsHeadEquipped {get; private set;} = false;
 

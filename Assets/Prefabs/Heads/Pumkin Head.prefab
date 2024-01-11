@@ -162,6 +162,7 @@ MonoBehaviour:
   headDescription: "Given to the Dullahan by a friendly Brownie this Dancing Pumpkin
     is capable of unleashing vines to push back opponents and with the Dullahan\u2019s
     power able to drain their blood"
+  headImage: {fileID: 21300000, guid: 7c76b32f6e23fe14ebde5ce72a203cd1, type: 3}
   abilities: {fileID: 797440414147732757}
 --- !u!114 &797440414147732757
 MonoBehaviour:
