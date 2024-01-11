@@ -59854,6 +59854,51 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fd8e0760db14a534a89257f68a4f2a8c, type: 3}
+--- !u!1 &663270866
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 663270868}
+  - component: {fileID: 663270867}
+  m_Layer: 0
+  m_Name: FM
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &663270867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663270866}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d08e5e0aad55974489b9642cbb5a5095, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allTextFont: {fileID: 11400000, guid: f7a03296ede349941b611aeec88da323, type: 2}
+--- !u!4 &663270868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663270866}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 46.322502, y: -2.3258476, z: 12.383873}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 21
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &663660957
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106298,7 +106343,7 @@ PrefabInstance:
     - target: {fileID: 7248066668438248142, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: hudHead
       value: 
-      objectReference: {fileID: 1903818167}
+      objectReference: {fileID: 0}
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[0].valueDisplay
       value: 
@@ -106306,11 +106351,11 @@ PrefabInstance:
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[1].valueDisplay
       value: 
-      objectReference: {fileID: 1556512658}
+      objectReference: {fileID: 0}
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[2].valueDisplay
       value: 
-      objectReference: {fileID: 407162419}
+      objectReference: {fileID: 0}
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[3].valueDisplay
       value: 
