@@ -96,7 +96,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dialogsDataHolder: {fileID: 11400000, guid: aede6c19d29d60f49b08d49ab738b7f3, type: 2}
   npcName: Burt
-  npcImage: {fileID: 21300000, guid: 76ee325d827a27d4ea3c1aa4db8f4f20, type: 3}
+  npcImage: {fileID: 21300000, guid: ee2d72a03f50abd4796bac0438d8fd17, type: 3}
   npcBlessings:
   - {fileID: 11400000, guid: 08f4004715063b2438a01e1f269dfe6d, type: 2}
   npcHeadToGivePrefab: {fileID: 0}
