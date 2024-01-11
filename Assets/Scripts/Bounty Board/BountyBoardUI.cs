@@ -39,7 +39,7 @@ public class BountyBoardUI : MonoBehaviour
             }
             bountiesParents[i].GetChild(2).GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].target;
             bountiesParents[i].GetChild(0).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>().text = HuntDifficultyText(bountyBoard.bountiesToShow[i].huntDifficulty);
-            bountiesParents[i].GetChild(0).GetChild(1).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
+            bountiesParents[i].GetChild(0).GetChild(1).GetChild(1).GetChild(0).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyName;
             bountiesParents[i].GetChild(2).GetChild(1).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].coinsReward.ToString();
             // TODO: Move description to tooltip ⬇
             // bountiesParents[i].GetChild(2).GetComponent<TextMeshProUGUI>().text = bountyBoard.bountiesToShow[i].bountyDescription;
