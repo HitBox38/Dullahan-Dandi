@@ -16,7 +16,7 @@ public class StatueAblities : HeadAbilityBase
     [SerializeField] private List<PlayerStatsType> statsToEffect;
     [Header("Active Ability")]
     [SerializeField] private float throwBasePowerUpDirectionMultiplier = .5f;
-    [SerializeField] private float maxThrowingPowerMagnitude = 4;
+    //[SerializeField] private float maxThrowingPowerMagnitude = 4;
     [SerializeField] private float maxThrowingPowerReachedDivider = 3;
     [SerializeField] private float maxThrowingPowerMagnitudeForBoost = 4;
     [SerializeField] private float throwingPowerBoost = 4;
@@ -171,14 +171,13 @@ public class StatueAblities : HeadAbilityBase
             // damage the enemy
             Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
             OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat * .1f * rb.velocity.magnitude, impact.normalized * 5, playerTransform);
-            MakeSound("StoneImpact");
         }
         else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
         {
             // start return to player
             returnCoroutine ??= StartCoroutine(ReturnToPlayer());
-            MakeSound("StoneImpact");
         }
+        MakeSound("StoneImpact");
     }
 
     private IEnumerator ReturnToPlayer()
@@ -200,10 +199,10 @@ public class StatueAblities : HeadAbilityBase
             if(timer >= activeGrowTimeMultiplier / 2) break;
         }
         rb.isKinematic = true;
-        rb.velocity = Vector3.zero;
         col.isTrigger = true;
         transform.SetParent(playerTransform.GetChild(0).GetChild(2), false);
         transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        rb.velocity = Vector3.zero;
         isThrown = false;
         returnCoroutine = null;
     }

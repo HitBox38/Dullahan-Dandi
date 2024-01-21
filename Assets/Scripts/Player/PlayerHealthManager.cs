@@ -35,7 +35,7 @@ public class PlayerHealthManager : MonoBehaviour
         Reward.OnRewardHeal += AddHealth;
         statsManager.OnPlayerStatChange += PlayerStatChanged;
         Enemy.OnEnemyHit += RemoveHealth;
-        playerMovement.OnPlayerFallOutOfMap += RemoveHealth;
+        //playerMovement.OnPlayerFallOutOfMap += RemoveHealth;
     }
 
     private void OnDisable()
@@ -44,7 +44,7 @@ public class PlayerHealthManager : MonoBehaviour
         Reward.OnRewardHeal -= AddHealth;
         statsManager.OnPlayerStatChange -= PlayerStatChanged;
         Enemy.OnEnemyHit -= RemoveHealth;
-        playerMovement.OnPlayerFallOutOfMap -= RemoveHealth;
+        //playerMovement.OnPlayerFallOutOfMap -= RemoveHealth;
     }
 
     private void PlayerStatChanged(PlayerStat stat)

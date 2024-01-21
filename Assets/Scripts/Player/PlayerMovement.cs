@@ -6,7 +6,7 @@ using System;
 public class PlayerMovement : MonoBehaviour
 {
 
-    public event Action<float, Vector3> OnPlayerFallOutOfMap;
+    //public event Action<float, Vector3> OnPlayerFallOutOfMap;
 
     public static event Action<float> OnPlayerDash;
 
@@ -22,10 +22,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashReloadTime = 2;
     // [SerializeField] private float attackWalkRecoveryTime = 0.33f;
     [SerializeField] private LayerMask dashBlockedLayers;
+    /*
     [Header("Ground Detection")]
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float minYFallingOutOfMap = -25;
     [SerializeField] private float fallingOutOfMapDamage = 25;
+    */
     private Rigidbody rb;
     private Collider col;
     private PlayerStatsManager statsManager;

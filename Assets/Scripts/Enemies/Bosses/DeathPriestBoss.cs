@@ -8,7 +8,7 @@ using Unity.VisualScripting;
 public class DeathPriestBoss : Enemy
 {
     public static event Action<Enemy, List<EnemyStatType>, float> OnBossActiveBuff;
-    protected override event Action<float, Vector3> OnChildEnemyHit;
+    //protected override event Action<float, Vector3> OnChildEnemyHit;
 
     [Header("Death Priest Boss Properties")]
     [SerializeField] private float attackReloadTime = 1f;
@@ -144,7 +144,8 @@ public class DeathPriestBoss : Enemy
 
     private void ProjectileHitPlayer(Vector3 impactDirection)
     {
-        OnChildEnemyHit?.Invoke(strengthStat.statValue, impactDirection * attackPushBackMulitplier);
+        EnemyHit hit = new(strengthStat.statValue, impactDirection * attackPushBackMulitplier);
+        //OnChildEnemyHit?.Invoke(strengthStat.statValue, impactDirection * attackPushBackMulitplier);
     }
     private void DestroyProjectile(GameObject projectileObject)
     {

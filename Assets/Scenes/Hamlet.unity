@@ -73164,6 +73164,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3008297296413678391, guid: cb422acdc199d6e42910f589b81c283b, type: 3}
   m_PrefabInstance: {fileID: 2056266298}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &813362924 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5395765790458970723, guid: 31aece6f2ff80024eba35a1cf6c3b842, type: 3}
+  m_PrefabInstance: {fileID: 8995439232619298352}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &814230256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99347,6 +99358,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 99a48108c5a1932488c06e519f6097f4, type: 3}
+--- !u!114 &1095632067 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4569918987310776045, guid: 31aece6f2ff80024eba35a1cf6c3b842, type: 3}
+  m_PrefabInstance: {fileID: 8995439232619298352}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1096727630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106351,11 +106373,11 @@ PrefabInstance:
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[1].valueDisplay
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1095632067}
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[2].valueDisplay
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 813362924}
     - target: {fileID: 9010648749065606408, guid: 14468621020f64546ab7c8a25d8ac0c1, type: 3}
       propertyPath: AllRuntimePlayerStats.Array.data[3].valueDisplay
       value: 

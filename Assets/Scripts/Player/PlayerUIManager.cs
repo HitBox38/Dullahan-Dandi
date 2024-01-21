@@ -10,13 +10,13 @@ public class PlayerUIManager : MonoBehaviour
     [SerializeField] private Image healthBarFill;
     [SerializeField] private TextMeshProUGUI healthHUD;
     [SerializeField] private GameObject statsHUD;
-
+/*
     [Header("Arrow Indicator of Objectives")]
     [SerializeField] private LayerMask indicatorObjectiveLayers;
     [SerializeField] private float objectiveScannerSize = 25;
     [SerializeField] private int maxNumberOfIndicators = 4;
     [SerializeField] private GameObject inidcatorPrefab;
-
+*/
     private Head _currentHead = null;
     private HeadAbilityBase _currentHeadAbilities = null;
     private PlayerHealthManager _currentPlayerHealth;

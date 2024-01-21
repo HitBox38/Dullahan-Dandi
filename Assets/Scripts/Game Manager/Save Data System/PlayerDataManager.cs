@@ -168,8 +168,14 @@ public class PlayerDataManager : MonoBehaviour
 
     private void BetweenScenesLoader(int index)
     {
-        if(index == 0 && firstLogin)
+        if(firstLogin)
         {
+            if(savedPlayerData != null)
+            {
+                firstLogin = false;
+                StartCoroutine(LoadedNewSceneDataLoaderDelayed());
+                return;
+            }
             firstLogin = false;
             return;
         }

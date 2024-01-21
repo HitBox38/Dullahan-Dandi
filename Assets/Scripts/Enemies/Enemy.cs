@@ -5,6 +5,16 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 
+public class EnemyHit
+{
+    public static event Action<float, Vector3> OnEnemyHitPlayer;
+
+    public EnemyHit(float damage, Vector3 impactDir)
+    {
+        OnEnemyHitPlayer.Invoke(damage, impactDir);
+    }
+}
+
 public enum EnemyStatType
 {
     Health,
@@ -41,7 +51,7 @@ public class Enemy : MonoBehaviour
     public event Action<Enemy> OnEnemyDeath;
     // public event Action<Enemy, float, float> OnEnemyGotHit;
     public static event Action<float, Vector3> OnEnemyHit;
-    protected virtual event Action<float, Vector3> OnChildEnemyHit;
+    // protected virtual event Action<float, Vector3> OnChildEnemyHit;
 
     [Header("Health Bar")]
     [SerializeField] protected Image healthBarFill;
@@ -83,7 +93,7 @@ public class Enemy : MonoBehaviour
         SkullHeadAbilities.OnActiveHit += PlayerSkullHead;
         PumkinHeadAbilites.OnPumkinHit += PlayerPumkinHead;
         DeathPriestBoss.OnBossActiveBuff += BossBuff;
-        OnChildEnemyHit += EnemyGiveDamage;
+        EnemyHit.OnEnemyHitPlayer += EnemyGiveDamage;
     }
 
     protected virtual void OnDestroy()
@@ -94,7 +104,7 @@ public class Enemy : MonoBehaviour
         SkullHeadAbilities.OnActiveHit -= PlayerSkullHead;
         PumkinHeadAbilites.OnPumkinHit -= PlayerPumkinHead;
         DeathPriestBoss.OnBossActiveBuff -= BossBuff;
-        OnChildEnemyHit -= EnemyGiveDamage;
+        EnemyHit.OnEnemyHitPlayer -= EnemyGiveDamage;
     }
 
     // Start is called before the first frame update

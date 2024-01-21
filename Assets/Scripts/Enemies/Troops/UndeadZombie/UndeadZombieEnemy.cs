@@ -4,7 +4,7 @@ using System;
 
 public class UndeadZombieEnemy : Enemy
 {
-    protected override event Action<float, Vector3> OnChildEnemyHit;
+    //protected override event Action<float, Vector3> OnChildEnemyHit;
 
     [Header("Undead Zombie Properties")]
     [SerializeField] private float playerScannerStopRadius = 1f;
@@ -41,7 +41,8 @@ public class UndeadZombieEnemy : Enemy
         if(attackScanner.Length > 0)
         {
             Vector3 impact = attackScanner[0].transform.position - transform.position;
-            OnChildEnemyHit?.Invoke(strengthStat.statValue, impact.normalized * attackPushBackMulitplier);
+            //OnChildEnemyHit?.Invoke(strengthStat.statValue, impact.normalized * attackPushBackMulitplier);
+            EnemyHit hit = new(strengthStat.statValue, impact.normalized * attackPushBackMulitplier);
         }
         yield return new WaitForSeconds(attackReloadTime);
         attackCoroutine = null;

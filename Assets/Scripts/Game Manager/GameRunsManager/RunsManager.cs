@@ -102,8 +102,13 @@ public class RunsManager : MonoBehaviour
             int bossIndex = 0;
             for(int i = 0; i < bossesAndTheirBountyIndex.bountySuccessRequired.Count; i++)
             {
-                if(bossesAndTheirBountyIndex.bountySuccessRequired[i] > data.bountiesCompleted) break;
-                bossIndex = i;
+                // if(bossesAndTheirBountyIndex.bountySuccessRequired[i] > data.bountiesCompleted) break;
+                // bossIndex = i;
+                Debug.Log($"{bossesAndTheirBountyIndex.bountySuccessRequired[i]} || {data.bountiesCompleted}");
+                if(bossesAndTheirBountyIndex.bountySuccessRequired[i] <= data.bountiesCompleted)
+                {
+                    bossIndex = i; // Update bossIndex if condition is met
+                }
             }
             // goto RunGenerator
             currentBossIndex = bossIndex;

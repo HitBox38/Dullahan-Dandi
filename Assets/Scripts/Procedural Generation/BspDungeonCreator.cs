@@ -146,7 +146,7 @@ public class BspDungeonCreator : MonoBehaviour
             newTempRoomList[i].SetRoomIndex(i);
         }
 
-        yield return new WaitForSeconds(.05f);
+        yield return new WaitForSeconds(.025f);
 
         // Creating the boss room
         Room bossRoom = null;

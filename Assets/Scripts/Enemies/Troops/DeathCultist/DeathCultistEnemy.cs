@@ -5,7 +5,7 @@ using DG.Tweening;
 
 public class DeathCultistEnemy : Enemy
 {
-    protected override event Action<float, Vector3> OnChildEnemyHit;
+    //protected override event Action<float, Vector3> OnChildEnemyHit;
 
     [Header("Death Cultist Properties")]
     [SerializeField] private float playerScannerGoBackRadius = 1f;
@@ -55,7 +55,8 @@ public class DeathCultistEnemy : Enemy
 
     private void ProjectileHitPlayer(Vector3 impactDirection)
     {
-        OnChildEnemyHit?.Invoke(strengthStat.statValue, impactDirection * attackPushBackMulitplier);
+        EnemyHit hit = new(strengthStat.statValue, impactDirection * attackPushBackMulitplier);
+        //OnChildEnemyHit?.Invoke(strengthStat.statValue, impactDirection * attackPushBackMulitplier);
     }
     private void DestroyProjectile(GameObject projectileObject)
     {
