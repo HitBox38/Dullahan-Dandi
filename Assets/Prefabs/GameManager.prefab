@@ -435,108 +435,126 @@ MonoBehaviour:
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: Attack1
     clip: {fileID: 8300000, guid: 580fc714edc58334197e7b51d382738d, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: Attack1Hit
     clip: {fileID: 8300000, guid: 2d961c5ae295ad3468f598b0f7452421, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: Attack2
     clip: {fileID: 8300000, guid: 691b57b550b26c34a84c0374088eb959, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: Attack2Hit
     clip: {fileID: 8300000, guid: b08fda652c2532740839028758033aa3, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: Attack3
     clip: {fileID: 8300000, guid: db39b1ea17ab3d34dbb527b3efc8a6b7, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: Attack3Hit
     clip: {fileID: 8300000, guid: 7d96f7db851e6704a8f6aed849ea81d0, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: PumkinActivation
     clip: {fileID: 8300000, guid: 04026f47339e6dc43912d5dfb88b0964, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: PumkinHit
     clip: {fileID: 8300000, guid: 37f64e7cffc21f54b9463c34f8eaf027, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: SkullActivation
     clip: {fileID: 8300000, guid: 14803c4adc1646d428a65026117f974a, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: SkullHit
     clip: {fileID: 8300000, guid: 8edf8c32b7af4a540997de22b378c9bb, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: StoneAimAssist
     clip: {fileID: 8300000, guid: 684ef7406c919054b8df17cff8fa6658, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: StoneFly
     clip: {fileID: 8300000, guid: 0f9eaf020babe7942bef24bf2dadd784, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: StoneImpact
-    clip: {fileID: 8300000, guid: 3d8860a85c05c9545814066f15128840, type: 3}
+    clip: {fileID: 8300000, guid: 406c5ddb5f39f5a43b7b05cfd76a03d4, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 1
     source: {fileID: 0}
   - name: StoneReturn
     clip: {fileID: 8300000, guid: 8c05dea722d46ed459a71e3c12066d85, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: RoomComplete
     clip: {fileID: 8300000, guid: 4090c4c4f70fa80468065360efc3da57, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: PortalEnter
     clip: {fileID: 8300000, guid: f2ed2b43de32ea340a889a03a79ea278, type: 3}
     volume: 0.7
     pitch: 1
     loop: 0
+    single: 0
     source: {fileID: 0}
   - name: EnemySpawn
     clip: {fileID: 8300000, guid: d0154ba3cd8a43640b1c0fa881741df2, type: 3}
     volume: 0.4
     pitch: 1
     loop: 0
+    single: 1
     source: {fileID: 0}
 --- !u!114 &1043325578
 MonoBehaviour:

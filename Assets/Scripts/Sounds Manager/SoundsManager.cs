@@ -21,6 +21,7 @@ public class SoundsManager : MonoBehaviour
         soundObject = Camera.main.transform.GetChild(0).gameObject;
         foreach (Sound s in sounds)
         {
+            if(s.single) continue;
             s.source = soundObject.AddComponent<AudioSource>();
             s.source.clip = s.clip;
             s.source.volume = s.volume;
@@ -141,9 +142,14 @@ public class SoundsManager : MonoBehaviour
     private IEnumerator WaitForHitHeavyAttackSound()
     {
         yield return new WaitForEndOfFrame();
-        if (didHit) Play("Attack3Hit");
+        if (didHit) 
+        {
+            Play("Attack3Hit");
+            didHit = false;
+        }
         else Play("Attack3");
     }
+
     private void Play(string name)
     {
         Sound s = Array.Find(sounds, sound => sound.name == name);
@@ -152,7 +158,27 @@ public class SoundsManager : MonoBehaviour
             Debug.Log($"Sound '{name}' doesnt exist");
             return;
         }
-        s.source.Play();
+        if(s.single)
+        {
+            GameObject tempSoundObj = new("tempSound", typeof(AudioSource));
+            s.source = tempSoundObj.GetComponent<AudioSource>();
+            s.source.clip = s.clip;
+            s.source.volume = s.volume;
+            s.source.pitch = s.pitch;
+            s.source.loop = s.loop;
+            s.source.Play();
+            StartCoroutine(DeleteSoundAtEnd(s, tempSoundObj));
+        }
+        else
+        {
+            s.source.Play();
+        }
+    }
+
+    private IEnumerator DeleteSoundAtEnd(Sound sound, GameObject sourceObj)
+    {
+        yield return new WaitForSeconds(sound.clip.length + .25f);
+        Destroy(sourceObj);
     }
 }
 
@@ -166,6 +192,7 @@ public class Sound
     [Range(0f, 1f)]
     public float pitch = 1f;
     public bool loop = false;
+    public bool single = false;
 
     [HideInInspector]
     public AudioSource source;

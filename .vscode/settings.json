@@ -52,5 +52,6 @@
         "temp/":true,
         "Temp/":true
     },
-    "dotnet.defaultSolution": "Dullahan-Dandi.sln"
+    "dotnet.defaultSolution": "Dullahan-Dandi.sln",
+    "FSharp.suggestGitignore": false
 }

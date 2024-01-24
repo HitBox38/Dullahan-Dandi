@@ -32,6 +32,7 @@ public class StatueAblities : HeadAbilityBase
     private float playerDamageStat = 0;
     private Coroutine returnCoroutine;
     private Coroutine aimSoundCoroutine;
+    private Coroutine impactSoundCoroutine;
 
     private void OnEnable()
     {
@@ -106,6 +107,7 @@ public class StatueAblities : HeadAbilityBase
             if(!pointerArrowImageParent.gameObject.activeInHierarchy)
             {
                 pointerArrowImageParent.gameObject.SetActive(true);
+                aimSoundCoroutine = StartCoroutine(AimSound());
             }
 
             aimSoundCoroutine??= StartCoroutine(AimSound());
@@ -140,6 +142,7 @@ public class StatueAblities : HeadAbilityBase
     {
         MakeSound("StoneAimAssist");
         yield return new WaitForSeconds(1.656f);
+        impactSoundCoroutine = null;
     }
 
     protected override void PassiveAbility(bool activatePassive)
@@ -172,12 +175,19 @@ public class StatueAblities : HeadAbilityBase
             Vector3 impact = collision.collider.transform.position - collision.GetContact(0).point;
             OnActiveHit?.Invoke(collision.collider.GetComponent<Enemy>(), playerDamageStat * .1f * rb.velocity.magnitude, impact.normalized * 5, playerTransform);
         }
-        else if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
+        if (!collision.collider.CompareTag("Player")) // every thing else other than the player and enemies
         {
+            if(returnCoroutine == null) impactSoundCoroutine??= StartCoroutine(ImpactSound());
             // start return to player
             returnCoroutine ??= StartCoroutine(ReturnToPlayer());
         }
+    }
+
+    private IEnumerator ImpactSound()
+    {
         MakeSound("StoneImpact");
+        yield return new WaitForSeconds(1.33f);
+        impactSoundCoroutine = null;
     }
 
     private IEnumerator ReturnToPlayer()
